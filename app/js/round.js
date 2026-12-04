@@ -92,6 +92,7 @@ export function createRound(root, ctx) {
     attempts = 0;
     view = mod.render(area, q, makeApi());
     root.querySelector('.round').dataset.answer = JSON.stringify(q.answer);
+    root.querySelector('.round').dataset.q = JSON.stringify(q); // cho test giao diện (bé không thấy)
   }
 
   function next() {

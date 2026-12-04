@@ -88,7 +88,7 @@ export function render(root, q, api) {
       api.submit(q.answer);
       await api.wait(900);
     },
-    correct(a) { opt(a)?.classList.add('right'); },
+    correct(a) { opt(a)?.classList.add('is-right'); },
     shake(a) { flashEl(opt(a), 'shake'); },
   };
 }

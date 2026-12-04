@@ -99,7 +99,7 @@ export function render(root, q, api) {
       api.submit(q.answer);
       await api.wait(900);
     },
-    correct(a) { box(a)?.classList.add('right'); },
+    correct(a) { box(a)?.classList.add('is-right'); },
     shake(a) { flashEl(box(a), 'shake'); },
   };
 }

@@ -105,7 +105,7 @@ export function render(root, q, api) {
       api.submit(q.n);
       await api.wait(900);
     },
-    correct() { doneBtn.classList.add('right'); flashEl(root.querySelector('.basket'), 'pop', 700); },
+    correct() { doneBtn.classList.add('is-right'); flashEl(root.querySelector('.basket'), 'pop', 700); },
     shake() { flashEl(root.querySelector('.basket'), 'shake'); },
   };
 }

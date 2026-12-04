@@ -118,7 +118,7 @@ export async function say(ids, opts = {}) {
   lastIds = list;
   lastOpts = opts;
   const gap = opts.gap ?? GAP.normal;
-  const text = list.map((id) => LINES[id]).join(' ');
+  const text = list.map((id) => LINES[id]).join(' ').replace(/ ([,.!?…])/g, '$1');
   const voice = deviceVoice();
   const source = chooseSource({ mode, hasFile: list.every((id) => manifest[id]), voice, online: isOnline() });
   onLine(text, list.join('+'), enabled ? source : 'muted');

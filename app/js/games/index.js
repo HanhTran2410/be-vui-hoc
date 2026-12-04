@@ -13,11 +13,11 @@ export const GAMES = [
   G('T6', 'math', 'Hình khối', 'gift', 4, { 3: [1, 2], 4: [2, 3], 5: [2, 4] }),
   G('T7', 'math', 'Thêm – bớt', 'duck', 3, { 3: null, 4: [1, 2], 5: [1, 3] }),
   // 🧩 Tư duy
-  G('L1', 'logic', 'Tìm bạn khác', 'owl', 3, { 3: [1, 1], 4: [1, 2], 5: [2, 3] }),
-  G('L2', 'logic', 'Quy luật', 'butterfly', 4, { 3: [1, 1], 4: [1, 3], 5: [2, 4] }),
-  G('L3', 'logic', 'Ghép đôi', 'bone', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }),
-  G('L4', 'logic', 'Phân loại', 'bucket', 3, { 3: [1, 1], 4: [1, 2], 5: [2, 3] }),
-  G('L5', 'logic', 'Tìm bóng', 'cat', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }),
+  G('L1', 'logic', 'Tìm bạn khác', 'owl', 3, { 3: [1, 1], 4: [1, 2], 5: [2, 3] }, true),
+  G('L2', 'logic', 'Quy luật', 'butterfly', 4, { 3: [1, 1], 4: [1, 3], 5: [2, 4] }, true),
+  G('L3', 'logic', 'Ghép đôi', 'bone', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }, true),
+  G('L4', 'logic', 'Phân loại', 'bucket', 3, { 3: [1, 1], 4: [1, 2], 5: [2, 3] }, true),
+  G('L5', 'logic', 'Tìm bóng', 'cat', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }, true),
   G('L6', 'logic', 'Sắp thứ tự', 'hatching', 3, { 3: null, 4: [1, 2], 5: [1, 3] }),
   G('L7', 'logic', 'Nhớ hình', 'puzzle', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }),
   // 🔤 Chữ

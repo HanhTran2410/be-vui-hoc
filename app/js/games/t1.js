@@ -93,7 +93,7 @@ export function render(root, q, api) {
       api.submit(q.answer);
       await api.wait(900);
     },
-    correct(a) { btns.find((b) => Number(b.dataset.n) === Number(a))?.classList.add('right'); },
+    correct(a) { btns.find((b) => Number(b.dataset.n) === Number(a))?.classList.add('is-right'); },
     shake(a) { flashEl(btns.find((b) => Number(b.dataset.n) === Number(a)), 'shake'); },
   };
 }
