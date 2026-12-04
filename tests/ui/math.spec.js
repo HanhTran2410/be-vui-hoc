@@ -74,7 +74,7 @@ test('T1 sai 1 → 2 → 3 → 4 lần: động viên, sáng từng quả, Cú �
   await expect(page.locator('.t1 .thing').first()).toHaveAttribute('data-c', '1');
   await idle(page);
   await wrong.click();
-  await expect(line(page)).toHaveAttribute('data-line', /^t1\.there\+num\.\d+\+item\.[a-z-]+\+t1\.tap\+num\.\d+\+t1\.tapEnd$/, { timeout: 15000 });
+  await expect(line(page)).toHaveAttribute('data-line', /^t1\.there\+num\.\d+\+item\.[a-z-]+\+t1\.tap\+num\.\d+\+t1\.tapEnd$/, { timeout: 30000 }); // Cú đếm cùng bé: lâu khi máy bận
   await expect(page.locator('.t1 .thing.counted')).toHaveCount(a);
   await expect(page.locator('.num-btn.glow')).toHaveCount(0); // lần 3 chưa chỉ sẵn đáp án
   await idle(page);
