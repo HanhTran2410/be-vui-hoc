@@ -41,7 +41,8 @@ export function createRound(root, ctx) {
   const saved = store.game(id);
   const level = startLevel(saved.level, range);
   const seed = (Date.now() ^ (Math.random() * 1e9)) >>> 0;
-  const questions = mod.generate({ level, seed, count: ROUND.count });
+  const letters = store.lettersOpen?.() ?? 12; // số nhóm chữ đang mở (trò Chữ)
+  const questions = mod.generate({ level, seed, count: ROUND.count, letters });
 
   root.innerHTML = `<div class="round" data-game="${id}" data-level="${level}">
       <div class="progress5" aria-label="Tiến độ">${questions.map(() => '<i></i>').join('')}</div>
@@ -113,11 +114,13 @@ export function createRound(root, ctx) {
     if (mod.check(q, answer)) {
       setBusy(true);
       sound.star();
-      view.correct?.(answer);
+      const extra = view.correct?.(answer); // trò có thể nói thêm sau lời khen (vd 'Đúng rồi, chữ xê!')
       if (demoMode) return; // demo tự lo phần tiếp theo
       if (attempts === 0) firstTry++;
       dots[i].classList.add('done');
-      say(PRAISE[Math.floor(Math.random() * PRAISE.length)]);
+      const praise = PRAISE[Math.floor(Math.random() * PRAISE.length)];
+      if (Array.isArray(extra)) await say([praise, ...extra]);
+      else say(praise);
       await wait(ROUND.nextMs);
       setBusy(false);
       if (!dead) next();
@@ -143,7 +146,7 @@ export function createRound(root, ctx) {
 
   async function runDemo() {
     demoMode = true;
-    const dq = mod.generate({ level, seed: seed ^ 0x5bd1e995, count: 1 })[0];
+    const dq = mod.generate({ level, seed: seed ^ 0x5bd1e995, count: 1, letters })[0];
     show(dq);
     root.querySelector('.round').classList.add('demo');
     const skip = document.createElement('button');
@@ -174,6 +177,7 @@ export function createRound(root, ctx) {
     const g = store.game(id);
     const nl = nextLevel({ level, recent: g.recent }, firstTry, range);
     store.saveGame(id, { level: nl.level, recent: nl.recent, rounds: g.rounds + 1, lastPlayed: today() });
+    mod.onRoundEnd?.(store);
     root.querySelector('.round').dataset.firstTry = String(firstTry);
     confetti();
     sound.win();

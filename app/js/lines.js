@@ -2,6 +2,7 @@
 // Câu dài được ghép từ mảnh: say(['t1.ask', 'num.4', 'item.apple', 'common.please']).
 
 import { ITEMS } from './items.js';
+import { LETTER_INFO } from './letters.js';
 
 export const NUMBER_WORDS = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín', 'mười',
   'mười một', 'mười hai', 'mười ba', 'mười bốn', 'mười lăm', 'mười sáu', 'mười bảy', 'mười tám', 'mười chín', 'hai mươi'];
@@ -108,6 +109,30 @@ export const LINES = {
   'l5.hint2': 'Con nhìn kỹ hình dáng nhé: đầu, đuôi, chân, cánh…',
   'l5.try': 'Mình thử đặt hình lên từng cái bóng nhé!',
   'l5.fits': 'Vừa khít!',
+  // C1 Làm quen chữ
+  'c1.ask': 'Con chạm vào chữ để nghe Cú đọc nhé!',
+  'c1.this': 'Đây là chữ',
+  'c1.in': ', có trong',
+  'c1.next': 'Con bấm mũi tên để sang chữ tiếp theo nhé!',
+  // C2 Tìm chữ
+  'c2.find': 'Chữ',
+  'c2.find2': 'đâu nhỉ?',
+  'c2.balloon': 'Con chạm vào quả bóng có chữ',
+  'c2.balloon2': 'nhé!',
+  'c2.hint2': 'Chữ này có trong',
+  'c2.looks': 'Chữ đó trông như thế này nè.',
+  // C3 Chữ đầu tiên
+  'c3.ask': 'Đây là',
+  'c3.ask2': '. Chữ đầu tiên là chữ nào nhỉ?',
+  'c3.hint2': 'Con nhìn chữ đầu tiên đang trống nhé!',
+  'c3.looks': 'Chữ đầu tiên trông như thế này nè.',
+  'c3.yes': 'Đúng rồi, chữ',
+  // C4 Chữ hoa – chữ thường
+  'c4.ask': 'Con nối chữ to với chữ nhỏ giống nó nhé!',
+  'c4.hint2': 'Chữ to và chữ nhỏ của cùng một chữ đọc giống nhau đấy!',
+  'c4.pair': 'đi với',
+  'c4.goOn': 'Con nối tiếp nhé!',
+  ...Object.fromEntries(LETTER_INFO.map((x, k) => [`letter.${k}`, x.name])),
   ...Object.fromEntries(NUMBER_WORDS.map((w, n) => [`num.${n}`, w])),
   ...Object.fromEntries(ITEMS.map((x) => [`item.${x.id}`, x.name])),
 };

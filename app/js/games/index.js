@@ -21,10 +21,10 @@ export const GAMES = [
   G('L6', 'logic', 'Sắp thứ tự', 'hatching', 3, { 3: null, 4: [1, 2], 5: [1, 3] }),
   G('L7', 'logic', 'Nhớ hình', 'puzzle', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }),
   // 🔤 Chữ
-  G('C1', 'letters', 'Làm quen chữ', 'book', 1, { 3: [1, 1], 4: [1, 1], 5: [1, 1] }),
-  G('C2', 'letters', 'Tìm chữ', 'kite', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }),
-  G('C3', 'letters', 'Chữ đầu tiên', 'fish', 3, { 3: null, 4: [1, 2], 5: [2, 3] }),
-  G('C4', 'letters', 'Chữ hoa – chữ thường', 'pencil', 3, { 3: null, 4: null, 5: [1, 3] }),
+  G('C1', 'letters', 'Làm quen chữ', 'book', 1, { 3: [1, 1], 4: [1, 1], 5: [1, 1] }, true),
+  G('C2', 'letters', 'Tìm chữ', 'kite', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }, true),
+  G('C3', 'letters', 'Chữ đầu tiên', 'fish', 3, { 3: null, 4: [1, 2], 5: [2, 3] }, true),
+  G('C4', 'letters', 'Chữ hoa – chữ thường', 'pencil', 3, { 3: null, 4: null, 5: [1, 3] }, true),
 ];
 
 export const TABS = [

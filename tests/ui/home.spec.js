@@ -50,12 +50,13 @@ test('3 tab: Toán / Tư duy / Chữ đổi danh sách trò; tab được nhớ;
   expect(await cards(page)).toEqual(['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7']);
   await page.click('.home-tab[data-tab=letters]');
   expect(await cards(page)).toEqual(['C1', 'C2', 'C3']); // 4 tuổi: chưa có Hoa – thường
-  await page.click('.game-card[data-id=C1]');
-  await expect(line(page)).toHaveAttribute('data-line', 'common.comingSoon');
-  await expect(page.locator('#title')).toHaveText('Bé Vui Học');
   await page.reload();
   await page.click('#start');
   await expect(page.locator('.home-tab[data-tab=letters]')).toHaveClass(/on/);
+  await page.click('.home-tab[data-tab=math]');
+  await page.click('.game-card[data-id=T5]'); // trò chưa làm (mốc V-4)
+  await expect(line(page)).toHaveAttribute('data-line', 'common.comingSoon');
+  await expect(page.locator('#title')).toHaveText('Bé Vui Học');
 });
 
 test('Góc bố mẹ: nhấn giữ + phép nhân; đổi tuổi 3 → ẩn Thêm – bớt, Sắp thứ tự, Chữ đầu; 5 tuổi → có Hoa – thường', async ({ page }) => {

@@ -1,6 +1,8 @@
 // Tiến độ + cài đặt (SPEC mục 10), lưu trong localStorage khoá "beVuiHoc".
 // Không bao giờ làm app treo: dữ liệu hỏng / lạ → về mặc định; không ghi được → bé vẫn chơi, Góc bố mẹ báo.
 
+import { OPEN_BY_AGE, ROUNDS_TO_UNLOCK } from './letters.js';
+
 export const KEY = 'beVuiHoc';
 export const SCHEMA_VERSION = 1;
 export const AGES = [3, 4, 5];
@@ -92,6 +94,20 @@ export function createStore(storage) {
     game,
     saveGame(id, g) { data.games[id] = { ...game(id), ...g }; save(); },
 
+    /** Số nhóm chữ đang mở: theo tuổi, hoặc nhiều hơn nếu bé đã học / bố mẹ đã mở (SPEC 4.3). */
+    lettersOpen(age = data.settings.age) { return Math.min(12, Math.max(OPEN_BY_AGE[age] ?? 2, data.letters.open)); },
+    openLetters(n) { data.letters.open = Math.min(12, Math.max(0, n)); save(); },
+    /** Bé chơi xong một lượt Làm quen / Tìm chữ với nhóm mới nhất: đủ lượt thì tự mở nhóm tiếp. Trả về true nếu vừa mở nhóm mới. */
+    practiceLetters() {
+      const open = this.lettersOpen();
+      if (open >= 12) return false;
+      const p = data.letters.practiced;
+      p[open] = (p[open] ?? 0) + 1;
+      const unlocked = p[open] >= ROUNDS_TO_UNLOCK;
+      if (unlocked) data.letters.open = open + 1;
+      save();
+      return unlocked;
+    },
     /** Ghi một lần bé chưa đúng ngay (cho Góc bố mẹ "điều bé hay nhầm"): stats[trò].misses[khoá]++. */
     recordMiss(id, key) {
       const st = (data.stats[id] ??= {});

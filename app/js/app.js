@@ -1,6 +1,6 @@
 // Bé Vui Học — điều hướng màn hình, trang chủ 3 tab, Góc bố mẹ (SPEC mục 3, 12).
 // Số phiên bản ghi ở 3 chỗ: đây, sw.js, package.json (test build.test.js kiểm tra).
-export const APP_VERSION = '0.3.0';
+export const APP_VERSION = '0.4.0';
 
 import { createStore, AGES } from './storage.js';
 import * as speech from './speech.js';
@@ -8,6 +8,7 @@ import { Sound } from './sound.js';
 import { GAMES, TABS, gamesFor } from './games/index.js';
 import { itemImg } from './items.js';
 import { createRound } from './round.js';
+import { LETTER_GROUPS, ROUNDS_TO_UNLOCK } from './letters.js';
 import { MODULES } from './games/modules.js';
 import { notices, onNotices, checkUpdate, applyUpdate, startNotices } from './notices.js';
 
@@ -176,6 +177,14 @@ const Screens = {
         <section><h3>⭐ Tiến độ của bé</h3><table class="progress">${rows}</table>
           ${store.checkWritable() ? '' : '<p class="warn" id="no-save">⚠️ Máy này không lưu được tiến độ (có thể đang ở chế độ ẩn danh).</p>'}
         </section>
+        <section id="letters-box"><h3>🔤 Chữ cái</h3>
+          <p>Bé học dần 12 nhóm chữ. Chơi "Làm quen chữ" và "Tìm chữ" đủ ${ROUNDS_TO_UNLOCK} lượt với nhóm mới nhất thì nhóm tiếp theo tự mở. Đang mở <b id="letters-open">${store.lettersOpen()}</b>/12 nhóm.</p>
+          <div class="letter-groups letter-font">${LETTER_GROUPS.map((g, k) => `<span class="lg ${k < store.lettersOpen() ? 'on' : ''}">${g.join(' ')}</span>`).join('')}</div>
+          <div class="row" style="justify-content:flex-start">
+            <button class="btn" id="open-next" ${store.lettersOpen() >= 12 ? 'disabled' : ''}>Mở nhóm tiếp theo</button>
+            <button class="btn" id="open-all" ${store.lettersOpen() >= 12 ? 'disabled' : ''}>Mở tất cả</button>
+          </div>
+        </section>
         <section><h3>🔊 Âm thanh và giọng bạn Cú</h3>
           <p>${device}</p>
           <div class="voice-pick" role="radiogroup" aria-label="Giọng bạn Cú">
@@ -206,6 +215,8 @@ const Screens = {
       navLock = false;
       render();
     });
+    $('#open-next').onclick = () => { Sound.click(); store.openLetters(store.lettersOpen() + 1); navLock = false; render(); };
+    $('#open-all').onclick = () => { Sound.click(); store.openLetters(12); navLock = false; render(); };
     $('#reset').onclick = () => {
       if (!confirm('Xoá toàn bộ tiến độ, bậc của các trò và sticker của bé? Cài đặt (tuổi, âm thanh) được giữ lại.')) return;
       if (!confirm('Chắc chắn xoá? Không lấy lại được đâu.')) return;
