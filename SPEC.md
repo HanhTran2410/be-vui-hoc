@@ -369,7 +369,7 @@ Kết quả dùng để chỉnh bậc và lời nói trước mốc sau. Các co
 | V-1 ✅ | **Toán:** T1 Đếm, T2 Lấy cho đủ, T3 Nhiều – ít, T4 Chữ số + khung lượt (gợi ý 4 lần, hướng dẫn mẫu, bậc tăng / giảm) | Test + **bé thử** |
 | V-2 ✅ | **Tư duy:** L1 Tìm bạn khác, L2 Quy luật, L3 Ghép đôi, L4 Phân loại, L5 Tìm bóng | Test + bé thử |
 | V-3 ✅ | **Chữ:** C1 Làm quen, C2 Tìm chữ, C3 Chữ đầu, C4 Hoa – thường | Test + bé thử |
-| V-4 | Toán, tư duy nâng cao: T5 To – nhỏ, T6 Hình khối, T7 Thêm – bớt, L6 Sắp thứ tự, L7 Nhớ hình | Test + bé thử |
+| V-4 ✅ | Toán, tư duy nâng cao: T5 To – nhỏ, T6 Hình khối, T7 Thêm – bớt, L6 Sắp thứ tự, L7 Nhớ hình | Test + bé thử |
 | V-5 | Album sticker (5 bộ), nhắc nghỉ, "điều bé hay nhầm", hoàn thiện UX | Test + bé thử |
 
 - Mỗi mốc: unit test + UI test đạt → nâng phiên bản → commit & đẩy lên → báo bạn để cho bé thử, rồi mới sang mốc sau.

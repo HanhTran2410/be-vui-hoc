@@ -71,6 +71,8 @@ export function createRound(root, ctx) {
       say: (ids, opts) => (me.gone ? Promise.resolve() : say(ids, opts)),
       wait: (ms) => new Promise((r) => later(() => { if (!me.gone) r(); }, ms)),
       sound, locked, isDemo: () => demoMode, gone: () => me.gone,
+      /** Câu này bé thấy khó (vd lật sai nhiều ở Nhớ hình): không tính 'đúng ngay', không gợi ý. */
+      noteMiss: () => { if (!me.gone && attempts === 0) { attempts = 1; recordMiss(); } },
     };
   }
 
@@ -101,7 +103,8 @@ export function createRound(root, ctx) {
     if (i >= questions.length) return finish();
     dots.forEach((d, k) => d.classList.toggle('now', k === i));
     show(questions[i]);
-    askNow();
+    // Trò có phần kể chuyện kèm hoạt ảnh (Thêm – bớt) tự nói câu hỏi trong intro(); bé chưa chạm được lúc đó.
+    if (view.intro) { setBusy(true); view.intro().finally(() => setBusy(false)); } else askNow();
     const nq = questions[i + 1];
     if (nq) speech.preload(mod.ask(nq).ids);
     touched();

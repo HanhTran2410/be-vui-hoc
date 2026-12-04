@@ -206,6 +206,15 @@ export const ITEMS = [
   // ---------- Người ----------
   I('baby', 'Baby', 'em bé', 'em bé', 'people', 'pink', 2, []),
   I('nurse', 'Health worker', 'cô y tá', 'y tá', 'people', 'white', 3, []),
+  I('child', 'Child', 'bạn nhỏ', 'bạn nhỏ', 'people', 'yellow', 2, []),
+  I('adult', 'Person', 'người lớn', 'người lớn', 'people', 'yellow', 3, []),
+  I('elder', 'Older person', 'ông bà', 'ông bà', 'people', 'white', 3, []),
+
+  // ---------- Câu chuyện thứ tự (trò Sắp thứ tự) ----------
+  I('potted', 'Potted plant', 'chậu cây', 'chậu cây', 'nature', 'green', 2, []),
+  I('sunrise', 'Sunrise', 'buổi sáng', 'bình minh', 'nature', 'orange', 5, ['sky']),
+  I('sunset', 'Sunset', 'buổi chiều', 'hoàng hôn', 'nature', 'orange', 5, ['sky']),
+  I('night', 'Night with stars', 'buổi tối', 'buổi tối', 'nature', 'blue', 5, ['sky']),
 ];
 
 export const GROUPS = {

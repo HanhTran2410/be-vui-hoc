@@ -12,5 +12,10 @@ import * as C1 from './c1.js';
 import * as C2 from './c2.js';
 import * as C3 from './c3.js';
 import * as C4 from './c4.js';
+import * as T5 from './t5.js';
+import * as T6 from './t6.js';
+import * as T7 from './t7.js';
+import * as L6 from './l6.js';
+import * as L7 from './l7.js';
 
-export const MODULES = { T1, T2, T3, T4, L1, L2, L3, L4, L5, C1, C2, C3, C4 };
+export const MODULES = { T1, T2, T3, T4, L1, L2, L3, L4, L5, C1, C2, C3, C4, T5, T6, T7, L6, L7 };
