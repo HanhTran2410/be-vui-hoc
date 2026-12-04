@@ -423,5 +423,12 @@
  "album.empty": "7fd5230ac9eacfccb76a28acbcafe25f125bcac7",
  "album.choose": "f08ac8764cfb7fb50f5f12461e39dab5081c0664",
  "album.done": "1d8aa747ae39d3e304cafc127a9e719ed0d9b882",
- "break.time": "2911ea841c0455f251e0a27b72e0f7d70ad2dc34"
+ "break.time": "2911ea841c0455f251e0a27b72e0f7d70ad2dc34",
+ "alpha.pick": "a79a7a40b71f00c4a76e499cc93cf0938bb6115c",
+ "alpha.lower": "eaeae756a36942cb31ecda7b1ecd745a55376b7d",
+ "alpha.upper": "eb2cad06e8cb3ce449b5505e7e18f916e32fb626",
+ "alpha.write": "6d78b8bbbc3014d35c21074effa4839081b5bc42",
+ "alpha.stroke": "0e089e1594322d1c09ab22b3b6cc8fbd7def29bf",
+ "alpha.trace": "a5ac6fa0f1d0933c9acfda881ac56017b9473b55",
+ "alpha.great": "f631021d9c485a714cfb3cf568eee749b378d3f4"
 }

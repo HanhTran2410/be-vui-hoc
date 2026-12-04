@@ -49,7 +49,7 @@ test('3 tab: Toán / Tư duy / Chữ đổi danh sách trò; tab được nhớ;
   await expect(line(page)).toHaveAttribute('data-line', 'common.tab.logic');
   expect(await cards(page)).toEqual(['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7']);
   await page.click('.home-tab[data-tab=letters]');
-  expect(await cards(page)).toEqual(['C1', 'C2', 'C3']); // 4 tuổi: chưa có Hoa – thường
+  expect(await cards(page)).toEqual(['C0', 'C1', 'C2', 'C3']); // 4 tuổi: chưa có Hoa – thường
   await page.reload();
   await page.click('#start');
   await expect(page.locator('.home-tab[data-tab=letters]')).toHaveClass(/on/);
@@ -72,11 +72,11 @@ test('Góc bố mẹ: nhấn giữ + phép nhân; đổi tuổi 3 → ẩn Thêm
   await page.click('.home-tab[data-tab=logic]');
   expect(await cards(page)).not.toContain('L6');
   await page.click('.home-tab[data-tab=letters]');
-  expect(await cards(page)).toEqual(['C1', 'C2']);
+  expect(await cards(page)).toEqual(['C0', 'C1', 'C2']);
   await openParents(page);
   await page.click('.age-btn[data-age="5"]');
   await page.click('#btn-home');
-  expect(await cards(page)).toEqual(['C1', 'C2', 'C3', 'C4']);
+  expect(await cards(page)).toEqual(['C0', 'C1', 'C2', 'C3', 'C4']);
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('beVuiHoc')));
   expect(saved.settings.age).toBe(5);
   expect(saved.schemaVersion).toBe(1);

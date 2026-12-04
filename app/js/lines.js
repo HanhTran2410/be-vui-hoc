@@ -132,6 +132,14 @@ export const LINES = {
   'c4.hint2': 'Chữ to và chữ nhỏ của cùng một chữ đọc giống nhau đấy!',
   'c4.pair': 'đi với',
   'c4.goOn': 'Con nối tiếp nhé!',
+  // Bảng chữ cái (SPEC-bang-chu)
+  'alpha.pick': 'Con chọn một chữ để học nhé!',
+  'alpha.lower': 'thường',
+  'alpha.upper': 'hoa',
+  'alpha.write': 'Mình cùng viết chữ',
+  'alpha.stroke': 'Nét',
+  'alpha.trace': 'Con lấy ngón tay tô theo chữ nhé! Bắt đầu từ chấm số một.',
+  'alpha.great': 'Con tô đẹp quá!',
   // Album sticker, nhắc nghỉ (SPEC 3.5, 12)
   'sticker.new': 'Con được sticker mới:',
   'sticker.setDone': 'Hoan hô! Con sưu tập đủ cả bộ rồi!',

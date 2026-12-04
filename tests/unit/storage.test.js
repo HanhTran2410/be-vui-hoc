@@ -53,12 +53,12 @@ test('migrate: chỉ giữ giá trị đúng kiểu', () => {
     schemaVersion: 1,
     settings: { age: 5, voice: 'files', speech: false, sound: 'x', breakMinutes: 15, tab: 'letters' },
     games: { T1: { level: 3, rounds: -1, recent: [5, 9, 'a', 4], lastPlayed: 'hôm qua', demoSeen: 1 }, X9: { level: 2 }, L2: 'hỏng' },
-    letters: { open: 6, practiced: { 1: 3, 13: 2, 2: -1 } },
+    letters: { open: 6, practiced: { 1: 3, 13: 2, 2: -1 }, seen: ['b', 'b', 'w', 'đ', 7] },
     stickers: { have: ['animals:dog', 'animals:dog', 3, 'lạ:xyz', 'sea:fish'], current: 'animals' },
   });
   assert.deepEqual(d.settings, { age: 5, voice: 'files', speech: false, sound: true, breakMinutes: 15, tab: 'letters' });
   assert.deepEqual(d.games, { T1: { level: 3, rounds: 0, recent: [5, 4], lastPlayed: null, demoSeen: false } });
-  assert.deepEqual(d.letters, { open: 6, practiced: { 1: 3 } });
+  assert.deepEqual(d.letters, { open: 6, practiced: { 1: 3 }, seen: ['b', 'đ'] });
   assert.deepEqual(d.stickers, { have: ['animals:dog', 'sea:fish'], current: 'animals' });
 });
 

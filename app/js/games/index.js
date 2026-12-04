@@ -1,7 +1,7 @@
 // Danh sách trò chơi (SPEC mục 4). ages[tuổi] = [bậc đầu, bậc cao nhất], hoặc null nếu trò không hiện ở tuổi đó.
 // ready: false = "Sắp có" (mỗi mốc mở thêm trò: V-1 Toán, V-2 Tư duy, V-3 Chữ, V-4 nâng cao).
 
-const G = (id, tab, name, icon, levels, ages, ready = false) => ({ id, tab, name, icon, levels, ages, ready });
+const G = (id, tab, name, icon, levels, ages, ready = false, screen = null) => ({ id, tab, name, icon, levels, ages, ready, screen });
 
 export const GAMES = [
   // 🔢 Toán
@@ -20,7 +20,8 @@ export const GAMES = [
   G('L5', 'logic', 'Tìm bóng', 'cat', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }, true),
   G('L6', 'logic', 'Sắp thứ tự', 'hatching', 3, { 3: null, 4: [1, 2], 5: [1, 3] }, true),
   G('L7', 'logic', 'Nhớ hình', 'puzzle', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }, true),
-  // 🔤 Chữ
+  // 🔤 Chữ — C0 là màn khám phá (screen), không phải trò có câu hỏi (SPEC-bang-chu)
+  G('C0', 'letters', 'Bảng chữ cái', 'pencil', 1, { 3: [1, 1], 4: [1, 1], 5: [1, 1] }, true, 'alphabet'),
   G('C1', 'letters', 'Làm quen chữ', 'book', 1, { 3: [1, 1], 4: [1, 1], 5: [1, 1] }, true),
   G('C2', 'letters', 'Tìm chữ', 'kite', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }, true),
   G('C3', 'letters', 'Chữ đầu tiên', 'fish', 3, { 3: null, 4: [1, 2], 5: [2, 3] }, true),

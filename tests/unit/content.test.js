@@ -51,9 +51,10 @@ test('chữ cái: 29 chữ; chữ đầu của từ bỏ dấu thanh, giữ dấ
   for (const w of ['chó', 'nho', 'khỉ', 'ngựa', 'quà', 'thỏ', 'trứng', 'phô mai', 'giường', 'ghế']) assert.equal(firstLetter(w), null, w);
 });
 
-test('danh sách trò: 18 trò (7 Toán, 7 Tư duy, 4 Chữ); bậc theo tuổi nằm trong số bậc của trò', () => {
-  assert.equal(GAMES.length, 18);
-  assert.deepEqual(TABS.map((t) => GAMES.filter((g) => g.tab === t.id).length), [7, 7, 4]);
+test('danh sách: 18 trò (7 Toán, 7 Tư duy, 4 Chữ) + Bảng chữ cái; bậc theo tuổi nằm trong số bậc của trò', () => {
+  assert.equal(GAMES.length, 19);
+  assert.deepEqual(TABS.map((t) => GAMES.filter((g) => g.tab === t.id && !g.screen).length), [7, 7, 4]);
+  assert.deepEqual(GAMES.filter((g) => g.screen).map((g) => g.id), ['C0']);
   for (const g of GAMES) {
     assert.ok(item(g.icon), `${g.id}: hình đại diện lạ`);
     for (const age of [3, 4, 5]) {
@@ -71,5 +72,6 @@ test('trò ẩn / hiện theo tuổi đúng SPEC (Thêm – bớt, Sắp thứ t
   assert.ok(!ids('logic', 3).includes('L6'));
   assert.ok(!ids('letters', 3).includes('C3'));
   assert.ok(!ids('letters', 4).includes('C4'));
-  assert.deepEqual(ids('letters', 5), ['C1', 'C2', 'C3', 'C4']);
+  assert.deepEqual(ids('letters', 5), ['C0', 'C1', 'C2', 'C3', 'C4']);
+  assert.deepEqual(ids('letters', 3), ['C0', 'C1', 'C2']); // Bảng chữ cái hiện ở mọi tuổi
 });

@@ -153,6 +153,8 @@ App miễn phí, chạy offline (PWA) cho bé **3–5 tuổi** **khám phá và 
 
 ### 4.3 🔤 Chữ — 29 chữ cái
 
+> Thẻ **Bảng chữ cái** (học chữ bất kỳ, cách viết, tập tô, từ liên quan) đứng đầu tab Chữ — xem [SPEC-bang-chu.md](SPEC-bang-chu.md).
+
 **12 nhóm học dần** (theo thứ tự "làm quen chữ cái" của chương trình mầm non):
 
 | Nhóm | Chữ | Nhóm | Chữ |

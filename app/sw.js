@@ -5,7 +5,7 @@
 // Thêm/bớt file trong app/ thì cập nhật ASSETS (test build.test.js báo nếu thiếu hoặc thừa).
 // Khối IMG do scripts/get-images.mjs tạo, khối AUDIO do scripts/gen-audio.py tạo.
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const PREFIX = 'be-vui-hoc-';
 const CACHE = `${PREFIX}${VERSION}`;
 const READY = `__ready-${VERSION}`; // đánh dấu: đã tải xong TẤT CẢ tài nguyên
@@ -59,6 +59,8 @@ const ASSETS = [
   'js/letters.js',
   'js/stickers.js',
   'js/misses.js',
+  'js/alphabet.js',
+  'js/strokes.js',
   'js/rng.js',
   'js/round.js',
   'audio/manifest.json',
@@ -254,6 +256,13 @@ const ASSETS = [
   'audio/album-empty.mp3',
   'audio/album-next.mp3',
   'audio/album-open.mp3',
+  'audio/alpha-great.mp3',
+  'audio/alpha-lower.mp3',
+  'audio/alpha-pick.mp3',
+  'audio/alpha-stroke.mp3',
+  'audio/alpha-trace.mp3',
+  'audio/alpha-upper.mp3',
+  'audio/alpha-write.mp3',
   'audio/break-time.mp3',
   'audio/c1-ask.mp3',
   'audio/c1-in.mp3',

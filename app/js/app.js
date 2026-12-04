@@ -1,6 +1,6 @@
 // Bé Vui Học — điều hướng màn hình, trang chủ 3 tab, Góc bố mẹ (SPEC mục 3, 12).
 // Số phiên bản ghi ở 3 chỗ: đây, sw.js, package.json (test build.test.js kiểm tra).
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.1.0';
 
 import { createStore, AGES } from './storage.js';
 import * as speech from './speech.js';
@@ -11,6 +11,7 @@ import { createRound } from './round.js';
 import { LETTER_GROUPS, ROUNDS_TO_UNLOCK } from './letters.js';
 import { SETS, stickerId, countIn, isDone, currentSet, nextSticker, ALL_STICKERS } from './stickers.js';
 import { topMisses } from './misses.js';
+import { boardHtml as alphaBoard, renderLetter } from './alphabet.js';
 import { MODULES } from './games/modules.js';
 import { notices, onNotices, checkUpdate, applyUpdate, startNotices } from './notices.js';
 
@@ -118,7 +119,7 @@ const Screens = {
         <button class="game-card ${g.ready ? '' : 'soon'}" data-id="${g.id}">
           ${itemImg(g.icon, 'card-ic')}
           <span class="name">${g.name}</span>
-          ${g.ready ? `<span class="dots" aria-label="${rounds} lượt">${Array.from({ length: 5 }, (_, i) => `<i class="${i < rounds ? 'on' : ''}"></i>`).join('')}</span>`
+          ${g.screen ? `<span class="soon-tag">${store.seenLetters.length}/29 chữ</span>` : g.ready ? `<span class="dots" aria-label="${rounds} lượt">${Array.from({ length: 5 }, (_, i) => `<i class="${i < rounds ? 'on' : ''}"></i>`).join('')}</span>`
             : '<span class="soon-tag">Sắp có</span>'}
         </button>`;
     }).join('');
@@ -135,7 +136,7 @@ const Screens = {
       Sound.click();
       const g = GAMES.find((x) => x.id === b.dataset.id);
       if (!g.ready) { b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); speech.say('common.comingSoon'); return; }
-      go('game', g.id);
+      go(g.screen ?? 'game', g.id);
     });
     const have = store.stickers.have.length;
     $side.innerHTML = `<button class="btn album-btn" id="album" aria-label="Album sticker">🎁 Album <span class="count">${have}/${ALL_STICKERS.length}</span></button>
@@ -175,6 +176,25 @@ const Screens = {
     if (!setId) speech.say(isDone(have, set) ? 'album.done' : 'album.open');
   },
 
+  /** Bảng chữ cái (SPEC-bang-chu): 29 ô, chọn chữ bất kỳ. */
+  alphabet() {
+    setTitle('Bảng chữ cái');
+    document.body.dataset.tab = 'letters';
+    $screen.innerHTML = alphaBoard(store.seenLetters);
+    $$('.alpha-tile').forEach((b) => b.onclick = () => { Sound.click(); go('letter', b.dataset.ch); });
+    speech.say('alpha.pick');
+  },
+
+  /** Học một chữ: thường + hoa, cách viết, tập viết, từ có chữ đó. */
+  letter(ch) {
+    setTitle(`Chữ ${ch} ${ch.toUpperCase()}`);
+    document.body.dataset.tab = 'letters';
+    current = renderLetter($screen, ch, {
+      speech, sound: Sound, store,
+      onNav: (to) => { stack[stack.length - 1].args = [to]; navLock = false; render(); },
+    });
+  },
+
   game(id) {
     const g = GAMES.find((x) => x.id === id);
     setTitle(g.name);
@@ -201,7 +221,8 @@ const Screens = {
       : 'Máy này chưa có giọng tiếng Việt, nên bạn Cú dùng giọng có sẵn trong app.';
     const rows = GAMES.filter((g) => g.ages[store.age]).map((g) => {
       const s = store.game(g.id);
-      return `<tr data-game="${g.id}"><td>${itemImg(g.icon, 'tiny')} ${g.name}</td><td>${g.ready ? `bậc ${s.level} · ${s.rounds} lượt` : 'Sắp có'}</td></tr>`;
+      const info = g.screen ? `đã xem ${store.seenLetters.length}/29 chữ` : g.ready ? `bậc ${s.level} · ${s.rounds} lượt` : 'Sắp có';
+      return `<tr data-game="${g.id}"><td>${itemImg(g.icon, 'tiny')} ${g.name}</td><td>${info}</td></tr>`;
     }).join('');
     $screen.innerHTML = `
       <div class="parents">

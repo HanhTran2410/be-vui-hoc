@@ -490,3 +490,53 @@ body[data-screen="game"][data-tab="letters"] { background-color: #fffaeb; }
 #break-hold.holding::after { width: 100%; transition: width 3s linear; }
 .misses { margin: 6px 0; padding-left: 20px; }
 .misses li { margin: 4px 0; }
+
+/* ---------- Bảng chữ cái (SPEC-bang-chu) ---------- */
+.alpha-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; width: min(100%, 860px); }
+.alpha-tile { --c: #4c9be8; position: relative; aspect-ratio: 1; border: 4px solid var(--c); border-radius: 22px; background: #fff; color: var(--c); cursor: pointer; box-shadow: 0 5px 0 var(--c); display: flex; align-items: center; justify-content: center; }
+.alpha-tile .lo { font-size: 52px; line-height: 1; margin-top: -8px; }
+.alpha-tile .up { position: absolute; right: 8px; top: 4px; font-size: 20px; opacity: .75; }
+.alpha-tile .tick { position: absolute; left: 6px; bottom: 2px; font-style: normal; font-size: 16px; color: #2fb36b; font-family: Nunito, sans-serif; }
+.alpha-tile.seen { background: color-mix(in srgb, var(--c) 10%, #fff); }
+.letter-page { --c: #ff6b6b; width: min(100%, 900px); display: grid; grid-template-columns: auto 1fr; grid-template-areas: "pair write" "words words" "nav nav"; gap: 14px; align-items: start; container-type: inline-size; }
+.pair { grid-area: pair; display: flex; flex-direction: column; gap: 10px; }
+.pair-letter { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 150px; height: 150px; border: 5px solid var(--c); border-radius: 30px; background: #fff; color: var(--c); font-size: 96px; line-height: 1; cursor: pointer; box-shadow: 0 6px 0 var(--c); }
+.pair-letter small { font: 700 15px Nunito, sans-serif; color: var(--muted); margin-top: 4px; }
+.write-box { grid-area: write; display: flex; flex-direction: column; gap: 8px; align-items: center; padding: 10px; background: #fff; border: 3px solid var(--line); border-radius: 26px; }
+.write-tabs, .write-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.btn.small { min-height: 48px; min-width: 48px; padding: 6px 12px; font-size: 17px; border-radius: 16px; }
+.btn.small.on { background: #fff3cf; border-color: var(--letters-strong); box-shadow: 0 4px 0 var(--letters-strong); }
+.write-actions .btn.small[data-a=lower], .write-actions .btn.small[data-a=upper] { font-family: Andika, Nunito, sans-serif; font-size: 24px; }
+.write-stage { position: relative; width: min(100%, 300px); aspect-ratio: 100 / 130; touch-action: none; }
+.write-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.write-svg .guides line { stroke: #c9d6e8; stroke-width: .7; stroke-dasharray: 2 2; }
+.write-svg .guides line.base { stroke: #9fb3cf; stroke-dasharray: none; }
+.write-svg .guides line.cap { display: none; }
+.write-stage[data-case=upper] .write-svg .guides line.cap { display: inline; }
+.write-svg .strokes path { fill: none; stroke: var(--c); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.write-svg.anim .strokes path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.write-svg.anim .strokes path.draw { stroke-dashoffset: 0; transition: stroke-dashoffset .9s ease-in-out; }
+.write-svg.guide .strokes path { stroke: #e6e9f0; stroke-width: 11; }
+.write-svg .start circle { fill: #2fb36b; }
+.write-svg .start text { font: 800 9px Nunito, sans-serif; fill: #2fb36b; }
+.write-svg.anim .start { opacity: 0; transition: opacity .2s; }
+.write-svg.anim .start.on { opacity: 1; }
+.trace-pad { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.words { grid-area: words; }
+.words h4 { margin: 0 0 8px; }
+.words h4 span { color: var(--c); font-size: 26px; }
+.word-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.word-card { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px; border: 3px solid var(--line); border-radius: 22px; background: #fff; cursor: pointer; box-shadow: 0 4px 0 var(--line); }
+.word-card img.it { width: 72px; }
+.word-card span { font-size: 26px; }
+.word-card .hl, .letter-page .hl { color: var(--c); background: #fff0c2; border-radius: 6px; padding: 0 2px; }
+.nav-letters { grid-area: nav; display: flex; justify-content: space-between; }
+.nav-letters .btn { font-family: Andika, Nunito, sans-serif; min-width: 120px; }
+@media (max-width: 700px) {
+  .letter-page { grid-template-columns: 1fr; grid-template-areas: "pair" "write" "words" "nav"; }
+  .pair { flex-direction: row; justify-content: center; }
+  .pair-letter { width: 120px; height: 120px; font-size: 76px; }
+  .alpha-board { grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 8px; }
+  .alpha-tile .lo { font-size: 42px; }
+  .word-list { grid-template-columns: repeat(2, 1fr); }
+}

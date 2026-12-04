@@ -1,7 +1,8 @@
 // Tiến độ + cài đặt (SPEC mục 10), lưu trong localStorage khoá "beVuiHoc".
 // Không bao giờ làm app treo: dữ liệu hỏng / lạ → về mặc định; không ghi được → bé vẫn chơi, Góc bố mẹ báo.
 
-import { OPEN_BY_AGE, ROUNDS_TO_UNLOCK } from './letters.js';
+import { OPEN_BY_AGE, ROUNDS_TO_UNLOCK, LETTER_INFO } from './letters.js';
+const LETTER_LIST = LETTER_INFO.map((x) => x.ch);
 import { award, ALL_STICKERS, SETS } from './stickers.js';
 
 export const KEY = 'beVuiHoc';
@@ -12,7 +13,7 @@ export const defaults = () => ({
   schemaVersion: SCHEMA_VERSION,
   settings: { age: 4, voice: 'device', speech: true, sound: true, breakMinutes: 0, tab: 'math' },
   games: {},
-  letters: { open: 0, practiced: {} },
+  letters: { open: 0, practiced: {}, seen: [] },
   stickers: { have: [], current: null },
   stats: {},
 });
@@ -46,6 +47,7 @@ export function migrate(raw) {
     }
   }
   if (isObj(raw.letters)) {
+    if (Array.isArray(raw.letters.seen)) d.letters.seen = [...new Set(raw.letters.seen.filter((x) => LETTER_LIST.includes(x)))];
     if (Number.isInteger(raw.letters.open) && raw.letters.open >= 0 && raw.letters.open <= 12) d.letters.open = raw.letters.open;
     if (isObj(raw.letters.practiced)) {
       for (const [k, v] of Object.entries(raw.letters.practiced)) if (/^([1-9]|1[0-2])$/.test(k) && nat(v)) d.letters.practiced[k] = v;
@@ -96,6 +98,9 @@ export function createStore(storage) {
     game,
     saveGame(id, g) { data.games[id] = { ...game(id), ...g }; save(); },
 
+    /** Bảng chữ cái: chữ bé đã xem (dấu ✓). */
+    get seenLetters() { return data.letters.seen; },
+    markLetterSeen(ch) { if (LETTER_LIST.includes(ch) && !data.letters.seen.includes(ch)) { data.letters.seen.push(ch); save(); } },
     /** Album sticker (SPEC 3.5). */
     get stickers() { return data.stickers; },
     /** Trao sticker sau một lượt → { got: {set, item, id} | null, setDone }. */
