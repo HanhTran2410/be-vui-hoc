@@ -5,7 +5,7 @@
 // Thêm/bớt file trong app/ thì cập nhật ASSETS (test build.test.js báo nếu thiếu hoặc thừa).
 // Khối IMG do scripts/get-images.mjs tạo, khối AUDIO do scripts/gen-audio.py tạo.
 
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 const PREFIX = 'be-vui-hoc-';
 const CACHE = `${PREFIX}${VERSION}`;
 const READY = `__ready-${VERSION}`; // đánh dấu: đã tải xong TẤT CẢ tài nguyên
@@ -33,6 +33,14 @@ const ASSETS = [
   'js/speech.js',
   'js/storage.js',
   'js/games/index.js',
+  'js/games/common.js',
+  'js/games/modules.js',
+  'js/games/t1.js',
+  'js/games/t2.js',
+  'js/games/t3.js',
+  'js/games/t4.js',
+  'js/rng.js',
+  'js/round.js',
   'audio/manifest.json',
   // IMG-BEGIN (do scripts/get-images.mjs tạo, đừng sửa tay)
   'img/airplane.webp',
@@ -218,6 +226,7 @@ const ASSETS = [
   'audio/common-chooseTab.mp3',
   'audio/common-comingSoon.mp3',
   'audio/common-idle.mp3',
+  'audio/common-letsCount.mp3',
   'audio/common-roundDone.mp3',
   'audio/common-soundOn.mp3',
   'audio/common-tab-letters.mp3',
@@ -429,6 +438,40 @@ const ASSETS = [
   'audio/praise-4.mp3',
   'audio/praise-5.mp3',
   'audio/praise-6.mp3',
+  'audio/round-again.mp3',
+  'audio/round-demo.mp3',
+  'audio/round-done.mp3',
+  'audio/round-look.mp3',
+  'audio/round-yourTurn.mp3',
+  'audio/t1-ask.mp3',
+  'audio/t1-ask2.mp3',
+  'audio/t1-hint2.mp3',
+  'audio/t1-tap.mp3',
+  'audio/t1-tapEnd.mp3',
+  'audio/t1-there.mp3',
+  'audio/t2-ask.mp3',
+  'audio/t2-ask2.mp3',
+  'audio/t2-askNum.mp3',
+  'audio/t2-empty.mp3',
+  'audio/t2-inBasket.mp3',
+  'audio/t2-less.mp3',
+  'audio/t2-more.mp3',
+  'audio/t2-need.mp3',
+  'audio/t2-pressDone.mp3',
+  'audio/t3-ask2.mp3',
+  'audio/t3-fewer.mp3',
+  'audio/t3-hint2.mp3',
+  'audio/t3-more.mp3',
+  'audio/t3-orSame.mp3',
+  'audio/t3-otherSide.mp3',
+  'audio/t3-sameSay.mp3',
+  'audio/t3-thisSide.mp3',
+  'audio/t4-countGroups.mp3',
+  'audio/t4-find.mp3',
+  'audio/t4-find2.mp3',
+  'audio/t4-group.mp3',
+  'audio/t4-hint2.mp3',
+  'audio/t4-looksLike.mp3',
   // AUDIO-END
 ];
 

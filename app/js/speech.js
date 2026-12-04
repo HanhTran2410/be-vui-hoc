@@ -50,9 +50,12 @@ export async function loadManifest() {
   } catch { /* không có file: dùng giọng máy */ }
 }
 
+let finishCurrent = null; // kết thúc lời hứa của file đang phát khi bị cắt ngang (pause không phát sự kiện ended)
+
 export function stop() {
   token++;
   if (current) { current.pause(); current = null; }
+  finishCurrent?.();
   synth?.cancel();
 }
 
@@ -74,7 +77,8 @@ function playFile(id, my) {
     cache.delete(id);
     try { a.currentTime = 0; } catch { /* chưa tải */ }
     current = a;
-    const done = () => { if (current === a) current = null; resolve(); };
+    const done = () => { if (current === a) current = null; if (finishCurrent === done) finishCurrent = null; resolve(); };
+    finishCurrent = done;
     a.onended = done;
     a.onerror = done;
     a.play().catch(done);
@@ -137,7 +141,7 @@ async function playList(list, my, gap) {
 }
 
 export const repeat = () => say(lastIds, lastOpts);
-export function setEnabled(v) { enabled = v; if (!v) { token++; if (current) current.pause(); synth?.cancel(); } }
+export function setEnabled(v) { enabled = v; if (!v) stop(); }
 export function setMode(m) { mode = VOICE_MODES.includes(m) ? m : 'device'; }
 export function setOnLine(fn) { onLine = fn; }
 export const hasAudioFiles = () => Object.keys(manifest).length > 0;

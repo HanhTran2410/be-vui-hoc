@@ -1,12 +1,14 @@
 // Bé Vui Học — điều hướng màn hình, trang chủ 3 tab, Góc bố mẹ (SPEC mục 3, 12).
 // Số phiên bản ghi ở 3 chỗ: đây, sw.js, package.json (test build.test.js kiểm tra).
-export const APP_VERSION = '0.1.0';
+export const APP_VERSION = '0.2.0';
 
 import { createStore, AGES } from './storage.js';
 import * as speech from './speech.js';
 import { Sound } from './sound.js';
 import { GAMES, TABS, gamesFor } from './games/index.js';
 import { itemImg } from './items.js';
+import { createRound } from './round.js';
+import { MODULES } from './games/modules.js';
 import { notices, onNotices, checkUpdate, applyUpdate, startNotices } from './notices.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -42,7 +44,7 @@ speech.setOnLine((text, id, source) => {
   void $owl.offsetWidth;
   $owl.classList.add('talk');
 });
-$owl.onclick = () => { Sound.click(); speech.repeat(); };
+$owl.onclick = () => { Sound.click(); if (current?.repeat) current.repeat(); else speech.repeat(); };
 
 // ---------- Điều hướng ----------
 let stack = [];
@@ -137,8 +139,21 @@ const Screens = {
   },
 
   game(id) {
-    // Các trò chơi được thêm từ mốc V-1.
-    setTitle(GAMES.find((g) => g.id === id)?.name ?? '');
+    const g = GAMES.find((x) => x.id === id);
+    setTitle(g.name);
+    document.body.dataset.tab = g.tab;
+    $side.innerHTML = '<button class="btn" id="repeat" aria-label="Nghe lại câu hỏi">🔊 Nghe lại</button>';
+    const round = createRound($screen, {
+      id, mod: MODULES[id], store, speech, sound: Sound,
+      onExit: (to) => {
+        if (to === 'again') { navLock = false; render(); return; }
+        stack = [{ name: 'home', args: [] }];
+        navLock = false;
+        render();
+      },
+    });
+    current = round;
+    $('#repeat').onclick = () => { Sound.click(); round.repeat(); };
   },
 
   parents() {

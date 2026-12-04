@@ -92,6 +92,14 @@ export function createStore(storage) {
     game,
     saveGame(id, g) { data.games[id] = { ...game(id), ...g }; save(); },
 
+    /** Ghi một lần bé chưa đúng ngay (cho Góc bố mẹ "điều bé hay nhầm"): stats[trò].misses[khoá]++. */
+    recordMiss(id, key) {
+      const st = (data.stats[id] ??= {});
+      const m = (st.misses ??= {});
+      m[key] = (m[key] ?? 0) + 1;
+      save();
+    },
+    stats(id) { return data.stats[id] ?? {}; },
     /** Xoá toàn bộ tiến độ, bậc, sticker (giữ cài đặt). */
     resetProgress() { const s = data.settings; data = defaults(); data.settings = s; save(); },
   };

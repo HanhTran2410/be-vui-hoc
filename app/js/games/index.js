@@ -5,10 +5,10 @@ const G = (id, tab, name, icon, levels, ages, ready = false) => ({ id, tab, name
 
 export const GAMES = [
   // 🔢 Toán
-  G('T1', 'math', 'Đếm', 'apple', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }),
-  G('T2', 'math', 'Lấy cho đủ', 'basket', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }),
-  G('T3', 'math', 'Nhiều hơn – ít hơn', 'cherries', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }),
-  G('T4', 'math', 'Chữ số', 'balloon', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }),
+  G('T1', 'math', 'Đếm', 'apple', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }, true),
+  G('T2', 'math', 'Lấy cho đủ', 'basket', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }, true),
+  G('T3', 'math', 'Nhiều hơn – ít hơn', 'cherries', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }, true),
+  G('T4', 'math', 'Chữ số', 'balloon', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }, true),
   G('T5', 'math', 'To – nhỏ', 'elephant', 4, { 3: [1, 2], 4: [1, 3], 5: [2, 4] }),
   G('T6', 'math', 'Hình khối', 'gift', 4, { 3: [1, 2], 4: [2, 3], 5: [2, 4] }),
   G('T7', 'math', 'Thêm – bớt', 'duck', 3, { 3: null, 4: [1, 2], 5: [1, 3] }),
