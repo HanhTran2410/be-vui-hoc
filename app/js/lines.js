@@ -138,7 +138,7 @@ export const LINES = {
   'alpha.upper': 'hoa',
   'alpha.write': 'Mình cùng viết chữ',
   'alpha.stroke': 'Nét',
-  'alpha.trace': 'Con lấy ngón tay tô theo chữ nhé! Bắt đầu từ chấm số một.',
+  'alpha.trace': 'Con lấy ngón tay tô theo nét đứt nhé! Bắt đầu từ chấm số một.',
   'alpha.great': 'Con tô đẹp quá!',
   // Album sticker, nhắc nghỉ (SPEC 3.5, 12)
   'sticker.new': 'Con được sticker mới:',

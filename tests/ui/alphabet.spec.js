@@ -67,27 +67,54 @@ async function drag(page, pts) {
 // vòng chữ o thường: tâm (50, 77.5), bán kính ~22
 const O_RING = Array.from({ length: 33 }, (_, t) => { const a = (t / 32) * Math.PI * 2; return [50 - 22 * Math.sin(a), 55 + 22.5 * (1 - Math.cos(a))]; });
 
-test('con tập viết: tô ra ngoài chữ không bị báo sai, chưa khen; tô theo nét ≥ 70% → Cú khen một lần; Xoá thì tô lại từ đầu', async ({ page }) => {
+/** Độ tô của từng nét: 0 = chưa tô, 1 = tô kín. */
+const filled = (page) => page.locator('.write-svg.trace .strokes path').evaluateAll((ps) => ps.map((p) => Math.round((1 - Number(p.style.strokeDashoffset)) * 100) / 100));
+
+test('con tập viết: chữ mẫu nét đứt; tô ra ngoài không bị báo sai, nét không được tô; tô theo vòng o → nét được tô màu, Cú khen; Xoá thì tô lại', async ({ page }) => {
   await openBoard(page);
   await page.click('.alpha-tile[data-ch="o"]');
   await page.click('[data-mode=trace]');
   await expect(line(page)).toHaveAttribute('data-line', 'alpha.trace');
   await expect(page.locator('.trace-pad')).toBeVisible();
+  await expect(page.locator('.write-svg.trace .dashes path')).toHaveCount(1);
   const stage = page.locator('.write-stage');
   // vẽ nguệch ngoạc ở góc trên — có mực nhưng không chạm nét chữ
   await drag(page, [[5, 5], [40, 8], [10, 20], [45, 22]]);
   expect(Number(await stage.getAttribute('data-ink'))).toBeGreaterThan(50);
-  expect(Number(await stage.getAttribute('data-coverage'))).toBeLessThan(10);
+  expect(await filled(page)).toEqual([0]);
   await expect(stage).not.toHaveAttribute('data-traced', /./);
   await expect(line(page)).toHaveAttribute('data-line', 'alpha.trace'); // không có câu "sai"
-  // tô theo vòng chữ o
-  await drag(page, O_RING);
-  expect(Number(await stage.getAttribute('data-coverage'))).toBeGreaterThanOrEqual(70);
+  // tô nửa vòng: nét được tô tới đó
+  await drag(page, O_RING.slice(0, 17));
+  const half = (await filled(page))[0];
+  expect(half).toBeGreaterThan(0.35);
+  expect(half).toBeLessThan(0.75);
+  // tô tiếp nửa còn lại (nhấc tay rồi tô tiếp vẫn được)
+  await drag(page, O_RING.slice(15));
+  expect(await filled(page)).toEqual([1]);
   await expect(stage).toHaveAttribute('data-traced', '1');
   await expect(line(page)).toHaveAttribute('data-line', 'alpha.great');
   await page.click('[data-a=clear]');
   await expect(stage).not.toHaveAttribute('data-ink', /./);
   await expect(stage).not.toHaveAttribute('data-traced', /./);
+  expect(await filled(page)).toEqual([0]);
+});
+
+test('con tập viết: tô lần lượt từng nét — tô nét 2 trước thì chưa tô màu; xong nét 1 thì Cú nói "Nét hai", sáng chấm số 2', async ({ page }) => {
+  await openBoard(page);
+  await page.click('.alpha-tile[data-ch="t"]'); // t thường: nét 1 dọc (46,30 → 46,92 → móc), nét 2 ngang (32,55 → 64,55)
+  await page.click('[data-mode=trace]');
+  const stage = page.locator('.write-stage');
+  await drag(page, [[32, 55], [40, 55], [48, 55], [56, 55], [64, 55]]); // nét ngang trước
+  expect(await filled(page)).toEqual([0, 0]);
+  await expect(page.locator('.write-svg.trace .start.on')).toHaveAttribute('data-k', '0');
+  await drag(page, [[46, 30], [46, 40], [46, 50], [46, 60], [46, 70], [46, 80], [46, 90], [48, 97], [54, 100], [62, 100]]);
+  await expect(stage).toHaveAttribute('data-strokes-done', '1');
+  await expect(line(page)).toHaveAttribute('data-line', 'alpha.stroke+num.2');
+  await expect(page.locator('.write-svg.trace .start.on')).toHaveAttribute('data-k', '1');
+  await drag(page, [[32, 55], [40, 55], [48, 55], [56, 55], [64, 55]]);
+  expect(await filled(page)).toEqual([1, 1]);
+  await expect(stage).toHaveAttribute('data-traced', '1');
 });
 
 test('◀ ▶ không quay vòng: ở chữ a nút ◀ tắt, ở chữ y nút ▶ tắt', async ({ page }) => {

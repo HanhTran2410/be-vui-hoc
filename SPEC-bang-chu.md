@@ -1,4 +1,4 @@
-# SPEC — 🔤 Bảng chữ cái (v1.1)
+# SPEC — 🔤 Bảng chữ cái (v1.2)
 
 Bổ sung cho `SPEC.md` mục 4.3. Bố mẹ yêu cầu (2026-12-04): trong tab Chữ có **một bảng chữ cái**, bé **chọn học chữ bất kỳ**, có **hướng dẫn cách viết**, có **chữ thường và chữ hoa**, và **các từ liên quan** đến chữ đó.
 
@@ -35,15 +35,19 @@ v1.1 cập nhật theo góp ý duyệt spec: nguồn tên chữ, dữ liệu né
 - **Không có nút tạm dừng**: chữ dài nhất chỉ 5 nét (khoảng 7 giây). Chạm chữ khác, chạm hình hay chuyển thường / hoa thì hoạt ảnh dừng ngay.
 - Dấu phụ (mũ ^ của â ê ô, dấu trăng của ă, râu của ơ ư, gạch ngang của đ) **luôn là nét cuối**, ở cả chữ thường và chữ hoa.
 
-### 3.3 👆 Con tập viết
-- Chữ mẫu hiện mờ, kèm chấm đầu và số từng nét. Bé tô bằng ngón tay; nét tô có màu tươi, dày.
-- **Không chấm điểm, không bao giờ báo "sai"**. Tô ra ngoài chữ chỉ để lại mực, Cú không nói gì.
-- **Tô xong** khi ngón tay đã đi qua **≥ 70%** các điểm mẫu dọc theo các nét:
-  - điểm mẫu cách nhau khoảng 4 đơn vị khung;
-  - "đi qua" = cách điểm mẫu ≤ 10 đơn vị khung (khoảng nửa bề dày nét tô);
-  - không bắt buộc đúng thứ tự hay hướng nét, vì bé 3–5 tuổi chỉ cần làm quen hình chữ.
-- Tô xong thì có tiếng ⭐ và Cú khen **một lần**.
-- Nút **🧽 Xoá**: xoá mực, tô lại từ đầu, được khen lại khi tô xong.
+### 3.3 👆 Con tập viết (kiểu vở tập tô — v1.2)
+- Chữ mẫu hiện bằng **nét đứt** mờ, giống vở tập tô. Cả màn "Cách viết" cũng có nét đứt bên dưới, Cú tô màu đè lên.
+- Bé tô **lần lượt từng nét**, theo thứ tự:
+  - nét đang tô có chấm đầu **sáng và nhấp nháy**; các nét sau mờ;
+  - ngón tay đi dọc nét tới đâu thì **nét đứt được tô màu tới đó**, chỉ theo hướng viết;
+  - mỗi lần chỉ tô tiếp tối đa khoảng 16 đơn vị khung; "chạm trúng" là cách điểm mẫu ≤ 10 đơn vị khung;
+  - nhấc tay giữa chừng thì phần đã tô giữ nguyên, bé tô tiếp được;
+  - xong một nét: tiếng "ting", Cú nói "Nét hai…", chấm của nét sau sáng lên.
+- Tô nét sau trước nét đang sáng thì nét đó **không được tô màu** (không báo sai).
+- Vệt ngón tay chỉ hiện mảnh và mờ, để bé thấy mình đang vẽ ở đâu.
+- **Không chấm điểm, không bao giờ báo "sai"**.
+- Xong mọi nét: tiếng ⭐, Cú khen "Con tô đẹp quá!".
+- Nút **🧽 Xoá**: tô lại từ nét 1.
 
 ### 3.4 Các từ có chữ này
 - **4 hình + từ**; chữ đó trong từ được tô màu. Chạm hình: Cú đọc tên.
@@ -95,8 +99,9 @@ v1.1 cập nhật theo góp ý duyệt spec: nguồn tên chữ, dữ liệu né
 - mở chữ: Cú đọc tên + từ ví dụ, tự vẽ từng nét kèm câu đếm; ✓ đã xem được nhớ ngay khi mở;
 - cách viết: đúng số nét, chuyển được thường / hoa;
 - tập viết:
-  - tô ra ngoài chữ → có mực, chưa khen, không có câu "sai";
-  - tô theo nét → độ phủ ≥ 70%, Cú khen;
+  - chữ mẫu nét đứt; tô ra ngoài chữ → có mực, nét không được tô, không có câu "sai";
+  - tô nửa nét → nét được tô khoảng một nửa; tô tiếp → kín nét, Cú khen;
+  - tô nét 2 trước nét 1 → chưa tô màu; xong nét 1 → Cú nói "Nét hai", chấm 2 sáng;
   - Xoá → hết mực, hết trạng thái "tô xong";
 - từ liên quan: chạm thì Cú đọc;
 - ◀ ▶ chuyển chữ; ở a nút ◀ tắt, ở y nút ▶ tắt;

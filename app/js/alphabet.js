@@ -8,7 +8,8 @@ import { num } from './lines.js';
 
 export const STROKE_MS = 1300;  // thời gian vẽ một nét (chậm cho trẻ nhỏ)
 export const TRACE_R = 10;      // bán kính "tô trúng" quanh điểm mẫu (đơn vị khung 100 × 130)
-export const TRACE_DONE = 0.7;  // tô qua ≥ 70% điểm mẫu = tô xong
+export const TRACE_AHEAD = 4;   // mỗi lần chỉ tô tới tối đa 4 điểm mẫu kế tiếp (~16 đơn vị) — không nhảy cóc
+export const TRACE_END = 1;     // còn ≤ 1 điểm mẫu (~4 đơn vị) tới cuối nét thì coi là xong nét
 
 /** Các điểm mẫu dọc theo nét (mỗi ~4 đơn vị khung), đo bằng chính trình duyệt. */
 function sampleStrokes(svg, strokes) {
@@ -89,11 +90,15 @@ function guides() {
   return `<g class="guides"><line x1="0" x2="${w}" y1="${top}" y2="${top}"/><line x1="0" x2="${w}" y1="${cap}" y2="${cap}" class="cap"/>
     <line x1="0" x2="${w}" y1="${mid}" y2="${mid}"/><line x1="0" x2="${w}" y1="${base}" y2="${base}" class="base"/><line x1="0" x2="${w}" y1="${low}" y2="${low}"/></g>`;
 }
-/** Khung viết: đường kẻ + nét chữ (mờ hoặc để vẽ dần) + chấm / số đầu nét. */
+/**
+ * Khung viết kiểu vở tập tô: đường kẻ + chữ mẫu NÉT ĐỨT mờ bên dưới + lớp tô màu (vẽ dần / tô dần) + chấm / số đầu nét.
+ * mode: 'guide' (chỉ nét đứt), 'anim' (Cú tô dần từng nét), 'trace' (bé tô từng nét).
+ */
 export function writeSvg(ch, kase, mode = 'anim') {
   const strokes = strokesOf(ch, kase);
   const marks = strokes.map((d, k) => { const p = startPoint(d); return `<g class="start" data-k="${k}"><circle cx="${p.x}" cy="${p.y}" r="4.5"/><text x="${p.x + 6}" y="${p.y - 5}">${k + 1}</text></g>`; }).join('');
   return `<svg class="write-svg ${mode}" viewBox="0 0 ${VIEW.w} ${VIEW.h}" aria-hidden="true">${guides()}
+    <g class="dashes">${strokes.map((d) => `<path d="${d}"/>`).join('')}</g>
     <g class="strokes">${strokes.map((d, k) => `<path d="${d}" pathLength="1" data-k="${k}"/>`).join('')}</g>${marks}</svg>`;
 }
 
@@ -165,18 +170,28 @@ export function renderLetter(root, ch, ctx) {
   }
 
   /**
-   * Tập viết: chữ mẫu mờ + bảng vẽ bằng ngón tay. Không chấm điểm, không báo sai khi tô ra ngoài.
-   * "Tô xong" = đã tô qua ≥ 70% các điểm mẫu dọc theo các nét (SPEC-bang-chu 3) → Cú khen một lần; tô lại bao nhiêu lần cũng được.
+   * Tập viết kiểu vở tập tô (SPEC-bang-chu 3.3): chữ mẫu nét đứt, bé tô LẦN LƯỢT từng nét.
+   * Ngón tay đi theo nét đang sáng tới đâu thì nét đứt được tô màu tới đó (chỉ tiến theo hướng viết).
+   * Xong nét này → nét sau sáng lên, Cú nói "Nét hai…". Xong mọi nét → Cú khen. Tô ra ngoài không báo sai.
    */
   function trace() {
     token++;
-    stage.innerHTML = `${writeSvg(ch, kase, 'guide')}<canvas class="trace-pad"></canvas>`;
+    stage.innerHTML = `${writeSvg(ch, kase, 'trace')}<canvas class="trace-pad"></canvas>`;
     stage.dataset.case = kase;
     delete stage.dataset.ink;
-    delete stage.dataset.coverage;
     delete stage.dataset.traced;
-    const samples = sampleStrokes(stage.querySelector('svg'), strokesOf(ch, kase));
-    const hit = new Set();
+    const svg = stage.querySelector('svg');
+    const paths = [...svg.querySelectorAll('.strokes path')];
+    const starts = [...svg.querySelectorAll('.start')];
+    const samples = strokesOf(ch, kase).map((d) => sampleStrokes(svg, [d]));
+    let k = 0, prog = -1; // nét đang tô, điểm mẫu xa nhất đã tô tới
+    const paint = () => {
+      paths.forEach((p, i) => p.style.strokeDashoffset = String(i < k ? 0 : i > k ? 1 : 1 - Math.max(0, prog) / (samples[k].length - 1)));
+      starts.forEach((s, i) => { s.classList.toggle('on', i === k); s.classList.toggle('done', i < k); });
+      stage.dataset.stroke = String(k);
+      stage.dataset.strokesDone = String(k);
+    };
+    paint();
     const cv = stage.querySelector('canvas');
     const r = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
@@ -185,18 +200,28 @@ export function renderLetter(root, ch, ctx) {
     const g = cv.getContext('2d');
     g.scale(dpr, dpr);
     g.lineCap = 'round'; g.lineJoin = 'round';
-    g.lineWidth = Math.max(10, r.width / 14);
-    g.strokeStyle = getComputedStyle(root.querySelector('.letter-page')).getPropertyValue('--c').trim() || '#ff6b6b';
-    let drawing = false, last = null, length = 0, praised = false;
+    g.lineWidth = Math.max(4, r.width / 40); // vệt ngón tay mảnh, mờ — phần tô chính là nét chữ được tô màu
+    g.strokeStyle = 'rgba(90, 110, 140, .35)';
+    let drawing = false, last = null, length = 0;
     const scale = r.width / VIEW.w; // khung viết giữ đúng tỉ lệ 100 × 130
     const pos = (e) => { const b = cv.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
-    /** Đánh dấu các điểm mẫu gần chỗ ngón tay đi qua (bán kính TRACE_R đơn vị khung). */
+    /**
+     * Ngón tay ở gần các điểm mẫu KẾ TIẾP của nét đang tô (trong bán kính TRACE_R, nhìn trước TRACE_AHEAD điểm)
+     * → tô tới đó. Không nhảy cóc, không tô ngược hướng.
+     */
     const cover = (p) => {
+      if (k >= samples.length) return;
       const vx = p.x / scale, vy = p.y / scale;
-      samples.forEach((s, i) => { if (!hit.has(i) && Math.hypot(s.x - vx, s.y - vy) <= TRACE_R) hit.add(i); });
-      const cov = samples.length ? hit.size / samples.length : 0;
-      stage.dataset.coverage = String(Math.round(cov * 100));
-      return cov;
+      const s = samples[k];
+      for (let i = Math.min(s.length - 1, prog + TRACE_AHEAD); i > prog; i--) {
+        if (Math.hypot(s[i].x - vx, s[i].y - vy) <= TRACE_R) { prog = i; break; }
+      }
+      if (prog >= s.length - 1 - TRACE_END) { // xong nét này
+        k++; prog = -1;
+        if (k < samples.length) { sound.move(); speech.say(['alpha.stroke', num(k + 1)]); }
+        else { stage.dataset.traced = '1'; sound.star(); speech.say('alpha.great'); }
+      }
+      paint();
     };
     cv.addEventListener('pointerdown', (e) => { drawing = true; last = pos(e); cv.setPointerCapture?.(e.pointerId); g.beginPath(); g.arc(last.x, last.y, g.lineWidth / 2, 0, Math.PI * 2); g.fillStyle = g.strokeStyle; g.fill(); cover(last); });
     cv.addEventListener('pointermove', (e) => {
@@ -210,11 +235,7 @@ export function renderLetter(root, ch, ctx) {
       last = p;
       stage.dataset.ink = String(Math.round(length));
     });
-    const up = () => {
-      if (!drawing) return;
-      drawing = false;
-      if (!praised && samples.length && hit.size / samples.length >= TRACE_DONE) { praised = true; stage.dataset.traced = '1'; sound.star(); speech.say('alpha.great'); }
-    };
+    const up = () => { drawing = false; };
     cv.addEventListener('pointerup', up);
     cv.addEventListener('pointercancel', up);
     speech.say('alpha.trace');
