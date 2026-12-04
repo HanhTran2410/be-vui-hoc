@@ -58,12 +58,11 @@ async function playRound(page, id) {
   await expect(page.locator('.overlay.round-end')).toBeVisible({ timeout: 5000 });
 }
 
-test('tab Tư duy: 5 trò đã mở, Sắp thứ tự và Nhớ hình vẫn "Sắp có"', async ({ page }) => {
+test('tab Tư duy: đủ 7 trò đã mở (4 tuổi)', async ({ page }) => {
   await page.goto('./');
   await page.click('#start');
   await page.click('.home-tab[data-tab=logic]');
-  for (const id of ['L1', 'L2', 'L3', 'L4', 'L5']) await expect(page.locator(`.game-card[data-id=${id}]`)).not.toHaveClass(/soon/);
-  for (const id of ['L6', 'L7']) await expect(page.locator(`.game-card[data-id=${id}]`)).toHaveClass(/soon/);
+  for (const id of ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7']) await expect(page.locator(`.game-card[data-id=${id}]`)).not.toHaveClass(/soon/);
 });
 
 for (const [id, level] of [['L1', 1], ['L1', 3], ['L2', 1], ['L2', 4], ['L3', 1], ['L3', 4], ['L4', 1], ['L4', 3], ['L5', 1], ['L5', 4]]) {

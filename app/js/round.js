@@ -12,6 +12,7 @@
 
 import { PRAISE } from './lines.js';
 import { gameById } from './games/index.js';
+import { itemImg } from './items.js';
 
 export const ROUND = { count: 5, lockMs: 400, nextMs: 1100, idleMs: 15000, idleTimes: 2, demoAfterDays: 14 };
 const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#ffc83d" stroke="#e0a000" stroke-width="1.2" stroke-linejoin="round"/></svg>';
@@ -131,7 +132,7 @@ export function createRound(root, ctx) {
     }
     if (demoMode) return;
     attempts++;
-    if (attempts === 1) recordMiss();
+    if (attempts === 1) recordMiss(answer);
     root.querySelector('.round').dataset.attempts = String(attempts);
     view.shake?.(answer);
     if (attempts === 1) { say('common.tryAgain'); return; }
@@ -141,8 +142,8 @@ export function createRound(root, ctx) {
     try { await view.hint(Math.min(attempts, 4)); } finally { setBusy(false); }
   }
 
-  function recordMiss() {
-    const key = mod.missKey?.(q);
+  function recordMiss(answer) {
+    const key = mod.missKey?.(q, answer);
     if (key == null) return;
     store.recordMiss(id, String(key));
   }
@@ -184,13 +185,16 @@ export function createRound(root, ctx) {
     root.querySelector('.round').dataset.firstTry = String(firstTry);
     confetti();
     sound.win();
-    say('round.done');
+    // Sticker (SPEC 3.5): mỗi lượt xong luôn được 1 sticker theo thứ tự của bộ đang sưu tập.
+    const st = store.awardSticker?.() ?? { got: null };
+    say(st.got ? ['round.done', 'sticker.new', `item.${st.got.item}`, ...(st.setDone ? ['sticker.setDone'] : [])] : 'round.done');
     const ov = document.createElement('div');
     ov.className = 'overlay round-end';
     ov.innerHTML = `
       <div class="win-card" role="dialog" aria-label="Xong một lượt">
         <div class="win-star">${STAR}</div>
         <h2>Giỏi quá!</h2>
+        ${st.got ? `<div class="new-sticker" data-sticker="${st.got.id}">${itemImg(st.got.item)}<span>Sticker mới${st.setDone ? ' — đủ cả bộ! ✨' : ''}</span></div>` : ''}
         <div class="row">
           <button class="btn primary big" data-a="again">🔁 Chơi tiếp</button>
           <button class="btn big" data-a="other">🎮 Trò khác</button>

@@ -1,0 +1,49 @@
+// "Điều bé hay nhầm" cho Góc bố mẹ (SPEC 12): đổi khoá ghi lỗi của từng trò thành câu dễ hiểu.
+// Chỉ bố mẹ xem; bé không bao giờ thấy số lần sai.
+
+import { gameById } from './games/index.js';
+
+const SHAPE = { circle: 'hình tròn', square: 'hình vuông', triangle: 'hình tam giác', rect: 'hình chữ nhật', star: 'hình ngôi sao', heart: 'hình trái tim', oval: 'hình bầu dục' };
+const T5 = { bigger: 'to hơn', smaller: 'nhỏ hơn', biggest: 'to nhất', smallest: 'nhỏ nhất', tallest: 'cao nhất', shortest: 'thấp nhất', longest: 'dài nhất', shortLen: 'ngắn nhất', order: 'xếp từ nhỏ đến to' };
+const L1 = { same: 'tìm hình khác (hai hình giống hệt)', group: 'tìm hình khác nhóm', color: 'tìm hình khác màu', tag: 'tìm con vật biết bay / biết bơi' };
+const L3 = { same: 'nối hình giống nhau', food: 'nối con vật với món ăn', together: 'nối đồ đi cùng nhau' };
+const L4 = { color: 'phân loại theo màu', group: 'phân loại con vật / đồ ăn', fly: 'phân loại biết bay', swim: 'phân loại biết bơi' };
+const L5 = { animal: 'bóng con vật', vehicle: 'bóng xe cộ', fruit: 'bóng trái cây', veg: 'bóng rau củ', toy: 'bóng đồ chơi', thing: 'bóng đồ dùng', clothes: 'bóng quần áo' };
+const L6 = { size: 'xếp nhỏ → to', chicken: 'chuyện con gà', plant: 'chuyện cái cây', person: 'chuyện lớn lên', day: 'buổi trong ngày' };
+
+/** Một khoá lỗi → câu cho bố mẹ. */
+export function describeMiss(id, key) {
+  switch (id) {
+    case 'T1': return `đếm ${key}`;
+    case 'T2': return `lấy đủ ${key}`;
+    case 'T3': return { more: 'bên nào nhiều hơn', fewer: 'bên nào ít hơn', same: 'hai bên bằng nhau' }[key] ?? key;
+    case 'T4': return `nhận số ${key}`;
+    case 'T5': return T5[key] ?? key;
+    case 'T6': return SHAPE[key] ?? key;
+    case 'T7': return key === '+' ? 'phép thêm' : 'phép bớt';
+    case 'L1': return L1[key] ?? key;
+    case 'L2': return key === 'grow' ? 'dãy chấm lớn dần' : `quy luật ${key}`;
+    case 'L3': return L3[key] ?? key;
+    case 'L4': return L4[key] ?? key;
+    case 'L5': return L5[key] ?? key;
+    case 'L6': return L6[key] ?? key;
+    case 'L7': return `nhớ ${key} thẻ`;
+    case 'C2': { const [want, got] = key.split('-'); return got ? `nhầm chữ ${want} với ${got}` : `tìm chữ ${want}`; }
+    case 'C3': return `chữ đầu "${key}"`;
+    case 'C4': return 'nối chữ hoa – chữ thường';
+    default: return key;
+  }
+}
+
+/** Danh sách điều bé hay nhầm: [{ game, name, items: [{ text, n }] }], mỗi trò tối đa `top` điều, chỉ điều nhầm ≥ `min` lần. */
+export function topMisses(stats, { top = 3, min = 2 } = {}) {
+  const out = [];
+  for (const [id, st] of Object.entries(stats ?? {})) {
+    const g = gameById(id);
+    if (!g || !st?.misses) continue;
+    const items = Object.entries(st.misses).filter(([, n]) => n >= min).sort((a, b) => b[1] - a[1]).slice(0, top)
+      .map(([k, n]) => ({ text: describeMiss(id, k), n }));
+    if (items.length) out.push({ game: id, name: g.name, items });
+  }
+  return out;
+}

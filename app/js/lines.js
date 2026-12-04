@@ -132,6 +132,15 @@ export const LINES = {
   'c4.hint2': 'Chữ to và chữ nhỏ của cùng một chữ đọc giống nhau đấy!',
   'c4.pair': 'đi với',
   'c4.goOn': 'Con nối tiếp nhé!',
+  // Album sticker, nhắc nghỉ (SPEC 3.5, 12)
+  'sticker.new': 'Con được sticker mới:',
+  'sticker.setDone': 'Hoan hô! Con sưu tập đủ cả bộ rồi!',
+  'album.open': 'Đây là album sticker của con! Mỗi lượt chơi xong, con được thêm một sticker.',
+  'album.next': 'Chơi xong một lượt nữa là con được sticker này đấy!',
+  'album.empty': 'Ô này còn trống. Con chơi thêm để nhận nhé!',
+  'album.choose': 'Được rồi, mình sưu tập bộ này nhé!',
+  'album.done': 'Bộ này con sưu tập đủ rồi! Giỏi quá!',
+  'break.time': 'Mình nghỉ mắt một chút nhé! Con đi uống nước, vận động một chút rồi quay lại chơi tiếp nha.',
   // T5 To – nhỏ, cao – thấp, dài – ngắn
   't5.bigger': 'Cái nào to hơn?', 't5.smaller': 'Cái nào nhỏ hơn?',
   't5.biggest': 'Cái nào to nhất?', 't5.smallest': 'Cái nào nhỏ nhất?',

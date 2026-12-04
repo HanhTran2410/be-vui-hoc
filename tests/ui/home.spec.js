@@ -41,7 +41,7 @@ test('chạy dưới /be-vui-hoc/: không 404, không lỗi JS; màn chào → t
   expect(bad).toEqual([]);
 });
 
-test('3 tab: Toán / Tư duy / Chữ đổi danh sách trò; tab được nhớ; trò chưa có → "Sắp có"', async ({ page }) => {
+test('3 tab: Toán / Tư duy / Chữ đổi danh sách trò; tab được nhớ; không còn trò "Sắp có"', async ({ page }) => {
   await page.goto('./');
   await page.click('#start');
   expect(await cards(page)).toEqual(['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']);
@@ -54,9 +54,7 @@ test('3 tab: Toán / Tư duy / Chữ đổi danh sách trò; tab được nhớ;
   await page.click('#start');
   await expect(page.locator('.home-tab[data-tab=letters]')).toHaveClass(/on/);
   await page.click('.home-tab[data-tab=math]');
-  await page.click('.game-card[data-id=T5]'); // trò chưa làm (mốc V-4)
-  await expect(line(page)).toHaveAttribute('data-line', 'common.comingSoon');
-  await expect(page.locator('#title')).toHaveText('Bé Vui Học');
+  await expect(page.locator('.game-card.soon')).toHaveCount(0);
 });
 
 test('Góc bố mẹ: nhấn giữ + phép nhân; đổi tuổi 3 → ẩn Thêm – bớt, Sắp thứ tự, Chữ đầu; 5 tuổi → có Hoa – thường', async ({ page }) => {

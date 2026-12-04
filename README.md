@@ -5,6 +5,14 @@ App cho bé **3–5 tuổi** vui học **Toán, Tư duy và Chữ cái tiếng V
 - Link app: https://hanhtran2410.github.io/be-vui-hoc/
 - Thiết kế chi tiết: [SPEC.md](SPEC.md)
 
+## Có gì trong app (bản 1.0)
+- **🔢 Toán (7 trò):** Đếm · Lấy cho đủ · Nhiều hơn – ít hơn · Chữ số · To – nhỏ · Hình khối · Thêm – bớt
+- **🧩 Tư duy (7 trò):** Tìm bạn khác · Quy luật · Ghép đôi · Phân loại · Tìm bóng · Sắp thứ tự · Nhớ hình
+- **🔤 Chữ (4 trò):** Làm quen chữ · Tìm chữ · Chữ đầu tiên · Chữ hoa – chữ thường (29 chữ, 12 nhóm học dần, đọc theo tên chữ)
+- Mỗi lượt 5 câu; sai thì Cú gợi ý dần rồi làm cùng bé — không điểm, không "sai rồi". Độ khó tự tăng / giảm theo bé trong mức tuổi bố mẹ chọn.
+- **🎁 Album sticker:** mỗi lượt xong được 1 sticker (5 bộ × 12).
+- **Góc bố mẹ:** tuổi của bé, tiến độ từng trò, điều bé hay nhầm, nhóm chữ, nhắc nghỉ 10 / 15 / 20 phút, giọng Cú.
+
 ## Cài lên iPad / iPhone
 1. Mở link app bằng **Safari** khi có Wi-Fi, chờ một lúc để app tải hết (Góc bố mẹ → "Chơi không cần mạng" báo ✅).
 2. Bấm nút Chia sẻ → **Thêm vào Màn hình chính**. Luôn mở app từ biểu tượng 🦉 trên Màn hình chính.

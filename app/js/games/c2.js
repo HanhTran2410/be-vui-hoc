@@ -37,7 +37,7 @@ export function generate({ level, seed, count, letters = 12 }) {
 
 export const check = (q, a) => Number(a) === q.answer;
 export const ask = (q) => ({ ids: q.balloon ? ['c2.balloon', letterLine(q.target), 'c2.balloon2'] : ['c2.find', letterLine(q.target), 'c2.find2'] });
-export const missKey = (q) => q.target;
+export const missKey = (q, a) => (q.cards[Number(a)] ? `${q.target}-${q.cards[Number(a)].ch}` : q.target); // 'b-d' = cần tìm b mà chạm d
 export const onRoundEnd = (store) => store.practiceLetters();
 
 const COLORS = ['#ff6b6b', '#4c9be8', '#2fb36b', '#f4a024', '#a66cff', '#ff8fb1'];

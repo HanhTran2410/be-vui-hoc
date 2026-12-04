@@ -86,3 +86,9 @@ test('giọng đọc: mọi câu thoại có MP3, file đúng tên theo mã câu
   const missing = Object.keys(LINES).filter((id) => !manifest[id]);
   assert.deepEqual(missing, [], 'thiếu MP3 — chạy python scripts/gen-audio.py --engine piper');
 });
+
+test('không gọi .forEach trên $(…) (một phần tử) — phải là $$(…) (danh sách)', async () => {
+  for (const f of (await walk(path.join(app, 'js'))).map((x) => `app/js/${x}`)) {
+    assert.doesNotMatch(await read(f), /(^|[^$])\$\('[^']*'(, [a-z]+)?\)\.forEach/m, f);
+  }
+});

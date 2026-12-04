@@ -2,6 +2,7 @@
 // Không bao giờ làm app treo: dữ liệu hỏng / lạ → về mặc định; không ghi được → bé vẫn chơi, Góc bố mẹ báo.
 
 import { OPEN_BY_AGE, ROUNDS_TO_UNLOCK } from './letters.js';
+import { award, ALL_STICKERS, SETS } from './stickers.js';
 
 export const KEY = 'beVuiHoc';
 export const SCHEMA_VERSION = 1;
@@ -51,8 +52,9 @@ export function migrate(raw) {
     }
   }
   if (isObj(raw.stickers)) {
-    if (Array.isArray(raw.stickers.have)) d.stickers.have = [...new Set(raw.stickers.have.filter((x) => typeof x === 'string'))];
-    if (typeof raw.stickers.current === 'string') d.stickers.current = raw.stickers.current;
+    // Chỉ giữ sticker có thật (đổi bộ sticker ở bản sau thì sticker lạ bị bỏ, không làm hỏng album).
+    if (Array.isArray(raw.stickers.have)) d.stickers.have = [...new Set(raw.stickers.have.filter((x) => ALL_STICKERS.includes(x)))];
+    if (SETS.some((s) => s.id === raw.stickers.current)) d.stickers.current = raw.stickers.current;
   }
   if (isObj(raw.stats)) {
     for (const [id, st] of Object.entries(raw.stats)) if (/^[TLC]\d$/.test(id) && isObj(st)) d.stats[id] = st;
@@ -94,6 +96,20 @@ export function createStore(storage) {
     game,
     saveGame(id, g) { data.games[id] = { ...game(id), ...g }; save(); },
 
+    /** Album sticker (SPEC 3.5). */
+    get stickers() { return data.stickers; },
+    /** Trao sticker sau một lượt → { got: {set, item, id} | null, setDone }. */
+    awardSticker() {
+      const r = award(data.stickers);
+      data.stickers = { have: r.have, current: r.current };
+      save();
+      return { got: r.got, setDone: r.setDone };
+    },
+    /** Bé chọn bộ muốn sưu tập tiếp (chỉ bộ chưa xong). */
+    chooseSet(id) { data.stickers.current = id; save(); },
+    /** Nhắc nghỉ: 0 (tắt) / 10 / 15 / 20 phút. */
+    get breakMinutes() { return data.settings.breakMinutes; },
+    set breakMinutes(v) { data.settings.breakMinutes = [0, 10, 15, 20].includes(v) ? v : 0; save(); },
     /** Số nhóm chữ đang mở: theo tuổi, hoặc nhiều hơn nếu bé đã học / bố mẹ đã mở (SPEC 4.3). */
     lettersOpen(age = data.settings.age) { return Math.min(12, Math.max(OPEN_BY_AGE[age] ?? 2, data.letters.open)); },
     openLetters(n) { data.letters.open = Math.min(12, Math.max(0, n)); save(); },

@@ -50,7 +50,7 @@ for (const id of ['T1', 'T2', 'T3', 'T4']) {
     await openGame(page, id);
     await playRound(page, id);
     await expect(round(page)).toHaveAttribute('data-first-try', '5');
-    await expect(line(page)).toHaveAttribute('data-line', 'round.done');
+    await expect(line(page)).toHaveAttribute('data-line', /^round\.done\+sticker\.new\+item\./); // + sticker mới (V-5)
     expect((await saved(page)).games[id].rounds).toBe(1);
     await page.click('.overlay [data-a=again]');
     await expect(page.locator('.progress5 i.done')).toHaveCount(0);

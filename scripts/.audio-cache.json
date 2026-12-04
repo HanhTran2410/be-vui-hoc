@@ -415,5 +415,13 @@
  "item.potted": "974b8a44407255be9e271221d20244cd8c57dd76",
  "item.sunrise": "ce89f6c1be9afac33c6eb066301c71725754968b",
  "item.sunset": "5081212a3914179d3f71303bde98b26473a8245e",
- "item.night": "101064a169064ed107b12a9db4cca79ffa2a22da"
+ "item.night": "101064a169064ed107b12a9db4cca79ffa2a22da",
+ "sticker.new": "7b39f1a87cb0cad17c62395b074ddcf84fea83d7",
+ "sticker.setDone": "e94838737b4b06a7c0e35f30e4c6a0c81d8ade6b",
+ "album.open": "22f7c9675e34925142700e774bfec4a6f0a06532",
+ "album.next": "feae7abc7dcc1d37bb5554c1f58fefd9864bfa61",
+ "album.empty": "7fd5230ac9eacfccb76a28acbcafe25f125bcac7",
+ "album.choose": "f08ac8764cfb7fb50f5f12461e39dab5081c0664",
+ "album.done": "1d8aa747ae39d3e304cafc127a9e719ed0d9b882",
+ "break.time": "2911ea841c0455f251e0a27b72e0f7d70ad2dc34"
 }

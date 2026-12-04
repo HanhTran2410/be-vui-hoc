@@ -1,6 +1,6 @@
 // Bé Vui Học — điều hướng màn hình, trang chủ 3 tab, Góc bố mẹ (SPEC mục 3, 12).
 // Số phiên bản ghi ở 3 chỗ: đây, sw.js, package.json (test build.test.js kiểm tra).
-export const APP_VERSION = '0.5.0';
+export const APP_VERSION = '1.0.0';
 
 import { createStore, AGES } from './storage.js';
 import * as speech from './speech.js';
@@ -9,6 +9,8 @@ import { GAMES, TABS, gamesFor } from './games/index.js';
 import { itemImg } from './items.js';
 import { createRound } from './round.js';
 import { LETTER_GROUPS, ROUNDS_TO_UNLOCK } from './letters.js';
+import { SETS, stickerId, countIn, isDone, currentSet, nextSticker, ALL_STICKERS } from './stickers.js';
+import { topMisses } from './misses.js';
 import { MODULES } from './games/modules.js';
 import { notices, onNotices, checkUpdate, applyUpdate, startNotices } from './notices.js';
 
@@ -66,6 +68,7 @@ function render() {
   $bubble.classList.remove('show');
   Screens[name](...args);
   updateBell();
+  if (breakDue() && name !== 'splash' && name !== 'parents') showBreak();
   navLock = true;
   document.body.dataset.ready = 'false';
   setTimeout(() => { navLock = false; document.body.dataset.ready = 'true'; }, 250);
@@ -134,9 +137,42 @@ const Screens = {
       if (!g.ready) { b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); speech.say('common.comingSoon'); return; }
       go('game', g.id);
     });
-    $side.innerHTML = `<button class="btn ghost" id="parents" aria-label="Góc bố mẹ: nhấn giữ 3 giây">🔒 Góc bố mẹ</button>
+    const have = store.stickers.have.length;
+    $side.innerHTML = `<button class="btn album-btn" id="album" aria-label="Album sticker">🎁 Album <span class="count">${have}/${ALL_STICKERS.length}</span></button>
+      <button class="btn ghost" id="parents" aria-label="Góc bố mẹ: nhấn giữ 3 giây">🔒 Góc bố mẹ</button>
       <span class="app-version" id="app-version">v${APP_VERSION}</span>`;
     parentGate($('#parents'));
+    $('#album').onclick = () => { Sound.click(); go('album'); };
+  },
+
+  /** Album sticker (SPEC 3.5): 5 bộ; ô sticker tiếp theo hiện bóng mờ "?"; chạm sticker nghe tên. */
+  album(setId) {
+    setTitle('Album sticker');
+    const have = store.stickers.have;
+    const cur = currentSet(have, store.stickers.current);
+    const set = SETS.find((x) => x.id === setId) ?? cur ?? SETS[0];
+    const next = nextSticker(have, store.stickers.current);
+    const tabs = SETS.map((x) => `<button type="button" class="set-tab ${x.id === set.id ? 'on' : ''} ${isDone(have, x) ? 'done' : ''}" data-set="${x.id}">${itemImg(x.icon)}<span>${x.name}</span><small>${countIn(have, x)}/12${isDone(have, x) ? ' ✨' : ''}</small></button>`).join('');
+    const cells = set.items.map((it) => {
+      const id = stickerId(set.id, it);
+      if (have.includes(id)) return `<button type="button" class="sticker have" data-item="${it}">${itemImg(it)}</button>`;
+      if (next?.id === id) return `<button type="button" class="sticker next" data-next="1">${itemImg(it, 'shadow')}<b>?</b></button>`;
+      return '<span class="sticker empty"></span>';
+    }).join('');
+    const canChoose = !isDone(have, set) && cur?.id !== set.id;
+    $screen.innerHTML = `
+      <div class="album">
+        <div class="set-tabs">${tabs}</div>
+        <div class="sticker-grid" data-set="${set.id}">${cells}</div>
+        ${canChoose ? '<button class="btn primary big" id="choose-set">⭐ Sưu tập bộ này</button>' : ''}
+      </div>`;
+    $$('.set-tab').forEach((b) => b.onclick = () => { Sound.click(); stack[stack.length - 1].args = [b.dataset.set]; navLock = false; render(); });
+    $$('.sticker.have').forEach((b) => b.onclick = () => { Sound.click(); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); speech.say(`item.${b.dataset.item}`); });
+    $$('.sticker.next').forEach((b) => b.onclick = () => { Sound.click(); speech.say('album.next'); });
+    $$('.sticker.empty').forEach((b) => b.onclick = () => speech.say('album.empty'));
+    const ch = $('#choose-set');
+    if (ch) ch.onclick = () => { Sound.click(); store.chooseSet(set.id); navLock = false; render(); speech.say('album.choose'); };
+    if (!setId) speech.say(isDone(have, set) ? 'album.done' : 'album.open');
   },
 
   game(id) {
@@ -177,6 +213,16 @@ const Screens = {
         <section><h3>⭐ Tiến độ của bé</h3><table class="progress">${rows}</table>
           ${store.checkWritable() ? '' : '<p class="warn" id="no-save">⚠️ Máy này không lưu được tiến độ (có thể đang ở chế độ ẩn danh).</p>'}
         </section>
+        <section id="misses-box"><h3>🧐 Điều bé hay nhầm</h3>${(() => {
+          const list = topMisses(store.data.stats);
+          if (!list.length) return '<p>Chưa có gì đáng chú ý. Bé nhầm một điều từ 2 lần trở lên thì sẽ hiện ở đây.</p>';
+          return '<ul class="misses">' + list.map((m) => `<li data-game="${m.game}"><b>${m.name}:</b> ${m.items.map((x) => `${x.text} (${x.n} lần)`).join(', ')}</li>`).join('') + '</ul><p class="sub-q">Chỉ bố mẹ thấy mục này. Bé không bao giờ thấy số lần sai.</p>';
+        })()}</section>
+        <section id="break-box"><h3>⏰ Nhắc nghỉ</h3>
+          <p>Chơi đủ thời gian, bạn Cú nhắc bé nghỉ mắt và màn hình khoá lại; bố mẹ nhấn giữ 3 giây để mở.</p>
+          <div class="age-pick" role="radiogroup" aria-label="Nhắc nghỉ">${[0, 10, 15, 20].map((m) =>
+            `<button type="button" class="btn break-btn ${store.breakMinutes === m ? 'primary' : ''}" data-min="${m}" aria-pressed="${store.breakMinutes === m}">${m ? `${m} phút` : 'Tắt'}</button>`).join('')}</div>
+        </section>
         <section id="letters-box"><h3>🔤 Chữ cái</h3>
           <p>Bé học dần 12 nhóm chữ. Chơi "Làm quen chữ" và "Tìm chữ" đủ ${ROUNDS_TO_UNLOCK} lượt với nhóm mới nhất thì nhóm tiếp theo tự mở. Đang mở <b id="letters-open">${store.lettersOpen()}</b>/12 nhóm.</p>
           <div class="letter-groups letter-font">${LETTER_GROUPS.map((g, k) => `<span class="lg ${k < store.lettersOpen() ? 'on' : ''}">${g.join(' ')}</span>`).join('')}</div>
@@ -215,6 +261,7 @@ const Screens = {
       navLock = false;
       render();
     });
+    $$('.break-btn').forEach((b) => b.onclick = () => { Sound.click(); store.breakMinutes = Number(b.dataset.min); playedMs = 0; navLock = false; render(); });
     $('#open-next').onclick = () => { Sound.click(); store.openLetters(store.lettersOpen() + 1); navLock = false; render(); };
     $('#open-all').onclick = () => { Sound.click(); store.openLetters(12); navLock = false; render(); };
     $('#reset').onclick = () => {
@@ -245,6 +292,35 @@ const Screens = {
     };
   },
 };
+
+// ---------- Nhắc nghỉ (SPEC 12) ----------
+// Chỉ đếm thời gian app đang mở trên màn hình. Đủ giờ thì nhắc ở lần chuyển màn tiếp theo (không cắt ngang câu đang chơi).
+let playedMs = 0;
+const TICK = 5000;
+setInterval(() => { if (document.visibilityState === 'visible' && stack.at(-1)?.name !== 'splash') playedMs += TICK; }, TICK);
+const breakDue = () => store.breakMinutes > 0 && playedMs >= store.breakMinutes * 60_000;
+function showBreak() {
+  const ov = document.createElement('div');
+  ov.className = 'overlay break';
+  ov.innerHTML = `
+    <div class="win-card" role="dialog" aria-label="Nghỉ mắt">
+      <div class="break-pic">${itemImg('night')}</div>
+      <h2>Nghỉ mắt một chút nhé!</h2>
+      <p class="sub-q">Bố mẹ nhấn giữ nút dưới đây 3 giây để chơi tiếp.</p>
+      <button class="btn" id="break-hold">🔒 Nhấn giữ để mở</button>
+    </div>`;
+  document.body.appendChild(ov);
+  setTimeout(() => speech.say('break.time'), 60); // nói sau câu của màn vừa mở (vd 'Mình cùng chơi Tư duy nhé')
+  holdButton($('#break-hold', ov), () => { playedMs = 0; ov.remove(); });
+}
+/** Nút nhấn giữ 3 giây (cho bố mẹ). */
+function holdButton(btn, onDone) {
+  let t = null;
+  const cancel = () => { clearTimeout(t); t = null; btn.classList.remove('holding'); };
+  btn.addEventListener('pointerdown', (e) => { e.preventDefault(); btn.classList.add('holding'); t = setTimeout(() => { cancel(); onDone(); }, HOLD_MS); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => btn.addEventListener(ev, cancel));
+  btn.addEventListener('contextmenu', (e) => e.preventDefault());
+}
 
 // Góc bố mẹ: nhấn giữ 3 giây → câu hỏi phép nhân chọn 1 trong 4 (như Bé Học Cờ).
 const HOLD_MS = 3000;
