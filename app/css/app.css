@@ -392,6 +392,17 @@ body[data-screen="game"][data-tab="letters"] { background-color: #fffaeb; }
 .t6 .opts { display: flex; gap: clamp(12px, 3cqmin, 26px); flex-wrap: wrap; justify-content: center; }
 .shape { width: 100%; height: auto; display: block; }
 .hint-box .shape.model { width: 90px; }
+/* T8 cái cân (SPEC-v6 B): đòn cân xoay quanh trục, đĩa chỉ đi lên / xuống (đồ trên đĩa giữ nguyên cỡ), 0,8 giây */
+.t8 { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2.5cqh, 22px); width: 100%; }
+.t8 .scale-box { width: min(100%, 560px); background: #fff; border-radius: 24px; border: 3px solid #e3e8f2; padding: 8px; }
+.scale-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.scale-svg .beam { transform-box: view-box; transition: transform .8s ease-in-out; }
+.scale-svg .pan-move { transition: transform .8s ease-in-out; }
+.scale-svg .pan { cursor: pointer; transform-box: fill-box; transform-origin: center; }
+.scale-svg .pan.glow .pan-load, .scale-svg .pan.is-right .pan-load { filter: drop-shadow(0 0 8px #ffb703) drop-shadow(0 0 4px #ffd166); }
+.scale-svg .block.lit { fill: #ffd166; stroke: #e85d04; }
+.t8 .nums { display: flex; gap: clamp(10px, 2.5cqmin, 22px); justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .scale-svg .beam, .scale-svg .pan-move { transition-duration: .2s; } }
 /* T6 tranh ghép hình (SPEC-v6 A.4 b6–b7): hình được hỏi sáng lần lượt khi gợi ý */
 .t6-count { width: 100%; }
 .t6 .scene-box { width: min(100%, 560px); background: #fff; border-radius: 24px; border: 3px solid #e3e8f2; padding: 10px; }

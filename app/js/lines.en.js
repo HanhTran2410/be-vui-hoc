@@ -47,6 +47,7 @@ export const ITEM_EN = {
   pencil: ['pencil', 'pencils'], book: ['book', 'books'], backpack: ['backpack', 'backpacks'], toothbrush: ['toothbrush', 'toothbrushes'],
   soap: ['bar of soap', 'bars of soap'], bed: ['bed', 'beds'], chair: ['chair', 'chairs'], house: ['house', 'houses'], teapot: ['teapot', 'teapots'],
   spoon: ['spoon', 'spoons'], bucket: ['bucket', 'buckets'], basket: ['basket', 'baskets'], bell: ['bell', 'bells'], glasses: ['pair of glasses', 'pairs of glasses'],
+  rock: ['rock', 'rocks'], feather: ['feather', 'feathers'], scale: ['balance scale', 'balance scales'],
   coin: ['coin', 'coins'], window: ['window', 'windows'], flag: ['flag', 'flags'], door: ['door', 'doors'],
   tshirt: ['T-shirt', 'T-shirts'], dress: ['dress', 'dresses'], jeans: ['pair of jeans', 'pairs of jeans'], socks: ['pair of socks', 'pairs of socks'],
   cap: ['cap', 'caps'], shoe: ['shoe', 'shoes'], boot: ['pair of boots', 'pairs of boots'], gloves: ['pair of gloves', 'pairs of gloves'],
@@ -216,6 +217,15 @@ export const LINES_EN = {
   't7.now': 'How many are there now?',
   't7.hint2': 'Count how many there are now!',
   't7.then': 'and then',
+  // T8 Heavy and light: the balance scale
+  't8.heavier': "Which one is heavier? Tap it, then let's look at the scale!",
+  't8.boxHeavier': 'Look at the scale! Which box is heavier?',
+  't8.boxLighter': 'Look at the scale! Which box is lighter?',
+  't8.hint2': 'Look at the scale: the side that goes down is heavier, and the side that goes up is lighter.',
+  't8.down': 'This side went down, so this side is heavier!',
+  't8.downHeavy': 'The side that went down is heavier, so the other side is lighter!',
+  't8.butLight': 'is big, but very light!',
+  't8.blocks': 'is as heavy as how many blocks? Count the blocks!',
   // L6 Ordering
   'l6.size': 'Put them in order from small to big! Tap the smallest one first.',
   'l6.story': 'What comes first, and what comes next? Tap them in order!',
@@ -272,6 +282,9 @@ export function composeEn(ids) {
     } else if (id === 't4.find' && out[i + 2] === 't4.looksLike') {
       out[i] = 't4.num'; // "Number four looks like this."
     }
+  }
+  for (let i = 1; i < out.length; i++) {
+    if (out[i] === 't8.butLight' && out[i - 1].startsWith('item.') && out[i - 2] !== 'en.the') { out.splice(i - 1, 0, 'en.the'); i++; }
   }
   // Câu bắt đầu bằng tên đồ vật / hình: "The rabbit likes to eat the carrot." · "The circle looks like this."
   if (out.length > 1 && /^(item|shape)\./.test(out[0])) out.unshift('en.the');

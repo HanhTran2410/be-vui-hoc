@@ -502,5 +502,16 @@
  "item.coin": "2dc7eb9618de7440ebf6035518e5c6b26b6e0a85",
  "item.window": "a4bbffec1fe9b820af3e0cf3ceff79c92d008e8f",
  "item.flag": "728f2b1df12b72491bc36e371e3cd55cab337ff5",
- "item.door": "82697cf4af5e2edff29ddbccee63db83949dd6ae"
+ "item.door": "82697cf4af5e2edff29ddbccee63db83949dd6ae",
+ "t8.heavier": "9b0dbbe5c294b9ab09f7d4c3a16a5e936595102a",
+ "t8.boxHeavier": "8725e39cfabd9afe3cf8457ba6298a0e30bed0b7",
+ "t8.boxLighter": "8fd5142ff292c5875a39026ca2dab54834660c67",
+ "t8.hint2": "ddb706e275b26fce50a502e1a83e5f3535811613",
+ "t8.down": "8d7320298ce85146b2b9c40b15f8013069d973f0",
+ "t8.downHeavy": "2ec746388eadedfa0b0ffe5aacd5f1b560556835",
+ "t8.butLight": "688ebcd85dc3ca4602d47b75ce370bfaf6e1e47a",
+ "t8.blocks": "fe6754d660cb11db6f24f7b48ca463cbebc0303a",
+ "item.rock": "555decba08b9331d747f404909f64248e4cd0f33",
+ "item.feather": "04483c3f4302e0111b62f0755762b5fff34fea92",
+ "item.scale": "e9540d3773dedec16d193802e8b8fecf05205fbb"
 }

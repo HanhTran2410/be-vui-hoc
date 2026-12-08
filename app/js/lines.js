@@ -187,6 +187,15 @@ export const LINES = {
   't7.now': 'Bây giờ có mấy con?',
   't7.hint2': 'Con đếm xem bây giờ có mấy con nhé!',
   't7.then': 'rồi',
+  // T8 Nặng – nhẹ: cái cân (SPEC-v6 B)
+  't8.heavier': 'Cái nào nặng hơn? Con chạm vào nhé, rồi mình xem cân!',
+  't8.boxHeavier': 'Nhìn cái cân nhé! Hộp nào nặng hơn?',
+  't8.boxLighter': 'Nhìn cái cân nhé! Hộp nào nhẹ hơn?',
+  't8.hint2': 'Con nhìn cân nhé: bên nào thấp xuống là bên nặng hơn, bên nào bổng lên là bên nhẹ hơn.',
+  't8.down': 'Bên này thấp xuống, nên bên này nặng hơn!',
+  't8.downHeavy': 'Bên này thấp xuống là bên nặng hơn, nên bên kia nhẹ hơn!',
+  't8.butLight': 'to nhưng nhẹ lắm!',
+  't8.blocks': 'nặng bằng mấy khối gỗ nhỉ? Con đếm các khối nhé!',
   // L6 Sắp thứ tự
   'l6.size': 'Con xếp từ nhỏ đến to nhé! Chạm hình nhỏ nhất trước.',
   'l6.story': 'Cái gì có trước, cái gì có sau? Con chạm lần lượt nhé!',

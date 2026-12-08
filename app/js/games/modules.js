@@ -17,5 +17,6 @@ import * as T6 from './t6.js';
 import * as T7 from './t7.js';
 import * as L6 from './l6.js';
 import * as L7 from './l7.js';
+import * as T8 from './t8.js';
 
-export const MODULES = { T1, T2, T3, T4, L1, L2, L3, L4, L5, C1, C2, C3, C4, T5, T6, T7, L6, L7 };
+export const MODULES = { T1, T2, T3, T4, L1, L2, L3, L4, L5, C1, C2, C3, C4, T5, T6, T7, L6, L7, T8 };

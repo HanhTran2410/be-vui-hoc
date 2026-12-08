@@ -116,7 +116,7 @@ const UI = {
 /** Tên trò tiếng Anh (trò tab Chữ giữ tên tiếng Việt). */
 export const GAME_NAMES_EN = {
   T1: 'Counting', T2: 'Fill the basket', T3: 'More or fewer', T4: 'Numbers', T5: 'Big and small', T6: 'Shapes', T7: 'Add and take away',
-  L1: 'Odd one out', L2: 'Patterns', L3: 'Matching', L4: 'Sorting', L5: 'Shadows', L6: 'Put in order', L7: 'Memory',
+  T8: 'Heavy and light', L1: 'Odd one out', L2: 'Patterns', L3: 'Matching', L4: 'Sorting', L5: 'Shadows', L6: 'Put in order', L7: 'Memory',
 };
 
 /** Chữ giao diện theo tiếng đang chọn (hoặc tiếng `l`), thay {biến}. */

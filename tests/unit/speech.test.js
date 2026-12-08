@@ -35,3 +35,11 @@ test('chọn giọng tiếng Việt: ưu tiên HoaiMy khi có mạng; offline th
   assert.equal(pickVietnameseVoice([en], true), null);
   assert.equal(pickVietnameseVoice([], true), null);
 });
+
+test('bong bóng chữ của câu ghép: viết hoa đầu câu và sau . ! ? (cả chữ có dấu)', async () => {
+  const { sentenceCase } = await import('../../app/js/speech.js');
+  assert.equal(sentenceCase('Đúng rồi! quả bóng bay to nhưng nhẹ lắm!'), 'Đúng rồi! Quả bóng bay to nhưng nhẹ lắm!');
+  assert.equal(sentenceCase('con gấu bông nặng bằng mấy khối gỗ nhỉ?'), 'Con gấu bông nặng bằng mấy khối gỗ nhỉ?');
+  assert.equal(sentenceCase('ấm áp. ếch nhảy'), 'Ấm áp. Ếch nhảy');
+  assert.equal(sentenceCase('Có bốn quả táo'), 'Có bốn quả táo');
+});

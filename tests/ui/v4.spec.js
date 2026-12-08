@@ -143,16 +143,19 @@ test('T6 tranh ghép (bậc 7): Cú hỏi đếm hình; sai 2 lần → hình đ
   await expect(page.locator('.scene-svg .sc-shape')).not.toHaveCount(0);
   const wrong = q.nums.find((n) => n !== q.answer);
   await idle(page);
+  // Lấy mẫu số hình đang sáng mỗi 50 ms: sáng LẦN LƯỢT thì số đó tăng dần 1, 2, 3… (không nhảy thẳng lên đáp án)
   await page.evaluate(() => {
-    window.__lit = [];
-    new MutationObserver((ms) => ms.forEach((m) => { if (m.target.classList?.contains('lit') && !m.oldValue?.includes('lit')) window.__lit.push(m.target.dataset.k); }))
-      .observe(document.querySelector('.scene-svg'), { attributes: true, attributeFilter: ['class'], subtree: true, attributeOldValue: true });
+    window.__seen = new Set();
+    setInterval(() => window.__seen.add(document.querySelectorAll('.sc-shape.lit').length), 50);
   });
   const wrongBtn = `.t6 .num-btn[data-n="${wrong}"]`;
   await page.click(wrongBtn);
   await idle(page);
   await page.click(wrongBtn);
-  await expect.poll(() => page.evaluate(() => window.__lit.length), { timeout: 20000 }).toBe(q.answer);
+  await expect(page.locator('.sc-shape.lit')).toHaveCount(q.answer, { timeout: 20000 });
+  const seen = await page.evaluate(() => [...window.__seen].sort((a, b) => a - b));
+  for (let n = 1; n <= q.answer; n++) expect(seen, `không thấy lúc ${n} hình sáng`).toContain(n);
+  expect(Math.max(...seen)).toBe(q.answer);
   const lit = await page.locator('.sc-shape.lit').evaluateAll((gs) => gs.map((g) => g.dataset.shape));
   expect(lit.every((s) => s === q.target)).toBe(true);
   await idle(page);

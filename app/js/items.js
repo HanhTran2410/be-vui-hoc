@@ -200,6 +200,10 @@ export const ITEMS = [
   I('rose', 'Rose', 'hoa hồng', 'hoa hồng', 'nature', 'red', 1, []),
   I('leaf', 'Leaf fluttering in wind', 'chiếc lá', 'lá', 'nature', 'green', 1, []),
   I('maple', 'Maple leaf', 'lá phong', 'lá phong', 'nature', 'red', 1, []),
+  // Trò Cái cân (SPEC-v6 B)
+  I('rock', 'Rock', 'hòn đá', 'đá', 'nature', 'gray', 2, []),
+  I('feather', 'Feather', 'lông vũ', 'lông vũ', 'nature', 'multi', 1, []),
+  I('scale', 'Balance scale', 'cái cân', 'cân', 'thing', 'multi', 3, []),
   I('tree', 'Deciduous tree', 'cái cây', 'cây', 'nature', 'green', 5, []),
   I('pine', 'Evergreen tree', 'cây thông', 'cây thông', 'nature', 'green', 5, []),
   I('cactus', 'Cactus', 'cây xương rồng', 'xương rồng', 'nature', 'green', 3, []),

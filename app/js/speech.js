@@ -183,6 +183,8 @@ function ready(a, ms) {
 }
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+/** Câu ghép từ mảnh: viết hoa chữ đầu câu và chữ ngay sau . ! ? ("Đúng rồi! Quả bóng bay…", "Con gấu bông nặng…"). */
+export const sentenceCase = (s) => s.replace(/(^|[.!?…]\s+)(\p{Ll})/gu, (m, a, b) => a + b.toUpperCase());
 
 /**
  * Cú nói một hoặc nhiều mảnh câu, lần lượt, bằng tiếng đang chọn. Câu mới hủy câu cũ.
@@ -200,7 +202,7 @@ export async function say(ids, opts = {}) {
   lastIds = Array.isArray(ids) ? ids : [ids];
   lastOpts = opts;
   const gap = opts.gap ?? GAP.normal;
-  const text = list.map((id) => cfg.lines[id]).join(' ').replace(/ ([,.!?…])/g, '$1');
+  const text = sentenceCase(list.map((id) => cfg.lines[id]).join(' ').replace(/ ([,.!?…])/g, '$1'));
   const voice = deviceVoice(l);
   // Tiếng Anh: giọng Ana (MP3) là giọng bố mẹ chọn → luôn ưu tiên file.
   const source = chooseSource({ mode: l === 'en' ? 'files' : mode, hasFile: list.every((id) => manifest[l][id]), voice, online: isOnline() });

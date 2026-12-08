@@ -44,7 +44,7 @@ test('chạy dưới /be-vui-hoc/: không 404, không lỗi JS; màn chào → t
 test('3 tab: Toán / Tư duy / Chữ đổi danh sách trò; tab được nhớ; không còn trò "Sắp có"', async ({ page }) => {
   await page.goto('./');
   await page.click('#start');
-  expect(await cards(page)).toEqual(['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']);
+  expect(await cards(page)).toEqual(['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8']);
   await page.click('.home-tab[data-tab=logic]');
   await expect(line(page)).toHaveAttribute('data-line', 'common.tab.logic');
   expect(await cards(page)).toEqual(['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7']);
@@ -106,7 +106,7 @@ test('offline: tải app một lần, tắt mạng, tải lại → mở đượ
   await context.setOffline(true);
   await page.reload();
   await page.click('#start');
-  await expect(page.locator('.game-card')).toHaveCount(7);
+  await expect(page.locator('.game-card')).toHaveCount(8);
   const broken = await page.locator('.game-card img').evaluateAll((imgs) => Promise.all(imgs.map((i) => i.decode().then(() => 0, () => 1))));
   expect(broken.reduce((a, b) => a + b, 0)).toBe(0);
 });
