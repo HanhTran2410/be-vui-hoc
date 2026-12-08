@@ -266,7 +266,7 @@ Thứ tự đã đổi theo bố mẹ (làm tiếng Anh trước):
 1. **V-6d** Tiếng Anh ✅ (1.4.0)
 2. **V-6a** Hình khối nâng cấp ✅ (1.5.0) — kiểm tra hình bằng `node scripts/shape-sheet.mjs`; trong tranh, hình lấp đầy hộp nên tỉ lệ hộp quyết định hình (test kiểm tra).
 3. **V-6b** Cái cân ✅ (1.6.0) — bảng nặng – nhẹ và khối gỗ bố mẹ duyệt 2026-12-08 (WEIGHT, BLOCKS trong app/js/games/t8.js).
-4. **V-6c** Cao – thấp.
+4. **V-6c** Cao – thấp ✅ (1.7.0) — so người bằng 3 hình **người đứng cả thân** (Fluent: Man / Woman / Person standing) cao khác nhau, vì hình người lớn / bạn nhỏ / em bé trong kho chỉ là khuôn mặt (không so được chiều cao); câu hỏi "Bạn nào cao nhất?".
 
 Mỗi mốc một commit và một phiên bản riêng: code → test (cả hồi quy) → đẩy lên web → báo bố mẹ.
 

@@ -24,6 +24,7 @@ export function describeMiss(id, key, lang = 'vi') {
     case 'T5': return T5[key] ?? key;
     case 'T6': return key.startsWith('count-') ? `đếm ${SHAPE[key.slice(6)] ?? key} trong tranh` : SHAPE[key] ?? key;
     case 'T7': return key === '+' ? 'phép thêm' : 'phép bớt';
+    case 'T9': return { taller: 'cái nào cao hơn', shorter: 'cái nào thấp hơn', tallest: 'cao nhất', shortest: 'thấp nhất', bigNotTall: 'cao khác to', count: 'đếm khối của tháp', order: 'xếp từ thấp đến cao' }[key] ?? key;
     case 'T8': return { compare: 'so nặng – nhẹ', 'read-heavier': 'đọc cân: bên nặng hơn', 'read-lighter': 'đọc cân: bên nhẹ hơn', bigLight: 'to chưa chắc đã nặng', blocks: 'cân bằng khối' }[key] ?? key;
     case 'L1': return L1[key] ?? key;
     case 'L2': return key === 'grow' ? 'dãy chấm lớn dần' : `quy luật ${key}`;
@@ -59,6 +60,7 @@ function describeMissEn(id, key) {
     case 'T5': return EN.T5[key] ?? key;
     case 'T6': return key.startsWith('count-') ? `counting ${EN.shape[key.slice(6)] ?? key}s in a picture` : EN.shape[key] ?? key;
     case 'T7': return key === '+' ? 'adding' : 'taking away';
+    case 'T9': return { taller: 'which is taller', shorter: 'which is shorter', tallest: 'the tallest', shortest: 'the shortest', bigNotTall: 'tall is not the same as big', count: 'counting blocks in a tower', order: 'ordering from short to tall' }[key] ?? key;
     case 'T8': return { compare: 'heavy or light', 'read-heavier': 'reading the scale: heavier side', 'read-lighter': 'reading the scale: lighter side', bigLight: 'big is not always heavy', blocks: 'balancing with blocks' }[key] ?? key;
     case 'L1': return EN.L1[key] ?? key;
     case 'L2': return key === 'grow' ? 'growing dot patterns' : 'pattern ' + key;

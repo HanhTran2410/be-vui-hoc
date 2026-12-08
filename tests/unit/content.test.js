@@ -51,9 +51,9 @@ test('chữ cái: 29 chữ; chữ đầu của từ bỏ dấu thanh, giữ dấ
   for (const w of ['chó', 'nho', 'khỉ', 'ngựa', 'quà', 'thỏ', 'trứng', 'phô mai', 'giường', 'ghế']) assert.equal(firstLetter(w), null, w);
 });
 
-test('danh sách: 19 trò (8 Toán, 7 Tư duy, 4 Chữ) + Bảng chữ cái; bậc theo tuổi nằm trong số bậc của trò', () => {
-  assert.equal(GAMES.length, 20);
-  assert.deepEqual(TABS.map((t) => GAMES.filter((g) => g.tab === t.id && !g.screen).length), [8, 7, 4]);
+test('danh sách: 20 trò (9 Toán, 7 Tư duy, 4 Chữ) + Bảng chữ cái; bậc theo tuổi nằm trong số bậc của trò', () => {
+  assert.equal(GAMES.length, 21);
+  assert.deepEqual(TABS.map((t) => GAMES.filter((g) => g.tab === t.id && !g.screen).length), [9, 7, 4]);
   assert.deepEqual(GAMES.filter((g) => g.screen).map((g) => g.id), ['C0']);
   for (const g of GAMES) {
     assert.ok(item(g.icon), `${g.id}: hình đại diện lạ`);

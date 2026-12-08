@@ -204,6 +204,10 @@ export const ITEMS = [
   I('rock', 'Rock', 'hòn đá', 'đá', 'nature', 'gray', 2, []),
   I('feather', 'Feather', 'lông vũ', 'lông vũ', 'nature', 'multi', 1, []),
   I('scale', 'Balance scale', 'cái cân', 'cân', 'thing', 'multi', 3, []),
+  // Trò Cao – thấp (SPEC-v6 C): người đứng cả thân (hình khuôn mặt không dùng để so chiều cao)
+  I('man', 'Man standing', 'chú', 'chú', 'people', 'multi', 4, []),
+  I('woman', 'Woman standing', 'cô', 'cô', 'people', 'multi', 4, []),
+  I('person', 'Person standing', 'bạn', 'bạn', 'people', 'multi', 4, []),
   I('tree', 'Deciduous tree', 'cái cây', 'cây', 'nature', 'green', 5, []),
   I('pine', 'Evergreen tree', 'cây thông', 'cây thông', 'nature', 'green', 5, []),
   I('cactus', 'Cactus', 'cây xương rồng', 'xương rồng', 'nature', 'green', 3, []),

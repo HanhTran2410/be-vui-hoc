@@ -13,6 +13,7 @@ export const GAMES = [
   G('T6', 'math', 'Hình khối', 'gift', 7, { 3: [1, 2], 4: [1, 4], 5: [2, 7] }, true),
   G('T7', 'math', 'Thêm – bớt', 'duck', 3, { 3: null, 4: [1, 2], 5: [1, 3] }, true),
   G('T8', 'math', 'Nặng – nhẹ', 'scale', 4, { 3: [1, 2], 4: [1, 3], 5: [1, 4] }, true),
+  G('T9', 'math', 'Cao – thấp', 'giraffe', 4, { 3: [1, 2], 4: [1, 3], 5: [1, 4] }, true),
   // 🧩 Tư duy
   G('L1', 'logic', 'Tìm bạn khác', 'owl', 3, { 3: [1, 1], 4: [1, 2], 5: [2, 3] }, true),
   G('L2', 'logic', 'Quy luật', 'butterfly', 4, { 3: [1, 1], 4: [1, 3], 5: [2, 4] }, true),

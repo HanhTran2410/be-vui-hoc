@@ -392,6 +392,17 @@ body[data-screen="game"][data-tab="letters"] { background-color: #fffaeb; }
 .t6 .opts { display: flex; gap: clamp(12px, 3cqmin, 26px); flex-wrap: wrap; justify-content: center; }
 .shape { width: 100%; height: auto; display: block; }
 .hint-box .shape.model { width: 90px; }
+/* T9 cao – thấp (SPEC-v6 C): một đường đất chung, vạch gạch ngang ở đỉnh khi gợi ý */
+.t9 { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2.5cqh, 22px); width: 100%; }
+.t9 .stage-box { width: min(100%, 640px); background: #fff; border-radius: 24px; border: 3px solid #e3e8f2; padding: 8px; }
+.stage-svg { width: 100%; height: auto; max-height: 52vh; display: block; }
+.stage-svg .opt { cursor: pointer; }
+.stage-svg .opt.glow .opt-hit, .stage-svg .opt.is-right .opt-hit { fill: #fff3bf; stroke: #ffb703; stroke-width: 4; }
+.stage-svg .opt.placed .opt-hit { fill: #e6fcf5; }
+.stage-svg .top-line { stroke: #e63946; stroke-width: 3; stroke-dasharray: 8 6; }
+.stage-svg .block.lit { fill: #ffd166; stroke: #e85d04; }
+.stage-svg .order-no { font: 900 20px Nunito, sans-serif; fill: #2d3142; text-anchor: middle; }
+.t9 .nums { display: flex; gap: clamp(10px, 2.5cqmin, 22px); justify-content: center; }
 /* T8 cái cân (SPEC-v6 B): đòn cân xoay quanh trục, đĩa chỉ đi lên / xuống (đồ trên đĩa giữ nguyên cỡ), 0,8 giây */
 .t8 { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2.5cqh, 22px); width: 100%; }
 .t8 .scale-box { width: min(100%, 560px); background: #fff; border-radius: 24px; border: 3px solid #e3e8f2; padding: 8px; }

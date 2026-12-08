@@ -1,6 +1,6 @@
 // Bé Vui Học — điều hướng màn hình, trang chủ 3 tab, Góc bố mẹ (SPEC mục 3, 12).
 // Số phiên bản ghi ở 3 chỗ: đây, sw.js, package.json (test build.test.js kiểm tra).
-export const APP_VERSION = '1.6.0';
+export const APP_VERSION = '1.7.0';
 
 import { createStore, AGES } from './storage.js';
 import * as speech from './speech.js';
