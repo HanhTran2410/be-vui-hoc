@@ -163,6 +163,8 @@ export const LINES = {
   // T6 Hình khối
   'shape.circle': 'hình tròn', 'shape.square': 'hình vuông', 'shape.triangle': 'hình tam giác', 'shape.rect': 'hình chữ nhật',
   'shape.star': 'hình ngôi sao', 'shape.heart': 'hình trái tim', 'shape.oval': 'hình bầu dục',
+  'shape.trapezoid': 'hình thang', 'shape.rhombus': 'hình thoi', 'shape.pentagon': 'hình ngũ giác', 'shape.hexagon': 'hình lục giác', 'shape.semicircle': 'nửa hình tròn',
+  't6.count': 'Trong tranh có mấy', 't6.count2': 'nhỉ? Con đếm rồi chọn số nhé!',
   't6.find': 'Đâu là', 't6.find2': 'nhỉ?',
   't6.item': 'Đồ vật nào có dạng', 't6.item2': 'nhỉ?',
   't6.desc.circle': 'Hình tròn tròn xoe, không có góc nào.',
@@ -172,6 +174,11 @@ export const LINES = {
   't6.desc.star': 'Hình ngôi sao có năm cánh nhọn.',
   't6.desc.heart': 'Hình trái tim giống trái tim yêu thương.',
   't6.desc.oval': 'Hình bầu dục giống quả trứng, tròn mà dài.',
+  't6.desc.trapezoid': 'Hình thang có bốn cạnh: cạnh trên ngắn, cạnh dưới dài, giống cái mái nhà.',
+  't6.desc.rhombus': 'Hình thoi có bốn cạnh dài bằng nhau, đứng trên một góc nhọn, giống con diều.',
+  't6.desc.pentagon': 'Hình ngũ giác có năm cạnh, năm góc.',
+  't6.desc.hexagon': 'Hình lục giác có sáu cạnh, giống ô tổ ong.',
+  't6.desc.semicircle': 'Nửa hình tròn là hình tròn cắt đôi: một bên cong, một bên thẳng.',
   't6.looks': 'trông như thế này nè.',
   // T7 Thêm – bớt
   't7.have': 'Có', 't7.more': 'con nữa', 't7.leave': 'con',

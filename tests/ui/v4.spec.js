@@ -30,7 +30,7 @@ async function solve(page, id) {
     for (const k of order) await page.click(`.t5-opt[data-k="${k}"]`);
     return;
   }
-  if (id === 'T6') return page.click(`.t6 .card-pic[data-k="${q.answer}"]`);
+  if (id === 'T6') return q.mode === 'count' ? page.click(`.t6 .num-btn[data-n="${q.answer}"]`) : page.click(`.t6 .card-pic[data-k="${q.answer}"]`);
   if (id === 'T7') return page.click(`.num-btn[data-n="${q.answer}"]`);
   if (id === 'L6') { for (let s = 0; s < q.seq.length; s++) await page.click(`.l6 .tray .card-pic[data-step="${s}"]`); return; }
   // L7: chờ hết lúc xem trước, rồi lật từng cặp
@@ -59,7 +59,7 @@ test('mọi trò đã mở: không còn thẻ "Sắp có" ở cả 3 tab (5 tu�
   }
 });
 
-for (const [id, level] of [['T5', 1], ['T5', 4], ['T6', 2], ['T6', 3], ['T6', 4], ['T7', 1], ['T7', 3], ['L6', 1], ['L6', 3], ['L7', 2], ['L7', 4]]) {
+for (const [id, level] of [['T5', 1], ['T5', 4], ['T6', 2], ['T6', 3], ['T6', 4], ['T6', 5], ['T6', 7], ['T7', 1], ['T7', 3], ['L6', 1], ['L6', 3], ['L7', 2], ['L7', 4]]) {
   test(`${id} bậc ${level}: chơi hết một lượt → "Giỏi quá!"`, async ({ page }) => {
     test.setTimeout(180_000);
     await openGame(page, id, { level });
@@ -112,7 +112,7 @@ test('T6 bậc 4: có hình ngôi sao / trái tim / bầu dục; sai 3 lần →
 
 for (const [label, w, h] of [['điện thoại', 390, 844], ['iPad dọc', 820, 1180]]) {
   test(`${label}: các trò V-4 nằm gọn trong màn hình`, async ({ page }) => {
-    for (const [id, sel, level] of [['T5', '.t5-opt', 4], ['T6', '.card-pic', 4], ['T7', '.num-btn, .scene', 3], ['L6', '.card-pic, .slot', 3], ['L7', '.mem-card', 4]]) {
+    for (const [id, sel, level] of [['T5', '.t5-opt', 4], ['T6', '.card-pic', 4], ['T6', '.num-btn, .scene-box', 7], ['T7', '.num-btn, .scene', 3], ['L6', '.card-pic, .slot', 3], ['L7', '.mem-card', 4]]) {
       await page.setViewportSize({ width: w, height: h });
       await openGame(page, id, { level });
       expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), id).toBe(false);
@@ -125,3 +125,37 @@ for (const [label, w, h] of [['điện thoại', 390, 844], ['iPad dọc', 820, 
     }
   });
 }
+
+test('T6 bậc 5: 4 thẻ cùng màu, có đúng một cặp hình dễ nhầm', async ({ page }) => {
+  await openGame(page, 'T6', { level: 5 });
+  let q = await Q(page);
+  for (let k = 0; k < 5 && q.mode !== 'shape'; k++) { await solve(page, 'T6'); await expect(round(page)).not.toHaveAttribute('data-busy', 'true', { timeout: 20000 }); await page.waitForTimeout(1500); q = await Q(page); }
+  expect(q.mode).toBe('shape');
+  const fills = await page.locator('.t6 .card-pic svg.shape > g').evaluateAll((gs) => gs.map((g) => g.getAttribute('fill')));
+  expect(new Set(fills).size).toBe(1);
+});
+
+test('T6 tranh ghép (bậc 7): Cú hỏi đếm hình; sai 2 lần → hình được hỏi sáng LẦN LƯỢT; sai 3 lần → có số trên từng hình', async ({ page }) => {
+  await openGame(page, 'T6', { level: 7 });
+  const q = await Q(page);
+  expect(q.mode).toBe('count');
+  await expect(page.locator('#bubble')).toHaveAttribute('data-line', /^t6\.count\+shape\.[a-z]+\+t6\.count2$/);
+  await expect(page.locator('.scene-svg .sc-shape')).not.toHaveCount(0);
+  const wrong = q.nums.find((n) => n !== q.answer);
+  await idle(page);
+  await page.evaluate(() => {
+    window.__lit = [];
+    new MutationObserver((ms) => ms.forEach((m) => { if (m.target.classList?.contains('lit') && !m.oldValue?.includes('lit')) window.__lit.push(m.target.dataset.k); }))
+      .observe(document.querySelector('.scene-svg'), { attributes: true, attributeFilter: ['class'], subtree: true, attributeOldValue: true });
+  });
+  const wrongBtn = `.t6 .num-btn[data-n="${wrong}"]`;
+  await page.click(wrongBtn);
+  await idle(page);
+  await page.click(wrongBtn);
+  await expect.poll(() => page.evaluate(() => window.__lit.length), { timeout: 20000 }).toBe(q.answer);
+  const lit = await page.locator('.sc-shape.lit').evaluateAll((gs) => gs.map((g) => g.dataset.shape));
+  expect(lit.every((s) => s === q.target)).toBe(true);
+  await idle(page);
+  await page.click(wrongBtn);
+  await expect(page.locator('.scene-svg .sc-num')).toHaveCount(q.answer, { timeout: 20000 });
+});

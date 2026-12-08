@@ -262,10 +262,11 @@ Mỗi bộ sinh câu hỏi được chạy **nhiều lần ngẫu nhiên** (≥ 
 Trước mỗi lần đẩy lên web: chạy **toàn bộ** test cũ (hồi quy).
 
 ## F. Thứ tự làm
-1. **V-6a** Hình khối nâng cấp.
-2. **V-6b** Cái cân.
-3. **V-6c** Cao – thấp.
-4. **V-6d** Tiếng Anh.
+Thứ tự đã đổi theo bố mẹ (làm tiếng Anh trước):
+1. **V-6d** Tiếng Anh ✅ (1.4.0)
+2. **V-6a** Hình khối nâng cấp ✅ (1.5.0) — kiểm tra hình bằng `node scripts/shape-sheet.mjs`; trong tranh, hình lấp đầy hộp nên tỉ lệ hộp quyết định hình (test kiểm tra).
+3. **V-6b** Cái cân.
+4. **V-6c** Cao – thấp.
 
 Mỗi mốc một commit và một phiên bản riêng: code → test (cả hồi quy) → đẩy lên web → báo bố mẹ.
 

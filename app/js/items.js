@@ -170,6 +170,11 @@ export const ITEMS = [
   I('basket', 'Basket', 'cái giỏ', 'giỏ', 'thing', 'brown', 2, []),
   I('bell', 'Bell', 'cái chuông', 'chuông', 'thing', 'yellow', 1, ['music']),
   I('glasses', 'Glasses', 'cái kính', 'kính', 'thing', 'blue', 1, []),
+  // Đồ vật có dạng hình rõ (T6 bậc 3, SPEC-v6 A.5)
+  I('coin', 'Coin', 'đồng xu', 'đồng xu', 'thing', 'yellow', 1, ['shape']),
+  I('window', 'Window', 'cửa sổ', 'cửa sổ', 'thing', 'multi', 3, ['shape']),
+  I('flag', 'Triangular flag', 'lá cờ', 'cờ', 'thing', 'multi', 2, ['shape']),
+  I('door', 'Door', 'cửa ra vào', 'cửa', 'thing', 'brown', 4, ['shape']),
 
   // ---------- Quần áo ----------
   I('tshirt', 'T-shirt', 'cái áo', 'áo', 'clothes', 'green', 2, []),

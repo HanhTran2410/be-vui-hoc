@@ -392,6 +392,14 @@ body[data-screen="game"][data-tab="letters"] { background-color: #fffaeb; }
 .t6 .opts { display: flex; gap: clamp(12px, 3cqmin, 26px); flex-wrap: wrap; justify-content: center; }
 .shape { width: 100%; height: auto; display: block; }
 .hint-box .shape.model { width: 90px; }
+/* T6 tranh ghép hình (SPEC-v6 A.4 b6–b7): hình được hỏi sáng lần lượt khi gợi ý */
+.t6-count { width: 100%; }
+.t6 .scene-box { width: min(100%, 560px); background: #fff; border-radius: 24px; border: 3px solid #e3e8f2; padding: 10px; }
+.scene-svg { width: 100%; height: auto; display: block; }
+.sc-shape { transition: opacity .25s; }
+.sc-shape.lit > g { stroke: #ffb703; stroke-width: 6; filter: drop-shadow(0 0 6px #ffd166); }
+.sc-num { font: 900 16px Nunito, sans-serif; fill: #fff; stroke: #2d3142; stroke-width: 3; paint-order: stroke; text-anchor: middle; }
+.t6 .nums { display: flex; gap: clamp(10px, 2.5cqmin, 22px); justify-content: center; flex-wrap: wrap; }
 
 /* ---------- T7 Thêm – bớt ---------- */
 .t7 { display: flex; flex-direction: column; align-items: center; gap: clamp(14px, 4cqh, 32px); width: 100%; }

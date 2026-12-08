@@ -47,6 +47,7 @@ export const ITEM_EN = {
   pencil: ['pencil', 'pencils'], book: ['book', 'books'], backpack: ['backpack', 'backpacks'], toothbrush: ['toothbrush', 'toothbrushes'],
   soap: ['bar of soap', 'bars of soap'], bed: ['bed', 'beds'], chair: ['chair', 'chairs'], house: ['house', 'houses'], teapot: ['teapot', 'teapots'],
   spoon: ['spoon', 'spoons'], bucket: ['bucket', 'buckets'], basket: ['basket', 'baskets'], bell: ['bell', 'bells'], glasses: ['pair of glasses', 'pairs of glasses'],
+  coin: ['coin', 'coins'], window: ['window', 'windows'], flag: ['flag', 'flags'], door: ['door', 'doors'],
   tshirt: ['T-shirt', 'T-shirts'], dress: ['dress', 'dresses'], jeans: ['pair of jeans', 'pairs of jeans'], socks: ['pair of socks', 'pairs of socks'],
   cap: ['cap', 'caps'], shoe: ['shoe', 'shoes'], boot: ['pair of boots', 'pairs of boots'], gloves: ['pair of gloves', 'pairs of gloves'],
   sun: ['sun', 'suns'], moon: ['moon', 'moons'], star: ['star', 'stars'], cloud: ['cloud', 'clouds'], rainbow: ['rainbow', 'rainbows'],
@@ -184,6 +185,11 @@ export const LINES_EN = {
   // T6 Shapes
   'shape.circle': 'circle', 'shape.square': 'square', 'shape.triangle': 'triangle', 'shape.rect': 'rectangle',
   'shape.star': 'star', 'shape.heart': 'heart', 'shape.oval': 'oval',
+  'shape.trapezoid': 'trapezoid', 'shape.rhombus': 'rhombus', 'shape.pentagon': 'pentagon', 'shape.hexagon': 'hexagon', 'shape.semicircle': 'semicircle',
+  'shape.circle.pl': 'circles', 'shape.square.pl': 'squares', 'shape.triangle.pl': 'triangles', 'shape.rect.pl': 'rectangles',
+  'shape.star.pl': 'stars', 'shape.heart.pl': 'hearts', 'shape.oval.pl': 'ovals', 'shape.trapezoid.pl': 'trapezoids',
+  'shape.rhombus.pl': 'rhombuses', 'shape.pentagon.pl': 'pentagons', 'shape.hexagon.pl': 'hexagons', 'shape.semicircle.pl': 'semicircles',
+  't6.count': 'How many', 't6.count2': 'can you see in the picture? Count them, then pick a number!',
   't6.find': 'Can you find the', 't6.find2': '? Tap it!',
   't6.item': 'Which thing is shaped like the', 't6.item2': '? Tap it!',
   't6.desc.circle': 'A circle is perfectly round. It has no corners.',
@@ -193,6 +199,11 @@ export const LINES_EN = {
   't6.desc.star': 'A star has five pointy tips.',
   't6.desc.heart': 'A heart looks like a love heart.',
   't6.desc.oval': 'An oval looks like an egg: round but long.',
+  't6.desc.trapezoid': 'A trapezoid has four sides: a short side on top and a long side at the bottom, like a roof.',
+  't6.desc.rhombus': 'A rhombus has four sides that are all the same length. It stands on a pointy corner, like a kite.',
+  't6.desc.pentagon': 'A pentagon has five sides and five corners.',
+  't6.desc.hexagon': 'A hexagon has six sides, like a honeycomb cell.',
+  't6.desc.semicircle': 'A semicircle is half a circle: one side is curved and one side is straight.',
   't6.looks': 'looks like this.',
   // T7 Add and take away
   't7.have': 'There is', 't7.have.pl': 'There are', 't7.more': 'more', 't7.leave': 'of them',
@@ -248,6 +259,8 @@ export function composeEn(ids) {
     if (id.startsWith('item.')) {
       const n = numOf(out[i - 1] ?? '');
       if ((n !== null && n !== 1) || out[i - 1] === 't1.ask') out[i] = plural(id); // "four apples", "How many apples"
+    } else if (id.startsWith('shape.') && out[i - 1] === 't6.count') {
+      out[i] = plural(id); // "How many triangles can you see?"
     } else if (AGREE_NEXT.has(id)) {
       const n = out.slice(i + 1).map(numOf).find((x) => x !== null);
       if (n !== undefined && n !== 1) out[i] = plural(id);

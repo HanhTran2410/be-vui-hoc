@@ -431,5 +431,21 @@
  "alpha.stroke": "2f53b39cec8fbe8a0810953bfd91b502749de729",
  "alpha.trace": "fb17d1dcadd62c9b562cf939b83df056cb174037",
  "alpha.great": "d599a25074bb894b6e0d33994799b9d16ca75189",
- "common.lang": "89a24fc44780c02ea33a587b33429a0f151360f0"
+ "common.lang": "89a24fc44780c02ea33a587b33429a0f151360f0",
+ "shape.trapezoid": "42e98525a25e18feb4fc27554d5dce24cc4f2475",
+ "shape.rhombus": "a8f918754f722342e40192c57b79a3786caf11ba",
+ "shape.pentagon": "3713117a905a9f38632a834fb4b17d43154c7ea1",
+ "shape.hexagon": "7dcca940a6e5eae252d1b2607a16c5bd993b6bde",
+ "shape.semicircle": "222a4c4f0f9ed855a3bbc1ffb64301466042a55e",
+ "t6.count": "adcd45e2736fb66b04fe3547394a982e890e9476",
+ "t6.count2": "7d804c3b9b4f1f40e03622881b8f6827916263e6",
+ "t6.desc.trapezoid": "de800c5a3c5dd8e2d98a0f4f7c8060d1f4543e10",
+ "t6.desc.rhombus": "ab4b5a40ed2c3c764c7ec0c71571093da3e91221",
+ "t6.desc.pentagon": "ab5bc3653945ed695cb422c8935a9bd09c93730c",
+ "t6.desc.hexagon": "5ebad5e64012ad0126cc30a3b76ad00fd93ee3e6",
+ "t6.desc.semicircle": "b99bb1d1ce416c0b9f82369a630d26c5f10d9f23",
+ "item.coin": "9868517773e1798ef001e7e5d231977aa472410b",
+ "item.window": "218135951709618b5b5e10eaa38e7bafd5925b8c",
+ "item.flag": "392991882d92982c001d650394a2de779e6fad87",
+ "item.door": "d4a63de0a86b82780d2cc85f20b990ae27cad2ab"
 }

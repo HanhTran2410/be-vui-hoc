@@ -4,7 +4,8 @@
 import { gameById } from './games/index.js';
 import { gameName } from './i18n.js';
 
-const SHAPE = { circle: 'hình tròn', square: 'hình vuông', triangle: 'hình tam giác', rect: 'hình chữ nhật', star: 'hình ngôi sao', heart: 'hình trái tim', oval: 'hình bầu dục' };
+const SHAPE = { circle: 'hình tròn', square: 'hình vuông', triangle: 'hình tam giác', rect: 'hình chữ nhật', star: 'hình ngôi sao', heart: 'hình trái tim', oval: 'hình bầu dục',
+  trapezoid: 'hình thang', rhombus: 'hình thoi', pentagon: 'hình ngũ giác', hexagon: 'hình lục giác', semicircle: 'nửa hình tròn' };
 const T5 = { bigger: 'to hơn', smaller: 'nhỏ hơn', biggest: 'to nhất', smallest: 'nhỏ nhất', tallest: 'cao nhất', shortest: 'thấp nhất', longest: 'dài nhất', shortLen: 'ngắn nhất', order: 'xếp từ nhỏ đến to' };
 const L1 = { same: 'tìm hình khác (hai hình giống hệt)', group: 'tìm hình khác nhóm', color: 'tìm hình khác màu', tag: 'tìm con vật biết bay / biết bơi' };
 const L3 = { same: 'nối hình giống nhau', food: 'nối con vật với món ăn', together: 'nối đồ đi cùng nhau' };
@@ -21,7 +22,7 @@ export function describeMiss(id, key, lang = 'vi') {
     case 'T3': return { more: 'bên nào nhiều hơn', fewer: 'bên nào ít hơn', same: 'hai bên bằng nhau' }[key] ?? key;
     case 'T4': return `nhận số ${key}`;
     case 'T5': return T5[key] ?? key;
-    case 'T6': return SHAPE[key] ?? key;
+    case 'T6': return key.startsWith('count-') ? `đếm ${SHAPE[key.slice(6)] ?? key} trong tranh` : SHAPE[key] ?? key;
     case 'T7': return key === '+' ? 'phép thêm' : 'phép bớt';
     case 'L1': return L1[key] ?? key;
     case 'L2': return key === 'grow' ? 'dãy chấm lớn dần' : `quy luật ${key}`;
@@ -38,7 +39,8 @@ export function describeMiss(id, key, lang = 'vi') {
 }
 
 const EN = {
-  shape: { circle: 'circle', square: 'square', triangle: 'triangle', rect: 'rectangle', star: 'star', heart: 'heart', oval: 'oval' },
+  shape: { circle: 'circle', square: 'square', triangle: 'triangle', rect: 'rectangle', star: 'star', heart: 'heart', oval: 'oval',
+    trapezoid: 'trapezoid', rhombus: 'rhombus', pentagon: 'pentagon', hexagon: 'hexagon', semicircle: 'semicircle' },
   T3: { more: 'which side has more', fewer: 'which side has fewer', same: 'both sides the same' },
   T5: { bigger: 'bigger', smaller: 'smaller', biggest: 'biggest', smallest: 'smallest', tallest: 'tallest', shortest: 'shortest', longest: 'longest', shortLen: 'shortest pencil', order: 'order from small to big' },
   L1: { same: 'odd one out (two identical)', group: 'odd one out by group', color: 'odd one out by color', tag: 'animals that fly / swim' },
@@ -54,7 +56,7 @@ function describeMissEn(id, key) {
     case 'T3': return EN.T3[key] ?? key;
     case 'T4': return 'number ' + key;
     case 'T5': return EN.T5[key] ?? key;
-    case 'T6': return EN.shape[key] ?? key;
+    case 'T6': return key.startsWith('count-') ? `counting ${EN.shape[key.slice(6)] ?? key}s in a picture` : EN.shape[key] ?? key;
     case 'T7': return key === '+' ? 'adding' : 'taking away';
     case 'L1': return EN.L1[key] ?? key;
     case 'L2': return key === 'grow' ? 'growing dot patterns' : 'pattern ' + key;
