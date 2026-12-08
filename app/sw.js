@@ -5,7 +5,7 @@
 // Thêm/bớt file trong app/ thì cập nhật ASSETS (test build.test.js báo nếu thiếu hoặc thừa).
 // Khối IMG do scripts/get-images.mjs tạo, khối AUDIO do scripts/gen-audio.py tạo.
 
-const VERSION = '1.2.0';
+const VERSION = '1.2.1';
 const PREFIX = 'be-vui-hoc-';
 const CACHE = `${PREFIX}${VERSION}`;
 const READY = `__ready-${VERSION}`; // đánh dấu: đã tải xong TẤT CẢ tài nguyên

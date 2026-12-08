@@ -34,7 +34,7 @@ function makeQuestion(r, kind, n) {
       const cands = pool((x) => x.group === g && x.color === c);
       if (cands.length < n - 1) continue;
       same = sample(r, cands, n - 1).map((x) => x.id);
-      const others = pool((x) => x.group === g && x.color !== c);
+      const others = pool((x) => x.group === g && x.color !== c && x.color !== 'multi'); // hình nhiều màu không làm "hình khác màu"
       if (!others.length) continue;
       odd = pick(r, others).id;
       rule = { type: 'color', value: c };

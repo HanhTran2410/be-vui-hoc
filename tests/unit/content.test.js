@@ -75,3 +75,26 @@ test('trò ẩn / hiện theo tuổi đúng SPEC (Thêm – bớt, Sắp thứ t
   assert.deepEqual(ids('letters', 5), ['C0', 'C1', 'C2', 'C3', 'C4']);
   assert.deepEqual(ids('letters', 3), ['C0', 'C1', 'C2']); // Bảng chữ cái hiện ở mọi tuổi
 });
+
+test('màu của hình khớp hình Fluent thật (đã soát bằng scripts/color-sheet.mjs); hình nhiều màu không dùng cho trò về màu', async () => {
+  const col = (id) => item(id).color;
+  // các hình từng bị gán sai màu
+  assert.equal(col('butterfly'), 'orange');
+  assert.equal(col('boot'), 'red');
+  assert.equal(col('toothbrush'), 'pink');
+  assert.equal(col('ant'), 'black');
+  assert.equal(col('egg'), 'brown');
+  assert.equal(col('shell'), 'white');
+  for (const id of ['socks', 'candy', 'truck', 'rainbow', 'watermelon', 'tropical-fish', 'parrot', 'train', 'panda', 'zebra']) assert.equal(col(id), 'multi', id);
+  // L1 (Tìm bạn khác) và L4 (Phân loại) không bao giờ đưa hình nhiều màu vào câu hỏi về màu
+  const L1 = await import('../../app/js/games/l1.js');
+  const L4 = await import('../../app/js/games/l4.js');
+  for (let seed = 1; seed <= 60; seed++) {
+    for (const level of [1, 2, 3]) {
+      for (const q of L1.generate({ level, seed, count: 5 })) {
+        if (q.rule?.type === 'color') for (const id of q.shown) assert.notEqual(col(id), 'multi', `L1 ${id}`);
+      }
+    }
+    for (const q of L4.generate({ level: 1, seed, count: 5 })) for (const id of q.items) assert.ok(['red', 'blue'].includes(col(id)), `L4 ${id}`);
+  }
+});
