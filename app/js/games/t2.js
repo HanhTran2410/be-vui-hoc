@@ -5,6 +5,7 @@
 import { makeRng, int, pick, uniqueQuestions } from '../rng.js';
 import { num } from '../lines.js';
 import { itemImg } from '../items.js';
+import { t } from '../i18n.js';
 import { COUNTABLE, pipsHtml, numColor, countAloud, flashEl } from './common.js';
 
 export const LEVELS = {
@@ -38,7 +39,7 @@ export function render(root, q, api) {
           <div class="basket-pic">${itemImg('basket')}</div>
           <div class="pips"></div>
         </div>
-        <button type="button" class="btn primary big done-btn">✔ Xong</button>
+        <button type="button" class="btn primary big done-btn" data-t="t2.done">${t('t2.done')}</button>
       </div>
     </div>`;
   const tray = root.querySelector('.tray');

@@ -5,6 +5,7 @@ import { readFile, readdir, access, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LINES, audioFile } from '../../app/js/lines.js';
+import { hashOf } from '../../scripts/sw-media.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const app = path.join(root, 'app');
@@ -26,7 +27,7 @@ const NOT_CACHED = (f) => f === 'fonts/OFL.txt' || f === 'sw.js';
 async function swAssets() {
   const sw = await read('app/sw.js');
   const block = sw.slice(sw.indexOf('const ASSETS = ['), sw.indexOf('];', sw.indexOf('const ASSETS = [')));
-  return [...block.matchAll(/^\s*'([^']+)',/gm)].map((m) => m[1]);
+  return [...block.matchAll(/^\s*'([^']+)',/gm)].map((m) => m[1].replace(/\?v=[0-9a-f]+$/, ''));
 }
 
 test('số phiên bản khớp nhau ở app.js, sw.js, package.json', async () => {
@@ -41,6 +42,17 @@ test('sw.js cache đủ mọi file của app và không có file không tồn t�
   const files = (await walk(app)).filter((f) => !NOT_CACHED(f));
   const assets = (await swAssets()).filter((a) => a !== './');
   assert.deepEqual([...new Set(assets)].sort(), files.sort());
+});
+
+test('hình + tiếng trong sw.js kèm mã băm KHỚP nội dung file (cập nhật chỉ tải file đã đổi — SPEC-v6 D.5)', async () => {
+  const sw = await read('app/sw.js');
+  const media = [...sw.matchAll(/^\s*'((?:img|audio)\/[^']+\.(?:webp|mp3))\?v=([0-9a-f]{8})',/gm)];
+  assert.ok(media.length > 500, 'thiếu danh sách hình / tiếng');
+  const stale = [];
+  for (const [, f, h] of media) if (hashOf(await readFile(path.join(app, f))) !== h) stale.push(f);
+  assert.deepEqual(stale, [], 'mã băm cũ — chạy node scripts/sw-media.mjs');
+  assert.match(sw, /const MEDIA = `\$\{PREFIX\}media`/);
+  assert.match(sw, /if \(!\(await media\.match\(a\)\)\) need\.push\(a\)/, 'chỉ tải file chưa có');
 });
 
 test('sw.js chỉ xoá cache có tiền tố be-vui-hoc- (không đụng app khác cùng tên miền)', async () => {

@@ -19,6 +19,7 @@ export const LINES = {
   'common.idle': 'Con ơi, mình chơi tiếp nhé!',
   'common.roundDone': 'Con chơi giỏi quá! Xong một lượt rồi!',
   'common.age': 'Bố mẹ đã chọn tuổi cho con rồi nhé!',
+  'common.lang': 'Mình nói tiếng Việt nhé!',
   'praise.1': 'Giỏi quá!',
   'praise.2': 'Đúng rồi!',
   'praise.3': 'Tuyệt vời!',

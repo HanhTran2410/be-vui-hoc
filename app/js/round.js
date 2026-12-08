@@ -13,6 +13,7 @@
 import { PRAISE } from './lines.js';
 import { gameById } from './games/index.js';
 import { itemImg } from './items.js';
+import { t } from './i18n.js';
 
 export const ROUND = { count: 5, lockMs: 400, nextMs: 1100, idleMs: 15000, idleTimes: 2, demoAfterDays: 14 };
 const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#ffc83d" stroke="#e0a000" stroke-width="1.2" stroke-linejoin="round"/></svg>';
@@ -46,7 +47,7 @@ export function createRound(root, ctx) {
   const questions = mod.generate({ level, seed, count: ROUND.count, letters });
 
   root.innerHTML = `<div class="round" data-game="${id}" data-level="${level}">
-      <div class="progress5" aria-label="Tiến độ">${questions.map(() => '<i></i>').join('')}</div>
+      <div class="progress5" aria-label="${t('round.progress')}">${questions.map(() => '<i></i>').join('')}</div>
       <div class="play-area" id="play-area"></div>
     </div>`;
   const area = root.querySelector('#play-area');
@@ -55,7 +56,7 @@ export function createRound(root, ctx) {
   const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); return t; };
   const wait = (ms) => new Promise((r) => later(r, ms));
 
-  let i = -1, q = null, view = null, attempts = 0, firstTry = 0, lockUntil = 0, busy = false, dead = false, demoMode = false;
+  let i = -1, q = null, view = null, attempts = 0, firstTry = 0, lockUntil = 0, busy = false, dead = false, demoMode = false, finished = false;
   const setBusy = (v) => { busy = v; const r = root.querySelector('.round'); if (r) r.dataset.busy = String(v); };
   let idleT = null, idleCount = 0;
 
@@ -155,7 +156,8 @@ export function createRound(root, ctx) {
     root.querySelector('.round').classList.add('demo');
     const skip = document.createElement('button');
     skip.className = 'btn ghost skip-demo';
-    skip.textContent = '⏭ Bỏ qua';
+    skip.dataset.t = 'round.skip';
+    skip.textContent = t('round.skip');
     skip.hidden = true;
     root.querySelector('.round').appendChild(skip);
     later(() => { skip.hidden = false; }, 2000);
@@ -176,6 +178,7 @@ export function createRound(root, ctx) {
   }
 
   function finish() {
+    finished = true;
     clearTimeout(idleT);
     setBusy(true);
     const g = store.game(id);
@@ -191,13 +194,13 @@ export function createRound(root, ctx) {
     const ov = document.createElement('div');
     ov.className = 'overlay round-end';
     ov.innerHTML = `
-      <div class="win-card" role="dialog" aria-label="Xong một lượt">
+      <div class="win-card" role="dialog" aria-label="${t('round.winAria')}">
         <div class="win-star">${STAR}</div>
-        <h2>Giỏi quá!</h2>
-        ${st.got ? `<div class="new-sticker" data-sticker="${st.got.id}">${itemImg(st.got.item)}<span>Sticker mới${st.setDone ? ' — đủ cả bộ! ✨' : ''}</span></div>` : ''}
+        <h2 data-t="round.win">${t('round.win')}</h2>
+        ${st.got ? `<div class="new-sticker" data-sticker="${st.got.id}">${itemImg(st.got.item)}<span>${t('round.newSticker')}${st.setDone ? t('round.setDone') : ''}</span></div>` : ''}
         <div class="row">
-          <button class="btn primary big" data-a="again">🔁 Chơi tiếp</button>
-          <button class="btn big" data-a="other">🎮 Trò khác</button>
+          <button class="btn primary big" data-a="again" data-t="round.again">${t('round.again')}</button>
+          <button class="btn big" data-a="other" data-t="round.other">${t('round.other')}</button>
         </div>
       </div>`;
     document.body.appendChild(ov);
@@ -211,6 +214,15 @@ export function createRound(root, ctx) {
 
   return {
     repeat() { if (q) askNow(); },
+    /**
+     * Đổi tiếng giữa lượt (SPEC-v6 D.1): không làm lại câu, không mất tiến độ.
+     * Đang hỏi / chờ bé trả lời → Cú hỏi lại bằng tiếng mới. Đang khen, đang gợi ý có hoạt ảnh, đang làm mẫu,
+     * hoặc đã xong lượt → chỉ dừng tiếng (app đã dừng), câu sau tự nói bằng tiếng mới.
+     */
+    relang() {
+      if (dead || finished || busy || demoMode || !q) return;
+      askNow();
+    },
     destroy() {
       dead = true;
       clearTimeout(idleT);

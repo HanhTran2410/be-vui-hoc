@@ -9,6 +9,7 @@ import { mkdir, readFile, writeFile, readdir, unlink, access } from 'node:fs/pro
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ITEMS } from '../app/js/items.js';
+import { updateSwMedia } from './sw-media.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const OUT = path.join(ROOT, 'app', 'img');
@@ -77,9 +78,6 @@ for (const f of await readdir(OUT)) if (!valid.has(f)) { await unlink(path.join(
 let total = 0;
 for (const f of valid) total += (await readFile(path.join(OUT, f))).length;
 
-// Ghi danh sách ảnh vào khối IMG-BEGIN / IMG-END của app/sw.js để chơi offline.
-const swFile = path.join(ROOT, 'app', 'sw.js');
-const sw = await readFile(swFile, 'utf8');
-const block = [...valid].sort().map((f) => `  'img/${f}',\n`).join('');
-await writeFile(swFile, sw.replace(/(  \/\/ IMG-BEGIN[^\n]*\n)[\s\S]*?(  \/\/ IMG-END)/, (_, a, b) => a + block + b));
+// Ghi danh sách ảnh (kèm mã băm nội dung) vào khối IMG-BEGIN / IMG-END của app/sw.js để chơi offline.
+await updateSwMedia();
 console.log(`Xong: tạo mới ${made} ảnh, tổng ${valid.size} ảnh, ${(total / 1024 / 1024).toFixed(2)} MB`);

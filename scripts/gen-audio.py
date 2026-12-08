@@ -33,13 +33,22 @@ PIPER_DIR = ROOT / "scripts" / ".piper"
 PIPER_VOICE = "vi_VN-vais1000-medium"
 PIPER_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/vi/vi_VN/vais1000/medium/"
 EDGE_VOICE = "vi-VN-HoaiMyNeural"
-EDGE_RATE, EDGE_PITCH = "-15%", "+8Hz"  # đúng như bản nghe thử bố mẹ đã chọn
+EDGE_RATE, EDGE_PITCH = "-15%", "+8Hz"  # đúng như bản nghe thử bố mẹ đã chọn (app phát nhanh 1,18 lần → tốc độ thường)
 MP3_KBPS = 40
 
+# Hai thứ tiếng (SPEC-v6 D): mỗi tiếng một file câu, một thư mục MP3, một cache, một giọng Edge.
+# Tiếng Anh: giọng Ana (bé gái, bố mẹ chọn 2026-12-08), cùng tốc độ -15% để app dùng chung một tốc độ phát.
+LANGS = {
+    "vi": {"module": "lines.js", "export": "LINES", "dir": AUDIO, "cache": CACHE_FILE, "voice": EDGE_VOICE, "pitch": EDGE_PITCH},
+    "en": {"module": "lines.en.js", "export": "LINES_EN", "dir": AUDIO / "en", "cache": ROOT / "scripts" / ".audio-cache-en.json",
+           "voice": "en-US-AnaNeural", "pitch": "+0Hz"},
+}
 
-def load_lines():
-    """Đọc LINES từ content.js bằng Node (không phải chép tay câu thoại sang Python)."""
-    js = "import('./app/js/lines.js').then(m => process.stdout.write(JSON.stringify(m.LINES)))"
+
+def load_lines(lang="vi"):
+    """Đọc câu thoại từ app/js bằng Node (không phải chép tay câu thoại sang Python)."""
+    cfg = LANGS[lang]
+    js = f"import('./app/js/{cfg['module']}').then(m => process.stdout.write(JSON.stringify(m.{cfg['export']})))"
     out = subprocess.run(["node", "--input-type=module", "-e", js], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True)
     return json.loads(out.stdout)
 
@@ -83,28 +92,28 @@ def piper_mp3(voice, text):
     return enc.encode(pcm) + enc.flush()
 
 
-# ---------- Edge (chỉ nghe thử) ----------
-async def edge_mp3(text):
+# ---------- Edge (giọng đang dùng) ----------
+async def edge_mp3(text, voice=EDGE_VOICE, pitch=EDGE_PITCH):
     import edge_tts  # noqa: E402
     buf = bytearray()
-    com = edge_tts.Communicate(speakable(text), EDGE_VOICE, rate=EDGE_RATE, pitch=EDGE_PITCH)
+    com = edge_tts.Communicate(speakable(text), voice, rate=EDGE_RATE, pitch=pitch)
     async for chunk in com.stream():
         if chunk["type"] == "audio":
             buf.extend(chunk["data"])
     return bytes(buf)
 
 
-def edge_retry(text, tries=10):
+def edge_retry(text, voice=EDGE_VOICE, pitch=EDGE_PITCH, tries=10):
     """Dịch vụ Edge hay ngắt kết nối khi gọi liên tục: thử lại, chờ lâu dần."""
     import time  # noqa: E402
     for k in range(tries):
         try:
-            data = asyncio.run(edge_mp3(text))
+            data = asyncio.run(edge_mp3(text, voice, pitch))
             if data:
                 time.sleep(2)
                 return data
         except Exception as e:  # noqa: BLE001
-            print("    thử lại:", type(e).__name__)
+            print("    thử lại:", type(e).__name__, flush=True)
         time.sleep(min(90, 10 * (k + 1)))
     sys.exit(f"Không tạo được tiếng cho: {text}")
 
@@ -130,34 +139,35 @@ def trim_mp3(paths):
                 p.write_bytes(enc.encode(pcm) + enc.flush())
 
 
-def update_sw(files):
-    """Ghi danh sách MP3 vào khối AUDIO-BEGIN / AUDIO-END của app/sw.js để chơi offline."""
-    sw = APP / "sw.js"
-    text = sw.read_text(encoding="utf-8")
-    block = "".join(f"  'audio/{f}',\n" for f in sorted(files))
-    new = re.sub(r"(  // AUDIO-BEGIN[^\n]*\n)(.*?)(  // AUDIO-END)", lambda m: m.group(1) + block + m.group(3), text, flags=re.S)
-    sw.write_text(new, encoding="utf-8", newline="\n")
+def update_sw():
+    """Ghi danh sách MP3 (cả hai thứ tiếng, kèm mã băm nội dung) vào app/sw.js — do scripts/sw-media.mjs làm."""
+    subprocess.run(["node", str(ROOT / "scripts" / "sw-media.mjs")], cwd=ROOT, check=True)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--engine", choices=["piper", "edge"], required=True)
-    ap.add_argument("--out", help="thư mục ra (mặc định app/audio — chỉ cho piper)")
+    ap.add_argument("--lang", choices=list(LANGS), default="vi", help="vi (mặc định) hoặc en")
+    ap.add_argument("--out", help="thư mục ra (mặc định app/audio[/en]) — chỉ để nghe thử")
     ap.add_argument("--only", help="chỉ tạo các mã câu bắt đầu bằng chuỗi này (vd 'rook.')")
-    ap.add_argument("--trim-all", action="store_true", help="chỉ cắt lặng mọi MP3 đang có trong app/audio (không tạo mới)")
+    ap.add_argument("--trim-all", action="store_true", help="chỉ cắt lặng mọi MP3 đang có của thứ tiếng này (không tạo mới)")
     args = ap.parse_args()
+    cfg = LANGS[args.lang]
+    audio_dir, cache_file = cfg["dir"], cfg["cache"]
+    if args.engine == "piper" and args.lang != "vi":
+        sys.exit("Piper chỉ có giọng tiếng Việt.")
     if args.trim_all:
-        files = sorted(AUDIO.glob("*.mp3"))
+        files = sorted(audio_dir.glob("*.mp3"))
         trim_mp3(files)
         print(f"Đã cắt lặng {len(files)} file")
         return
 
     publish = args.out is None
-    out = AUDIO if publish else Path(args.out)
+    out = audio_dir if publish else Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    lines = load_lines()
-    cache = json.loads(CACHE_FILE.read_text(encoding="utf-8")) if CACHE_FILE.exists() and publish else {}
+    lines = load_lines(args.lang)
+    cache = json.loads(cache_file.read_text(encoding="utf-8")) if cache_file.exists() and publish else {}
     voice = piper_voice() if args.engine == "piper" else None
 
     done = 0
@@ -169,14 +179,18 @@ def main():
         target = out / file_name(line_id)
         if publish and cache.get(line_id) == key and target.exists():
             continue
-        data = piper_mp3(voice, text) if voice else edge_retry(text)
+        data = piper_mp3(voice, text) if voice else edge_retry(text, cfg["voice"], cfg["pitch"])
         target.write_bytes(data)
         made.append(target)
-        cache[line_id] = key
         done += 1
-        if publish:  # ghi cache sau từng câu: dừng giữa chừng thì lần sau chạy tiếp, không tạo lại
-            CACHE_FILE.write_text(json.dumps(cache, indent=1) + "\n", encoding="utf-8", newline="\n")
-        print(f"  {line_id}: {len(data) // 1024} KB")
+        print(f"  {line_id}: {len(data) // 1024} KB", flush=True)
+        # Edge: cắt lặng theo từng đợt 20 file, RỒI mới ghi cache → dừng giữa chừng không để lại file chưa cắt
+        if args.engine == "edge" and len(made) >= 20:
+            trim_mp3(made)
+            made = []
+        cache[line_id] = key
+        if publish and not made:
+            cache_file.write_text(json.dumps(cache, indent=1) + "\n", encoding="utf-8", newline="\n")
 
     if made and args.engine == "edge":
         trim_mp3(made)
@@ -184,15 +198,15 @@ def main():
     if publish:
         # Xoá file của câu đã bỏ; ghi manifest + sw.js + cache
         valid = {file_name(i) for i in lines}
-        for f in AUDIO.glob("*.mp3"):
+        for f in audio_dir.glob("*.mp3"):
             if f.name not in valid:
                 f.unlink()
-        manifest = {i: file_name(i) for i in lines if (AUDIO / file_name(i)).exists()}
-        (AUDIO / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
-        update_sw(manifest.values())
-        CACHE_FILE.write_text(json.dumps({k: v for k, v in cache.items() if k in lines}, indent=1) + "\n", encoding="utf-8", newline="\n")
-        total = sum((AUDIO / f).stat().st_size for f in manifest.values())
-        print(f"Xong: tạo mới {done} câu, tổng {len(manifest)} file, {total / 1024 / 1024:.1f} MB")
+        manifest = {i: file_name(i) for i in lines if (audio_dir / file_name(i)).exists()}
+        (audio_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+        update_sw()
+        cache_file.write_text(json.dumps({k: v for k, v in cache.items() if k in lines}, indent=1) + "\n", encoding="utf-8", newline="\n")
+        total = sum((audio_dir / f).stat().st_size for f in manifest.values())
+        print(f"Xong ({args.lang}): tạo mới {done} câu, tổng {len(manifest)} file, {total / 1024 / 1024:.1f} MB")
     else:
         print(f"Xong: {done} file trong {out}")
 

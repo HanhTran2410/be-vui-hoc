@@ -1,6 +1,6 @@
 // Bé Vui Học — điều hướng màn hình, trang chủ 3 tab, Góc bố mẹ (SPEC mục 3, 12).
 // Số phiên bản ghi ở 3 chỗ: đây, sw.js, package.json (test build.test.js kiểm tra).
-export const APP_VERSION = '1.3.1';
+export const APP_VERSION = '1.4.0';
 
 import { createStore, AGES } from './storage.js';
 import * as speech from './speech.js';
@@ -14,11 +14,12 @@ import { topMisses } from './misses.js';
 import { boardHtml as alphaBoard, renderLetter } from './alphabet.js';
 import { MODULES } from './games/modules.js';
 import { notices, onNotices, checkUpdate, applyUpdate, startNotices } from './notices.js';
+import { t, setLang as setUiLang, gameName } from './i18n.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const $screen = $('#screen'), $title = $('#title'), $back = $('#btn-back'), $home = $('#btn-home'), $soundBtn = $('#btn-sound');
-const $bell = $('#btn-bell'), $bubble = $('#bubble'), $owl = $('#owl'), $side = $('#side-actions');
+const $bell = $('#btn-bell'), $bubble = $('#bubble'), $owl = $('#owl'), $side = $('#side-actions'), $lang = $('#btn-lang');
 
 let storage;
 try { storage = window.localStorage; } catch { storage = null; }
@@ -50,6 +51,51 @@ speech.setOnLine((text, id, source) => {
 });
 $owl.onclick = () => { Sound.click(); if (current?.repeat) current.repeat(); else speech.repeat(); };
 
+// ---------- Tiếng Việt / tiếng Anh (SPEC-v6 D) ----------
+/** Màn dạy chữ tiếng Việt (tab Chữ): Cú luôn nói tiếng Việt dù đang chọn EN. */
+function speechLangFor(name, args) {
+  if (name === 'alphabet' || name === 'letter') return 'vi';
+  if (name === 'game') return GAMES.find((g) => g.id === args[0])?.tab === 'letters' ? 'vi' : store.lang;
+  return store.lang;
+}
+/** Áp tiếng đang chọn cho phần khung (thanh trên cùng, Cú). */
+function applyLang() {
+  setUiLang(store.lang);
+  $lang.hidden = !store.langBtn;
+  $$('span', $lang).forEach((x) => x.classList.toggle('on', x.dataset.l === store.lang));
+  $lang.setAttribute('aria-label', t('hdr.lang'));
+  $back.setAttribute('aria-label', t('hdr.back'));
+  $home.setAttribute('aria-label', t('hdr.home'));
+  $soundBtn.setAttribute('aria-label', t('hdr.sound'));
+  $owl.setAttribute('aria-label', t('owl.aria'));
+}
+/** Đổi chữ của các phần tử có data-t (nút trong trò, màn hết lượt…) mà không vẽ lại màn. */
+const translateDom = (root = document) => $$('[data-t]', root).forEach((el) => { el.textContent = t(el.dataset.t); });
+let langTimer = null;
+$lang.onclick = () => {
+  if (navLock) return;
+  Sound.click();
+  store.lang = store.lang === 'vi' ? 'en' : 'vi';
+  applyLang();
+  const top = stack[stack.length - 1];
+  speech.setLang(speechLangFor(top.name, top.args)); // dừng ngay câu đang nói (không nói chồng hai giọng)
+  clearTimeout(langTimer);
+  if (top.name === 'game') {
+    // Giữa lượt chơi: KHÔNG vẽ lại (giữ nguyên câu, tiến độ); chỉ đổi chữ; Cú hỏi lại nếu đang ở câu hỏi.
+    const g = GAMES.find((x) => x.id === top.args[0]);
+    setTitle(gameName(g));
+    translateDom();
+    const rb = $('#repeat');
+    if (rb) { rb.textContent = t('side.repeat'); rb.setAttribute('aria-label', t('side.repeatAria')); }
+    langTimer = setTimeout(() => current?.relang?.(), 300); // bấm liên tục: chỉ lần cuối có hiệu lực
+    return;
+  }
+  navLock = false;
+  render();
+  if (!['splash', 'alphabet', 'letter'].includes(top.name)) langTimer = setTimeout(() => speech.say('common.lang'), 300);
+};
+applyLang();
+
 // ---------- Điều hướng ----------
 let stack = [];
 let current = null;
@@ -64,6 +110,7 @@ function render() {
   $back.hidden = stack.length <= 1;
   $home.hidden = name === 'home' || name === 'splash';
   document.body.dataset.screen = name;
+  speech.setLang(speechLangFor(name, args));
   $screen.innerHTML = '';
   $side.innerHTML = '';
   $bubble.classList.remove('show');
@@ -91,10 +138,10 @@ const Screens = {
     $screen.innerHTML = `
       <div class="splash">
         <div class="splash-pics" aria-hidden="true">${['apple', 'duck', 'balloon', 'star', 'car'].map((id) => itemImg(id, 'float')).join('')}</div>
-        <h1 class="logo">Bé Vui Học</h1>
-        <p class="sub">Toán · Tư duy · Chữ cái — cùng bạn Cú</p>
+        <h1 class="logo">${t('app.name')}</h1>
+        <p class="sub">${t('splash.sub')}</p>
         <p class="app-version" id="app-version">v${APP_VERSION}</p>
-        <button class="btn huge primary" id="start">▶ Bắt đầu</button>
+        <button class="btn huge primary" id="start">${t('splash.start')}</button>
       </div>`;
     // Trình duyệt chỉ cho phát tiếng sau lần chạm đầu tiên → cần nút Bắt đầu.
     once($('#start'), () => {
@@ -107,20 +154,20 @@ const Screens = {
   },
 
   home() {
-    setTitle('Bé Vui Học');
+    setTitle(t('app.name'));
     const tab = store.tab;
     document.body.dataset.tab = tab;
-    const tabs = TABS.map((t) => `
-      <button type="button" role="tab" class="home-tab tab-${t.id} ${t.id === tab ? 'on' : ''}" data-tab="${t.id}" aria-selected="${t.id === tab}">
-        <span class="tab-ic" aria-hidden="true">${t.icon}</span> ${t.name}</button>`).join('');
+    const tabs = TABS.map((tb) => `
+      <button type="button" role="tab" class="home-tab tab-${tb.id} ${tb.id === tab ? 'on' : ''}" data-tab="${tb.id}" aria-selected="${tb.id === tab}">
+        <span class="tab-ic" aria-hidden="true">${tb.icon}</span> ${t(`tab.${tb.id}`)}${tb.id === 'letters' && t('tab.lettersNote') ? `<small class="tab-note">${t('tab.lettersNote')}</small>` : ''}</button>`).join('');
     const cards = gamesFor(tab, store.age).map((g) => {
       const rounds = store.game(g.id).rounds;
       return `
         <button class="game-card ${g.ready ? '' : 'soon'}" data-id="${g.id}">
           ${itemImg(g.icon, 'card-ic')}
-          <span class="name">${g.name}</span>
-          ${g.screen ? `<span class="soon-tag">${store.seenLetters.length}/29 chữ</span>` : g.ready ? `<span class="dots" aria-label="${rounds} lượt">${Array.from({ length: 5 }, (_, i) => `<i class="${i < rounds ? 'on' : ''}"></i>`).join('')}</span>`
-            : '<span class="soon-tag">Sắp có</span>'}
+          <span class="name">${gameName(g)}</span>
+          ${g.screen ? `<span class="soon-tag">${t('card.letters', { n: store.seenLetters.length })}</span>` : g.ready ? `<span class="dots" aria-label="${t('card.rounds', { n: rounds })}">${Array.from({ length: 5 }, (_, i) => `<i class="${i < rounds ? 'on' : ''}"></i>`).join('')}</span>`
+            : `<span class="soon-tag">${t('card.soon')}</span>`}
         </button>`;
     }).join('');
     $screen.innerHTML = `<div class="home"><div class="home-tabs" role="tablist">${tabs}</div><div class="game-grid" data-tab="${tab}">${cards}</div></div>`;
@@ -139,8 +186,8 @@ const Screens = {
       go(g.screen ?? 'game', g.id);
     });
     const have = store.stickers.have.length;
-    $side.innerHTML = `<button class="btn album-btn" id="album" aria-label="Album sticker">🎁 Album <span class="count">${have}/${ALL_STICKERS.length}</span></button>
-      <button class="btn ghost" id="parents" aria-label="Góc bố mẹ: nhấn giữ 3 giây">🔒 Góc bố mẹ</button>
+    $side.innerHTML = `<button class="btn album-btn" id="album" aria-label="${t('side.albumAria')}">${t('side.album')} <span class="count">${have}/${ALL_STICKERS.length}</span></button>
+      <button class="btn ghost" id="parents" aria-label="${t('side.parentsAria')}">${t('side.parents')}</button>
       <span class="app-version" id="app-version">v${APP_VERSION}</span>`;
     parentGate($('#parents'));
     $('#album').onclick = () => { Sound.click(); go('album'); };
@@ -148,12 +195,12 @@ const Screens = {
 
   /** Album sticker (SPEC 3.5): 5 bộ; ô sticker tiếp theo hiện bóng mờ "?"; chạm sticker nghe tên. */
   album(setId) {
-    setTitle('Album sticker');
+    setTitle(t('album.title'));
     const have = store.stickers.have;
     const cur = currentSet(have, store.stickers.current);
     const set = SETS.find((x) => x.id === setId) ?? cur ?? SETS[0];
     const next = nextSticker(have, store.stickers.current);
-    const tabs = SETS.map((x) => `<button type="button" class="set-tab ${x.id === set.id ? 'on' : ''} ${isDone(have, x) ? 'done' : ''}" data-set="${x.id}">${itemImg(x.icon)}<span>${x.name}</span><small>${countIn(have, x)}/12${isDone(have, x) ? ' ✨' : ''}</small></button>`).join('');
+    const tabs = SETS.map((x) => `<button type="button" class="set-tab ${x.id === set.id ? 'on' : ''} ${isDone(have, x) ? 'done' : ''}" data-set="${x.id}">${itemImg(x.icon)}<span>${t(`set.${x.id}`)}</span><small>${countIn(have, x)}/12${isDone(have, x) ? ' ✨' : ''}</small></button>`).join('');
     const cells = set.items.map((it) => {
       const id = stickerId(set.id, it);
       if (have.includes(id)) return `<button type="button" class="sticker have" data-item="${it}">${itemImg(it)}</button>`;
@@ -165,7 +212,7 @@ const Screens = {
       <div class="album">
         <div class="set-tabs">${tabs}</div>
         <div class="sticker-grid" data-set="${set.id}">${cells}</div>
-        ${canChoose ? '<button class="btn primary big" id="choose-set">⭐ Sưu tập bộ này</button>' : ''}
+        ${canChoose ? `<button class="btn primary big" id="choose-set">${t('album.collect')}</button>` : ''}
       </div>`;
     $$('.set-tab').forEach((b) => b.onclick = () => { Sound.click(); stack[stack.length - 1].args = [b.dataset.set]; navLock = false; render(); });
     $$('.sticker.have').forEach((b) => b.onclick = () => { Sound.click(); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); speech.say(`item.${b.dataset.item}`); });
@@ -197,9 +244,9 @@ const Screens = {
 
   game(id) {
     const g = GAMES.find((x) => x.id === id);
-    setTitle(g.name);
+    setTitle(gameName(g));
     document.body.dataset.tab = g.tab;
-    $side.innerHTML = '<button class="btn" id="repeat" aria-label="Nghe lại câu hỏi">🔊 Nghe lại</button>';
+    $side.innerHTML = `<button class="btn" id="repeat" aria-label="${t('side.repeatAria')}">${t('side.repeat')}</button>`;
     const round = createRound($screen, {
       id, mod: MODULES[id], store, speech, sound: Sound,
       onExit: (to) => {
@@ -214,65 +261,71 @@ const Screens = {
   },
 
   parents() {
-    setTitle('Góc bố mẹ');
+    setTitle(t('p.title'));
     const v = speech.voiceInfo();
     const device = v.deviceVoice
-      ? `Máy này có giọng tiếng Việt: <b>${v.deviceVoice}</b>${v.deviceVoiceOnline ? ' (chỉ chạy khi có mạng — lúc không có mạng sẽ dùng giọng Cú có sẵn)' : ''}.`
-      : 'Máy này chưa có giọng tiếng Việt, nên bạn Cú dùng giọng có sẵn trong app.';
+      ? t('p.deviceHas', { v: v.deviceVoice, online: v.deviceVoiceOnline ? t('p.deviceOnline') : '' })
+      : t('p.deviceNone');
     const rows = GAMES.filter((g) => g.ages[store.age]).map((g) => {
       const s = store.game(g.id);
-      const info = g.screen ? `đã xem ${store.seenLetters.length}/29 chữ` : g.ready ? `bậc ${s.level} · ${s.rounds} lượt` : 'Sắp có';
-      return `<tr data-game="${g.id}"><td>${itemImg(g.icon, 'tiny')} ${g.name}</td><td>${info}</td></tr>`;
+      const info = g.screen ? t('p.lettersSeen', { n: store.seenLetters.length }) : g.ready ? t('p.level', { lv: s.level, n: s.rounds }) : t('card.soon');
+      return `<tr data-game="${g.id}"><td>${itemImg(g.icon, 'tiny')} ${gameName(g)}</td><td>${info}</td></tr>`;
     }).join('');
     $screen.innerHTML = `
       <div class="parents">
-        <section id="age-box"><h3>🎂 Tuổi của bé</h3>
-          <p>App chọn trò và độ khó theo tuổi. Bé luôn bắt đầu rất dễ, rồi khó dần theo khả năng của bé.</p>
-          <div class="age-pick" role="radiogroup" aria-label="Tuổi của bé">${AGES.map((a) =>
-            `<button type="button" class="btn age-btn ${store.age === a ? 'primary' : ''}" data-age="${a}" aria-pressed="${store.age === a}">${a} tuổi</button>`).join('')}</div>
+        <section id="age-box"><h3>${t('p.age')}</h3>
+          <p>${t('p.ageText')}</p>
+          <div class="age-pick" role="radiogroup" aria-label="${t('p.age')}">${AGES.map((a) =>
+            `<button type="button" class="btn age-btn ${store.age === a ? 'primary' : ''}" data-age="${a}" aria-pressed="${store.age === a}">${t('p.ageN', { n: a })}</button>`).join('')}</div>
         </section>
-        <section><h3>⭐ Tiến độ của bé</h3><table class="progress">${rows}</table>
-          ${store.checkWritable() ? '' : '<p class="warn" id="no-save">⚠️ Máy này không lưu được tiến độ (có thể đang ở chế độ ẩn danh).</p>'}
+        <section id="lang-box"><h3>${t('p.lang')}</h3>
+          <p>${t('p.langText')}</p>
+          <div class="age-pick" role="radiogroup" aria-label="${t('p.lang')}">${['vi', 'en'].map((l) =>
+            `<button type="button" class="btn lang-pick ${store.lang === l ? 'primary' : ''}" data-lang="${l}" aria-pressed="${store.lang === l}">${t(l === 'vi' ? 'p.langVi' : 'p.langEn')}</button>`).join('')}</div>
+          <label class="check"><input type="checkbox" id="lang-btn-on" ${store.langBtn ? 'checked' : ''}> ${t('p.langBtn')}</label>
         </section>
-        <section id="misses-box"><h3>🧐 Điều bé hay nhầm</h3>${(() => {
-          const list = topMisses(store.data.stats);
-          if (!list.length) return '<p>Chưa có gì đáng chú ý. Bé nhầm một điều từ 2 lần trở lên thì sẽ hiện ở đây.</p>';
-          return '<ul class="misses">' + list.map((m) => `<li data-game="${m.game}"><b>${m.name}:</b> ${m.items.map((x) => `${x.text} (${x.n} lần)`).join(', ')}</li>`).join('') + '</ul><p class="sub-q">Chỉ bố mẹ thấy mục này. Bé không bao giờ thấy số lần sai.</p>';
+        <section><h3>${t('p.progress')}</h3><table class="progress">${rows}</table>
+          ${store.checkWritable() ? '' : `<p class="warn" id="no-save">${t('p.noSave')}</p>`}
+        </section>
+        <section id="misses-box"><h3>${t('p.misses')}</h3>${(() => {
+          const list = topMisses(store.data.stats, { lang: store.lang });
+          if (!list.length) return `<p>${t('p.missesNone')}</p>`;
+          return '<ul class="misses">' + list.map((m) => `<li data-game="${m.game}"><b>${m.name}:</b> ${m.items.map((x) => `${x.text} (${t('p.missesTimes', { n: x.n })})`).join(', ')}</li>`).join('') + `</ul><p class="sub-q">${t('p.missesNote')}</p>`;
         })()}</section>
-        <section id="break-box"><h3>⏰ Nhắc nghỉ</h3>
-          <p>Chơi đủ thời gian, bạn Cú nhắc bé nghỉ mắt và màn hình khoá lại; bố mẹ nhấn giữ 3 giây để mở.</p>
-          <div class="age-pick" role="radiogroup" aria-label="Nhắc nghỉ">${[0, 10, 15, 20].map((m) =>
-            `<button type="button" class="btn break-btn ${store.breakMinutes === m ? 'primary' : ''}" data-min="${m}" aria-pressed="${store.breakMinutes === m}">${m ? `${m} phút` : 'Tắt'}</button>`).join('')}</div>
+        <section id="break-box"><h3>${t('p.break')}</h3>
+          <p>${t('p.breakText')}</p>
+          <div class="age-pick" role="radiogroup" aria-label="${t('p.break')}">${[0, 10, 15, 20].map((m) =>
+            `<button type="button" class="btn break-btn ${store.breakMinutes === m ? 'primary' : ''}" data-min="${m}" aria-pressed="${store.breakMinutes === m}">${m ? t('p.breakMin', { n: m }) : t('p.off')}</button>`).join('')}</div>
         </section>
-        <section id="letters-box"><h3>🔤 Chữ cái</h3>
-          <p>Bé học dần 12 nhóm chữ. Chơi "Làm quen chữ" và "Tìm chữ" đủ ${ROUNDS_TO_UNLOCK} lượt với nhóm mới nhất thì nhóm tiếp theo tự mở. Đang mở <b id="letters-open">${store.lettersOpen()}</b>/12 nhóm.</p>
+        <section id="letters-box"><h3>${t('p.letters')}</h3>
+          <p>${t('p.lettersText', { r: ROUNDS_TO_UNLOCK, n: store.lettersOpen() })}</p>
           <div class="letter-groups letter-font">${LETTER_GROUPS.map((g, k) => `<span class="lg ${k < store.lettersOpen() ? 'on' : ''}">${g.join(' ')}</span>`).join('')}</div>
           <div class="row" style="justify-content:flex-start">
-            <button class="btn" id="open-next" ${store.lettersOpen() >= 12 ? 'disabled' : ''}>Mở nhóm tiếp theo</button>
-            <button class="btn" id="open-all" ${store.lettersOpen() >= 12 ? 'disabled' : ''}>Mở tất cả</button>
+            <button class="btn" id="open-next" ${store.lettersOpen() >= 12 ? 'disabled' : ''}>${t('p.openNext')}</button>
+            <button class="btn" id="open-all" ${store.lettersOpen() >= 12 ? 'disabled' : ''}>${t('p.openAll')}</button>
           </div>
         </section>
-        <section><h3>🔊 Âm thanh và giọng bạn Cú</h3>
+        <section><h3>${t('p.sound')}</h3>
           <p>${device}</p>
-          <div class="voice-pick" role="radiogroup" aria-label="Giọng bạn Cú">
-            <label><input type="radio" name="voice" value="device" ${store.voice === 'device' ? 'checked' : ''}> <b>Giọng của máy</b> (mặc định) — máy không có giọng tiếng Việt thì tự dùng giọng Cú có sẵn</label>
-            <label><input type="radio" name="voice" value="files" ${store.voice === 'files' ? 'checked' : ''}> <b>Giọng Cú có sẵn</b> — giống nhau trên mọi máy, luôn chạy được khi không có mạng (${v.files} câu)</label>
+          <div class="voice-pick" role="radiogroup" aria-label="${t('p.sound')}">
+            <label><input type="radio" name="voice" value="device" ${store.voice === 'device' ? 'checked' : ''}> ${t('p.voiceDevice')}</label>
+            <label><input type="radio" name="voice" value="files" ${store.voice === 'files' ? 'checked' : ''}> ${t('p.voiceFiles', { n: v.files })}</label>
           </div>
-          <label class="check"><input type="checkbox" id="speech-on" ${store.speech ? 'checked' : ''}> Bạn Cú nói (tắt thì chỉ hiện chữ, vẫn có tiếng hiệu ứng)</label>
-          <button class="btn" id="test-voice">🔊 Nghe thử</button>
+          <label class="check"><input type="checkbox" id="speech-on" ${store.speech ? 'checked' : ''}> ${t('p.speechOn')}</label>
+          <button class="btn" id="test-voice">${t('p.test')}</button>
         </section>
-        <section><h3>📶 Chơi không cần mạng</h3><p id="offline-status">Đang kiểm tra…</p></section>
-        <section><h3>👨‍👩‍👧 Gợi ý chơi cùng con</h3><ul>
-          <li>Mỗi ngày 10–15 phút là đủ. Dừng khi bé còn đang vui.</li>
-          <li>Vài buổi đầu ngồi cạnh bé. Đừng chỉ hộ ngay — bạn Cú sẽ gợi ý dần.</li>
-          <li>Không có điểm, không có "sai": bé cứ thử, Cú sẽ cùng làm với bé.</li>
+        <section><h3>${t('p.offline')}</h3><p id="offline-status">${t('p.checking')}</p></section>
+        <section><h3>${t('p.tips')}</h3><ul>
+          <li>${t('p.tip1')}</li>
+          <li>${t('p.tip2')}</li>
+          <li>${t('p.tip3')}</li>
         </ul></section>
-        <section><h3>♻️ Xoá dữ liệu</h3><button class="btn danger" id="reset">Xoá toàn bộ tiến độ và sticker</button></section>
-        <section id="update-box"><h3>🔄 Phiên bản</h3><p>Đang dùng bản <b>${APP_VERSION}</b>.</p><p id="update-status"></p>
-          <button class="btn" id="check-update">Kiểm tra bản mới</button></section>
-        <section class="credits"><h3>ℹ️ Thông tin</h3>
-          <p>Bé Vui Học ${APP_VERSION} — miễn phí, không quảng cáo, không tài khoản, không gửi dữ liệu đi đâu. Tiến độ chỉ lưu trên máy này.</p>
-          <p>Hình: Fluent Emoji của Microsoft (giấy phép MIT). Font Nunito (OFL). Giọng đọc tạo bằng Piper (dữ liệu VAIS-1000, CC BY 4.0). Ứng dụng phát hành theo giấy phép MIT.</p>
+        <section><h3>${t('p.reset')}</h3><button class="btn danger" id="reset">${t('p.resetBtn')}</button></section>
+        <section id="update-box"><h3>${t('p.version')}</h3><p>${t('p.using', { v: APP_VERSION })}</p><p id="update-status"></p>
+          <button class="btn" id="check-update">${t('p.checkUpdate')}</button></section>
+        <section class="credits"><h3>${t('p.info')}</h3>
+          <p>${t('p.infoText', { v: APP_VERSION })}</p>
+          <p>${t('p.credits')}</p>
         </section>
       </div>`;
     $$('.age-btn').forEach((b) => b.onclick = () => {
@@ -286,29 +339,31 @@ const Screens = {
     $('#open-next').onclick = () => { Sound.click(); store.openLetters(store.lettersOpen() + 1); navLock = false; render(); };
     $('#open-all').onclick = () => { Sound.click(); store.openLetters(12); navLock = false; render(); };
     $('#reset').onclick = () => {
-      if (!confirm('Xoá toàn bộ tiến độ, bậc của các trò và sticker của bé? Cài đặt (tuổi, âm thanh) được giữ lại.')) return;
-      if (!confirm('Chắc chắn xoá? Không lấy lại được đâu.')) return;
+      if (!confirm(t('p.resetQ1'))) return;
+      if (!confirm(t('p.resetQ2'))) return;
       store.resetProgress();
       render();
     };
     $$('input[name=voice]').forEach((r) => r.onchange = () => { store.voice = r.value; applySound(); speech.say('common.welcome'); });
     $('#speech-on').onchange = (e) => { store.speech = e.target.checked; applySound(); if (store.speech) speech.say('common.soundOn'); };
     $('#test-voice').onclick = () => { Sound.click(); speech.say('common.welcome'); };
+    $$('.lang-pick').forEach((b) => b.onclick = () => { Sound.click(); store.lang = b.dataset.lang; applyLang(); navLock = false; render(); speech.say('common.lang'); });
+    $('#lang-btn-on').onchange = (e) => { store.langBtn = e.target.checked; applyLang(); };
     checkOffline($('#offline-status'));
     const showStatus = () => {
       const nv = notices().update;
       const el = $('#update-status');
       if (!el) return;
-      el.innerHTML = nv ? `Có bản mới <b>${nv}</b>. <button class="btn primary" id="update-now">Cập nhật ngay</button>` : '';
-      if (nv) $('#update-now').onclick = (e) => { e.currentTarget.disabled = true; e.currentTarget.textContent = 'Đang cập nhật…'; applyUpdate(swReg); };
+      el.innerHTML = nv ? `${t('p.hasUpdate', { v: nv })} <button class="btn primary" id="update-now">${t('update.now')}</button>` : '';
+      if (nv) $('#update-now').onclick = (e) => { e.currentTarget.disabled = true; e.currentTarget.textContent = t('update.doing'); applyUpdate(swReg); };
     };
     showStatus();
     $('#check-update').onclick = async (e) => {
       const b = e.currentTarget;
-      b.disabled = true; b.textContent = 'Đang kiểm tra…';
+      b.disabled = true; b.textContent = t('p.checkingUpdate');
       const nv = await checkUpdate(APP_VERSION);
-      b.disabled = false; b.textContent = 'Kiểm tra bản mới';
-      if (!nv && $('#update-status')) $('#update-status').textContent = navigator.onLine === false ? 'Đang không có mạng, chưa kiểm tra được.' : '✅ Đang dùng bản mới nhất.';
+      b.disabled = false; b.textContent = t('p.checkUpdate');
+      if (!nv && $('#update-status')) $('#update-status').textContent = navigator.onLine === false ? t('p.noNet') : t('p.latest');
       else showStatus();
     };
   },
@@ -324,11 +379,11 @@ function showBreak() {
   const ov = document.createElement('div');
   ov.className = 'overlay break';
   ov.innerHTML = `
-    <div class="win-card" role="dialog" aria-label="Nghỉ mắt">
+    <div class="win-card" role="dialog" aria-label="${t('break.aria')}">
       <div class="break-pic">${itemImg('night')}</div>
-      <h2>Nghỉ mắt một chút nhé!</h2>
-      <p class="sub-q">Bố mẹ nhấn giữ nút dưới đây 3 giây để chơi tiếp.</p>
-      <button class="btn" id="break-hold">🔒 Nhấn giữ để mở</button>
+      <h2 data-t="break.title">${t('break.title')}</h2>
+      <p class="sub-q" data-t="break.sub">${t('break.sub')}</p>
+      <button class="btn" id="break-hold" data-t="break.hold">${t('break.hold')}</button>
     </div>`;
   document.body.appendChild(ov);
   setTimeout(() => speech.say('break.time'), 60); // nói sau câu của màn vừa mở (vd 'Mình cùng chơi Tư duy nhé')
@@ -365,11 +420,11 @@ function askParent() {
   const ov = document.createElement('div');
   ov.className = 'overlay';
   ov.innerHTML = `
-    <div class="win-card gate" role="dialog" aria-label="Dành cho bố mẹ">
-      <h2>Dành cho bố mẹ</h2>
+    <div class="win-card gate" role="dialog" aria-label="${t('gate.title')}">
+      <h2>${t('gate.title')}</h2>
       <p class="q">${a} × ${b} = ?</p>
       <div class="row">${list.map((n) => `<button class="btn" data-n="${n}">${n}</button>`).join('')}</div>
-      <button class="btn ghost" data-a="close">Đóng</button>
+      <button class="btn ghost" data-a="close">${t('gate.close')}</button>
     </div>`;
   ov.dataset.answer = String(ans);
   document.body.appendChild(ov);
@@ -385,11 +440,11 @@ function askParent() {
 }
 
 async function checkOffline(el) {
-  if (!('serviceWorker' in navigator) || !('caches' in window)) { el.textContent = '❌ Trình duyệt này không hỗ trợ chơi offline.'; return; }
+  if (!('serviceWorker' in navigator) || !('caches' in window)) { el.textContent = t('p.offNoSupport'); return; }
   try {
     const ok = await caches.match(`__ready-${APP_VERSION}`);
-    el.textContent = ok ? '✅ Đã sẵn sàng chơi không cần mạng.' : '⏳ Đang tải để chơi không cần mạng… Hãy mở app khi có mạng thêm một lúc.';
-  } catch { el.textContent = '❌ Không kiểm tra được.'; }
+    el.textContent = ok ? t('p.offReady') : t('p.offLoading');
+  } catch { el.textContent = t('p.offError'); }
 }
 
 // ---------- Bản mới (như Bé Học Cờ) ----------
@@ -413,7 +468,7 @@ function updateBell() {
   const name = stack[stack.length - 1]?.name;
   const nv = notices().update;
   $bell.hidden = !(nv && ['splash', 'home', 'parents'].includes(name));
-  if (nv) $bell.setAttribute('aria-label', `Có bản mới ${nv}`);
+  if (nv) $bell.setAttribute('aria-label', t('update.title', { v: nv }));
 }
 onNotices(updateBell);
 $bell.onclick = () => {
@@ -423,18 +478,18 @@ $bell.onclick = () => {
   const ov = document.createElement('div');
   ov.className = 'overlay update-panel';
   ov.innerHTML = `
-    <div class="win-card" role="dialog" aria-label="Có bản mới">
+    <div class="win-card" role="dialog" aria-label="${t('update.title', { v: nv })}">
       <div class="bell-big" aria-hidden="true">🔔</div>
-      <h2>Có bản mới ${nv}</h2>
-      <p class="sub-q">Đang dùng bản ${APP_VERSION}. Cập nhật mất vài giây, tiến độ của bé vẫn giữ nguyên.</p>
+      <h2>${t('update.title', { v: nv })}</h2>
+      <p class="sub-q">${t('update.sub', { cur: APP_VERSION })}</p>
       <div class="row">
-        <button class="btn" data-a="later">Để sau</button>
-        <button class="btn primary big" data-a="update">Cập nhật ngay</button>
+        <button class="btn" data-a="later">${t('update.later')}</button>
+        <button class="btn primary big" data-a="update">${t('update.now')}</button>
       </div>
     </div>`;
   document.body.appendChild(ov);
   once($('[data-a=later]', ov), () => { Sound.click(); ov.remove(); });
-  once($('[data-a=update]', ov), () => { $('[data-a=update]', ov).textContent = 'Đang cập nhật…'; applyUpdate(swReg); });
+  once($('[data-a=update]', ov), () => { $('[data-a=update]', ov).textContent = t('update.doing'); applyUpdate(swReg); });
 };
 
 registerServiceWorker();

@@ -11,7 +11,7 @@ export const AGES = [3, 4, 5];
 
 export const defaults = () => ({
   schemaVersion: SCHEMA_VERSION,
-  settings: { age: 4, voice: 'device', speech: true, sound: true, breakMinutes: 0, tab: 'math' },
+  settings: { age: 4, voice: 'device', speech: true, sound: true, breakMinutes: 0, tab: 'math', lang: 'vi', langBtn: true },
   games: {},
   letters: { open: 0, practiced: {}, seen: [] },
   stickers: { have: [], current: null },
@@ -34,6 +34,8 @@ export function migrate(raw) {
   if (typeof s.sound === 'boolean') d.settings.sound = s.sound;
   if ([0, 10, 15, 20].includes(s.breakMinutes)) d.settings.breakMinutes = s.breakMinutes;
   if (['math', 'logic', 'letters'].includes(s.tab)) d.settings.tab = s.tab;
+  if (['vi', 'en'].includes(s.lang)) d.settings.lang = s.lang;
+  if (typeof s.langBtn === 'boolean') d.settings.langBtn = s.langBtn;
   if (isObj(raw.games)) {
     for (const [id, g] of Object.entries(raw.games)) {
       if (!/^[TLC]\d$/.test(id) || !isObj(g)) continue;
@@ -87,6 +89,12 @@ export function createStore(storage) {
     set age(v) { data.settings.age = AGES.includes(v) ? v : 4; save(); },
     get voice() { return data.settings.voice; },
     set voice(v) { data.settings.voice = v === 'files' ? 'files' : 'device'; save(); },
+    /** Tiếng giao diện + giọng Cú (SPEC-v6 D): 'vi' | 'en'. */
+    get lang() { return data.settings.lang; },
+    set lang(v) { data.settings.lang = v === 'en' ? 'en' : 'vi'; save(); },
+    /** Hiện nút VI | EN cho bé (bố mẹ tắt được trong Góc bố mẹ). */
+    get langBtn() { return data.settings.langBtn; },
+    set langBtn(v) { data.settings.langBtn = !!v; save(); },
     get speech() { return data.settings.speech; },
     set speech(v) { data.settings.speech = !!v; save(); },
     get sound() { return data.settings.sound; },

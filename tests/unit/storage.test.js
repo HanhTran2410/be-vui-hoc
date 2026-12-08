@@ -51,12 +51,13 @@ test('migrate: dữ liệu hỏng / lạ / bản mới hơn → mặc định, k
 test('migrate: chỉ giữ giá trị đúng kiểu', () => {
   const d = migrate({
     schemaVersion: 1,
-    settings: { age: 5, voice: 'files', speech: false, sound: 'x', breakMinutes: 15, tab: 'letters' },
+    settings: { age: 5, voice: 'files', speech: false, sound: 'x', breakMinutes: 15, tab: 'letters', lang: 'fr', langBtn: false },
     games: { T1: { level: 3, rounds: -1, recent: [5, 9, 'a', 4], lastPlayed: 'hôm qua', demoSeen: 1 }, X9: { level: 2 }, L2: 'hỏng' },
     letters: { open: 6, practiced: { 1: 3, 13: 2, 2: -1 }, seen: ['b', 'b', 'w', 'đ', 7] },
     stickers: { have: ['animals:dog', 'animals:dog', 3, 'lạ:xyz', 'sea:fish'], current: 'animals' },
   });
-  assert.deepEqual(d.settings, { age: 5, voice: 'files', speech: false, sound: true, breakMinutes: 15, tab: 'letters' });
+  assert.deepEqual(d.settings, { age: 5, voice: 'files', speech: false, sound: true, breakMinutes: 15, tab: 'letters', lang: 'vi', langBtn: false });
+  assert.equal(migrate({ schemaVersion: 1, settings: { lang: 'en' } }).settings.lang, 'en');
   assert.deepEqual(d.games, { T1: { level: 3, rounds: 0, recent: [5, 4], lastPlayed: null, demoSeen: false } });
   assert.deepEqual(d.letters, { open: 6, practiced: { 1: 3 }, seen: ['b', 'đ'] });
   assert.deepEqual(d.stickers, { have: ['animals:dog', 'sea:fish'], current: 'animals' });
@@ -77,4 +78,21 @@ test('xoá dữ liệu: mất tiến độ, giữ cài đặt', () => {
   s.resetProgress();
   assert.equal(s.game('T1').rounds, 0);
   assert.equal(s.age, 3);
+});
+
+test('tiếng (SPEC-v6 D): mặc định tiếng Việt, hiện nút đổi tiếng; đổi tiếng được lưu; xoá dữ liệu vẫn giữ tiếng', () => {
+  const m = mem();
+  const s = createStore(m);
+  assert.equal(s.lang, 'vi');
+  assert.equal(s.langBtn, true);
+  s.lang = 'en';
+  s.langBtn = false;
+  const again = createStore(m);
+  assert.equal(again.lang, 'en');
+  assert.equal(again.langBtn, false);
+  again.lang = 'xx';
+  assert.equal(again.lang, 'vi');
+  again.lang = 'en';
+  again.resetProgress();
+  assert.equal(again.lang, 'en');
 });

@@ -1,4 +1,6 @@
-# SPEC — Mốc V-6: Hình khối nâng cao · Cái cân · Cao – thấp · Tiếng Anh (v0.2 — chờ duyệt)
+# SPEC — Mốc V-6: Hình khối nâng cao · Cái cân · Cao – thấp · Tiếng Anh (v0.3 — ĐÃ DUYỆT 2026-12-08)
+
+> Bố mẹ duyệt v0.2 (2026-12-08), chọn **làm tiếng Anh (V-6d) trước**, giọng tiếng Anh **Ana**. Thứ tự làm mới: V-6d → V-6a → V-6b → V-6c.
 
 Bổ sung cho `SPEC.md`. Bố mẹ yêu cầu (2026-12-08):
 1. **Hình khối** khó hơn: thêm sao, thang….

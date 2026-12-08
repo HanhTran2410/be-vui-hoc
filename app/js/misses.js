@@ -2,6 +2,7 @@
 // Chỉ bố mẹ xem; bé không bao giờ thấy số lần sai.
 
 import { gameById } from './games/index.js';
+import { gameName } from './i18n.js';
 
 const SHAPE = { circle: 'hình tròn', square: 'hình vuông', triangle: 'hình tam giác', rect: 'hình chữ nhật', star: 'hình ngôi sao', heart: 'hình trái tim', oval: 'hình bầu dục' };
 const T5 = { bigger: 'to hơn', smaller: 'nhỏ hơn', biggest: 'to nhất', smallest: 'nhỏ nhất', tallest: 'cao nhất', shortest: 'thấp nhất', longest: 'dài nhất', shortLen: 'ngắn nhất', order: 'xếp từ nhỏ đến to' };
@@ -11,8 +12,9 @@ const L4 = { color: 'phân loại theo màu', group: 'phân loại con vật / �
 const L5 = { animal: 'bóng con vật', vehicle: 'bóng xe cộ', fruit: 'bóng trái cây', veg: 'bóng rau củ', toy: 'bóng đồ chơi', thing: 'bóng đồ dùng', clothes: 'bóng quần áo' };
 const L6 = { size: 'xếp nhỏ → to', chicken: 'chuyện con gà', plant: 'chuyện cái cây', person: 'chuyện lớn lên', day: 'buổi trong ngày' };
 
-/** Một khoá lỗi → câu cho bố mẹ. */
-export function describeMiss(id, key) {
+/** Một khoá lỗi → câu cho bố mẹ (tiếng Việt, hoặc tiếng Anh khi lang = 'en'). */
+export function describeMiss(id, key, lang = 'vi') {
+  if (lang === 'en') return describeMissEn(id, key);
   switch (id) {
     case 'T1': return `đếm ${key}`;
     case 'T2': return `lấy đủ ${key}`;
@@ -35,15 +37,45 @@ export function describeMiss(id, key) {
   }
 }
 
+const EN = {
+  shape: { circle: 'circle', square: 'square', triangle: 'triangle', rect: 'rectangle', star: 'star', heart: 'heart', oval: 'oval' },
+  T3: { more: 'which side has more', fewer: 'which side has fewer', same: 'both sides the same' },
+  T5: { bigger: 'bigger', smaller: 'smaller', biggest: 'biggest', smallest: 'smallest', tallest: 'tallest', shortest: 'shortest', longest: 'longest', shortLen: 'shortest pencil', order: 'order from small to big' },
+  L1: { same: 'odd one out (two identical)', group: 'odd one out by group', color: 'odd one out by color', tag: 'animals that fly / swim' },
+  L3: { same: 'matching the same pictures', food: 'matching animals with food', together: 'matching things that go together' },
+  L4: { color: 'sorting by color', group: 'sorting animals / food', fly: 'sorting: can fly', swim: 'sorting: can swim' },
+  L5: { animal: 'animal shadows', vehicle: 'vehicle shadows', fruit: 'fruit shadows', veg: 'vegetable shadows', toy: 'toy shadows', thing: 'shadows of things', clothes: 'clothes shadows' },
+  L6: { size: 'small → big', chicken: 'the chicken story', plant: 'the plant story', person: 'the growing-up story', day: 'times of the day' },
+};
+function describeMissEn(id, key) {
+  switch (id) {
+    case 'T1': return 'counting ' + key;
+    case 'T2': return 'putting in ' + key;
+    case 'T3': return EN.T3[key] ?? key;
+    case 'T4': return 'number ' + key;
+    case 'T5': return EN.T5[key] ?? key;
+    case 'T6': return EN.shape[key] ?? key;
+    case 'T7': return key === '+' ? 'adding' : 'taking away';
+    case 'L1': return EN.L1[key] ?? key;
+    case 'L2': return key === 'grow' ? 'growing dot patterns' : 'pattern ' + key;
+    case 'L3': return EN.L3[key] ?? key;
+    case 'L4': return EN.L4[key] ?? key;
+    case 'L5': return EN.L5[key] ?? key;
+    case 'L6': return EN.L6[key] ?? key;
+    case 'L7': return 'remembering ' + key + ' cards';
+    default: return describeMiss(id, key, 'vi'); // tab Chữ: tiếng Việt
+  }
+}
+
 /** Danh sách điều bé hay nhầm: [{ game, name, items: [{ text, n }] }], mỗi trò tối đa `top` điều, chỉ điều nhầm ≥ `min` lần. */
-export function topMisses(stats, { top = 3, min = 2 } = {}) {
+export function topMisses(stats, { top = 3, min = 2, lang = 'vi' } = {}) {
   const out = [];
   for (const [id, st] of Object.entries(stats ?? {})) {
     const g = gameById(id);
     if (!g || !st?.misses) continue;
     const items = Object.entries(st.misses).filter(([, n]) => n >= min).sort((a, b) => b[1] - a[1]).slice(0, top)
-      .map(([k, n]) => ({ text: describeMiss(id, k), n }));
-    if (items.length) out.push({ game: id, name: g.name, items });
+      .map(([k, n]) => ({ text: describeMiss(id, k, lang), n }));
+    if (items.length) out.push({ game: id, name: gameName(g, lang), items });
   }
   return out;
 }

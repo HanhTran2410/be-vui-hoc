@@ -32,8 +32,10 @@ npm run test:ui    # test giao diện (Playwright, cổng 4176)
 - Tăng số phiên bản ở **ba chỗ**: `APP_VERSION` trong [app/js/app.js](app/js/app.js), `VERSION` trong [app/sw.js](app/sw.js), `version` trong [package.json](package.json). Test báo lỗi nếu không khớp.
 - Thêm / bớt file trong `app/` thì cập nhật danh sách `ASSETS` trong `app/sw.js` (test báo nếu thiếu).
 - **Thêm hình:** thêm dòng vào [app/js/items.js](app/js/items.js) (tên thư mục trong [Fluent Emoji](https://github.com/microsoft/fluentui-emoji)), rồi `npm run images` — script tải bản 3D, thu nhỏ 192 px, đổi sang WebP và cập nhật `sw.js`.
-- **Thêm câu nói:** thêm vào [app/js/lines.js](app/js/lines.js), rồi `python scripts/gen-audio.py --engine edge` (cần `pip install edge-tts` và mạng) — tạo MP3 giọng Cú và cập nhật `sw.js`.
+- **Thêm câu nói:** thêm vào [app/js/lines.js](app/js/lines.js) (tiếng Việt) và [app/js/lines.en.js](app/js/lines.en.js) (tiếng Anh, cùng mã câu; tab Chữ chỉ có tiếng Việt), rồi chạy `python scripts/gen-audio.py --engine edge` và `python scripts/gen-audio.py --engine edge --lang en` (cần `pip install edge-tts lameenc` và mạng). Script tạo MP3 (giọng HoaiMy / Ana), cắt khoảng lặng và cập nhật `sw.js` kèm mã băm.
+- **Chữ giao diện:** [app/js/i18n.js](app/js/i18n.js) (hai thứ tiếng; test báo nếu thiếu).
+- **Đổi hình / tiếng tay:** chạy `node scripts/sw-media.mjs` để cập nhật mã băm trong `sw.js` (test báo nếu quên).
 - Đẩy code lên nhánh `main`: GitHub Actions chạy test rồi đưa thư mục `app/` lên GitHub Pages.
 
 ## Giấy phép
-Mã nguồn: MIT. Hình: Fluent Emoji (Microsoft, MIT). Font Nunito (OFL). Giọng đọc: Microsoft Edge vi-VN-HoaiMyNeural (qua edge-tts). Chi tiết ở [CREDITS.md](CREDITS.md).
+Mã nguồn: MIT. Hình: Fluent Emoji (Microsoft, MIT). Font Nunito (OFL). Giọng đọc: Microsoft Edge vi-VN-HoaiMyNeural (tiếng Việt), en-US-AnaNeural (tiếng Anh), qua edge-tts. Chi tiết ở [CREDITS.md](CREDITS.md).
