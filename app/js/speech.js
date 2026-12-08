@@ -11,6 +11,20 @@ import { LINES, audioFile } from './lines.js';
 
 export const VOICE_MODES = ['device', 'files'];
 export const GAP = { normal: 120, count: 450 };
+/**
+ * Tốc độ đọc (bố mẹ báo 2026-12-08: đọc rất chậm).
+ * - MP3: tạo bằng Edge ở tốc độ -15% → phát nhanh 1/0.85 ≈ 1.18 lần, GIỮ NGUYÊN cao độ (preservesPitch) = tốc độ thường.
+ * - Giọng máy: tốc độ 1 (trước là 0.9).
+ */
+export const SPEED = { file: 1.18, tts: 1 };
+/** Đặt tốc độ phát cho một file MP3 (giữ cao độ giọng). */
+function tune(a) {
+  a.playbackRate = SPEED.file;
+  a.defaultPlaybackRate = SPEED.file;
+  if ('preservesPitch' in a) a.preservesPitch = true;
+  if ('webkitPreservesPitch' in a) a.webkitPreservesPitch = true;
+  return a;
+}
 
 /** Chọn nguồn đọc cho một câu (hàm thuần, có test). → 'tts' | 'file' | 'none' */
 export function chooseSource({ mode, hasFile, voice, online }) {
@@ -64,7 +78,7 @@ export function preload(ids) {
   if (typeof Audio === 'undefined') return;
   for (const id of ids) {
     if (!manifest[id] || cache.has(id)) continue;
-    const a = new Audio(audioFile(id));
+    const a = tune(new Audio(audioFile(id)));
     a.preload = 'auto';
     cache.set(id, a);
     if (cache.size > 80) cache.delete(cache.keys().next().value);
@@ -73,7 +87,7 @@ export function preload(ids) {
 
 function playFile(id, my) {
   return new Promise((resolve) => {
-    const a = cache.get(id) ?? new Audio(audioFile(id));
+    const a = tune(cache.get(id) ?? new Audio(audioFile(id)));
     cache.delete(id);
     try { a.currentTime = 0; } catch { /* chưa tải */ }
     current = a;
@@ -92,7 +106,7 @@ function speakTts(text, voice, my) {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'vi-VN';
     try { if (voice) u.voice = voice; } catch { /* giọng giả lập trong test */ }
-    u.rate = 0.9;
+    u.rate = SPEED.tts;
     u.pitch = 1.1;
     let finished = false, safety = 0;
     const done = (ok) => { if (!finished) { finished = true; clearTimeout(safety); clearTimeout(startWait); resolve(ok); } };

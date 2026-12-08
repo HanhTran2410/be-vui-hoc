@@ -238,7 +238,7 @@ App miễn phí, chạy offline (PWA) cho bé **3–5 tuổi** **khám phá và 
 - Chuyển động mềm (nảy, lắc, bay); tắt bớt khi máy bật "giảm chuyển động".
 
 ## 6. Âm thanh và giọng bạn Cú
-- **Giọng:** MP3 tạo sẵn bằng giọng **Edge vi-VN-HoaiMyNeural** (bố mẹ chọn 2026-12-07 sau khi nghe thử, thay Piper). Lưu ý: Microsoft chưa có giấy phép phát lại rõ ràng cho giọng này; Piper (CC BY 4.0) vẫn là giọng dự phòng, đổi lại bằng một lệnh. Bố mẹ có thể chọn giọng tiếng Việt của máy.
+- **Giọng:** MP3 tạo sẵn bằng giọng **Edge vi-VN-HoaiMyNeural** (bố mẹ chọn 2026-12-07 sau khi nghe thử, thay Piper). Lưu ý: Microsoft chưa có giấy phép phát lại rõ ràng cho giọng này; Piper (CC BY 4.0) vẫn là giọng dự phòng, đổi lại bằng một lệnh. Bố mẹ có thể chọn giọng tiếng Việt của máy. **Tốc độ đọc:** tốc độ thường (bố mẹ báo đọc chậm, 2026-12-08). MP3 tạo ở -15% nên khi phát được tăng 1,18 lần, giữ nguyên cao độ; giọng máy tốc độ 1.
 - **Câu ghép từ mảnh:** ví dụ "Con cho" + "bốn" + "quả táo" + "vào giỏ nhé!". Cần sẵn các mảnh câu, số 0–20, tên ~160 đồ, 29 tên chữ, từ ví dụ. Khoảng 650 file, ~8 MB.
 - **Quy tắc phát:**
   1. Mỗi lúc chỉ phát **một** câu; câu mới **dừng** câu cũ. Chuyển màn hoặc bấm 🏠 thì dừng ngay.

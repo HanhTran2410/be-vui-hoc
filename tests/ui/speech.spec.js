@@ -113,3 +113,19 @@ test('mọi file giọng Cú không có khoảng lặng dài ở đầu / cuối
   expect(res.n).toBeGreaterThan(400);
   expect(res.bad).toEqual([]);
 });
+
+test('tốc độ đọc: MP3 phát nhanh 1,18 lần (bù tốc độ -15% lúc tạo) và giữ nguyên cao độ giọng', async ({ page }) => {
+  await loadSpeech(page);
+  const out = await page.evaluate(async () => {
+    const sp = await import('./js/speech.js');
+    sp.setMode('files');
+    const seen = [];
+    const orig = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () { seen.push({ rate: this.playbackRate, pitch: this.preservesPitch }); return orig.call(this); };
+    await sp.say(['t7.have', 'num.2', 'item.rabbit']);
+    return { seen, speed: sp.SPEED };
+  });
+  expect(out.speed).toEqual({ file: 1.18, tts: 1 });
+  expect(out.seen.length).toBe(3);
+  for (const s of out.seen) { expect(s.rate).toBeCloseTo(1.18, 2); expect(s.pitch).toBe(true); }
+});
