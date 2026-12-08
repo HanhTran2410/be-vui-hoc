@@ -50,12 +50,13 @@ async function solve(page, id) {
 
 async function playRound(page, id) {
   for (let k = 0; k < 5; k++) {
-    await expect(page.locator('.progress5 i.done')).toHaveCount(k);
-    await expect(page.locator('.progress5 i').nth(k)).toHaveClass(/now/);
-    await expect(round(page)).not.toHaveAttribute('data-busy', 'true');
+    // Cú khen + đọc câu sau: thời gian tuỳ giọng đọc → chờ tới 20 s
+    await expect(page.locator('.progress5 i.done')).toHaveCount(k, { timeout: 20000 });
+    await expect(page.locator('.progress5 i').nth(k)).toHaveClass(/now/, { timeout: 20000 });
+    await expect(round(page)).not.toHaveAttribute('data-busy', 'true', { timeout: 20000 });
     await solve(page, id);
   }
-  await expect(page.locator('.overlay.round-end')).toBeVisible({ timeout: 5000 });
+  await expect(page.locator('.overlay.round-end')).toBeVisible({ timeout: 15000 });
 }
 
 test('tab Tư duy: đủ 7 trò đã mở (4 tuổi)', async ({ page }) => {

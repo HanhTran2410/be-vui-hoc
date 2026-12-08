@@ -14,7 +14,7 @@ const rounds = (mod, level) => Array.from({ length: SEEDS }, (_, s) => mod.gener
 const all = (mod, level) => rounds(mod, level).flat();
 const askOk = (mod, q) => { for (const id of mod.ask(q).ids) assert.ok(LINES[id], `câu thoại thiếu: ${id}`); };
 
-test('mọi câu thoại có chữ để đọc (Piper không đọc được câu chỉ có dấu câu)', () => {
+test('mọi câu thoại có chữ để đọc (máy đọc không đọc được câu chỉ có dấu câu)', () => {
   for (const [id, text] of Object.entries(LINES)) assert.match(text, /[\p{L}\p{N}]/u, id);
 });
 

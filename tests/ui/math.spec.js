@@ -37,12 +37,13 @@ async function solve(page, id) {
 
 async function playRound(page, id) {
   for (let k = 0; k < 5; k++) {
-    await expect(page.locator('.progress5 i.done')).toHaveCount(k);
-    await expect(page.locator('.progress5 i').nth(k)).toHaveClass(/now/); // câu mới đã hiện
-    await expect(round(page)).not.toHaveAttribute('data-busy', 'true');
+    // Cú khen + đọc câu sau: thời gian tuỳ giọng đọc → chờ tới 20 s
+    await expect(page.locator('.progress5 i.done')).toHaveCount(k, { timeout: 20000 });
+    await expect(page.locator('.progress5 i').nth(k)).toHaveClass(/now/, { timeout: 20000 }); // câu mới đã hiện
+    await expect(round(page)).not.toHaveAttribute('data-busy', 'true', { timeout: 20000 });
     await solve(page, id);
   }
-  await expect(page.locator('.overlay.round-end')).toBeVisible({ timeout: 5000 });
+  await expect(page.locator('.overlay.round-end')).toBeVisible({ timeout: 15000 });
 }
 
 for (const id of ['T1', 'T2', 'T3', 'T4']) {
@@ -80,6 +81,7 @@ test('T1 sai 1 → 2 → 3 → 4 lần: động viên, sáng từng quả, Cú �
   await idle(page);
   await wrong.click();
   await expect(page.locator(`.num-btn[data-n="${a}"]`)).toHaveClass(/glow/);
+  await idle(page); // chờ Cú nói xong gợi ý (trong lúc Cú nói, app bỏ qua chạm) — không phụ thuộc độ dài giọng
   await page.waitForTimeout(1500);
   await expect(page.locator('.progress5 i.done')).toHaveCount(0); // không tự chuyển câu
   await page.click(`.num-btn[data-n="${a}"]`);

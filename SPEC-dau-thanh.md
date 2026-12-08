@@ -1,100 +1,153 @@
-# SPEC — 🎵 Bảng dấu thanh (v0.1 — chờ duyệt)
+# SPEC — 🎵 Bảng dấu thanh (v0.2 — chờ duyệt)
 
 Bổ sung cho `SPEC.md` mục 4.3 và `SPEC-bang-chu.md`. Bố mẹ yêu cầu (2026-12-04): có **một bảng các dấu**: huyền, sắc, hỏi, ngã, nặng.
+
+v0.2 cập nhật theo góp ý duyệt spec:
+- đổi tên ô đầu thành "thanh ngang";
+- quy định rõ bé 3 tuổi mặc định ẩn, bố mẹ bật được;
+- thứ tự nội dung trong màn học một dấu;
+- quy tắc nghe 6 thanh (không tự phát cả 6 tiếng, chạm tiếng mới thì tiếng cũ dừng);
+- chỉ tô dấu, chữ a làm nền; dấu nặng chỉ cần chạm;
+- dữ liệu có ID cố định;
+- thêm từ cho dấu ngã;
+- bổ sung test.
+
+Ghi chú: góp ý cho rằng "mũ" mang dấu sắc là **nhầm**. "Mũ" mang **dấu ngã** (ũ = u + ~); "mú" mới là dấu sắc. Spec giữ "mũ".
 
 ## 1. Mục tiêu
 - Bé **nhận ra hình** 5 dấu thanh, biết **tên** dấu và **nghe** được sự khác nhau khi thêm dấu (ma → mà → má…).
 - Bé **tập tô** từng dấu theo nét đứt, giống phần tập viết chữ cái.
 - Đây là màn **khám phá**, như Bảng chữ cái:
   - không đúng / sai, không tính bậc, không sticker;
+  - không ảnh hưởng việc mở nhóm chữ của các trò C1–C4;
   - không dạy quy tắc đặt dấu (chỉ cho bé thấy dấu nằm trên hay dưới chữ).
 
-## 2. Vị trí
-- Thẻ **"Bảng dấu thanh"** trong tab 🔤 Chữ, đứng **ngay sau** "Bảng chữ cái". Luôn mở.
-- **Tuổi**: hiện cho bé **4 và 5 tuổi** (đề xuất). Lý do: mầm non thường làm quen dấu thanh ở lớp lá. Bố mẹ bật được cho bé 3 tuổi trong Góc bố mẹ — **cần bố mẹ chốt**.
+## 2. Vị trí và tuổi
+- Thẻ **"Bảng dấu thanh"** trong tab 🔤 Chữ, đứng **ngay sau** "Bảng chữ cái".
+- **Bé 4 và 5 tuổi**: mặc định thấy thẻ.
+- **Bé 3 tuổi**: mặc định **ẩn**. Góc bố mẹ có công tắc "Hiện Bảng dấu thanh cho bé 3 tuổi".
+- Đã thấy thẻ thì mọi dấu đều mở, không khoá theo tiến độ hay nhóm chữ.
 
-## 3. Màn bảng dấu
-6 ô to theo thứ tự sách Tiếng Việt 1:
+## 3. Dữ liệu 6 ô (ID cố định)
+`app/js/tones.js`:
 
-| Ô | Dấu | Hình | Tên Cú đọc | Ví dụ "ma" |
-|---|---|---|---|---|
-| 1 | không dấu (thanh ngang) | a | "không dấu" | ma |
-| 2 | huyền | ` | "dấu huyền" | mà |
-| 3 | sắc | ´ | "dấu sắc" | má |
-| 4 | hỏi | ̉ | "dấu hỏi" | mả |
-| 5 | ngã | ~ | "dấu ngã" | mã |
-| 6 | nặng | . (dưới chữ) | "dấu nặng" | mạ |
+| id | Tên Cú đọc | Hình | Tiếng ví dụ* | Dấu trên chữ a | Tập tô |
+|---|---|---|---|---|---|
+| `ngang` | "thanh ngang" (ghi nhỏ: không dấu) | a | ma | a | ✗ |
+| `huyen` | "dấu huyền" | ` | mà | à | ✓ |
+| `sac` | "dấu sắc" | ´ | má | á | ✓ |
+| `hoi` | "dấu hỏi" | ̉ | mả | ả | ✓ |
+| `nga` | "dấu ngã" | ~ | mã | ã | ✓ |
+| `nang` | "dấu nặng" | . (dưới chữ) | mạ | ạ | ✓ |
 
-- Mỗi ô có hình dấu thật to, phía dưới là tên dấu và một chữ ví dụ nhỏ ("mà").
-- Ô "không dấu" để so sánh. Ô này có nghe được nhưng không có phần tập tô — **cần bố mẹ chốt** có giữ ô này không.
-- Dấu đã xem có ✓. Mở màn, Cú nói: "Con chọn một dấu để học nhé!".
+\* Bộ tiếng ví dụ là **ma** hoặc **ba**: chốt sau khi bố mẹ nghe thử (mục 7). Dữ liệu chỉ ghi phụ âm đầu (`m` hoặc `b`), nên đổi bộ không phải sửa chỗ khác.
 
-## 4. Màn học một dấu
+- Mỗi ô có `{ id, name, mark, onA, traceable, combining }`. `combining` là mã Unicode của dấu (U+0300 huyền, U+0301 sắc, U+0309 hỏi, U+0303 ngã, U+0323 nặng); thanh ngang không có. Mã này dùng để **nhận dấu của tiếng** và để test.
+- Dấu thanh **khác** dấu mũ / trăng / râu (^ ˘ ʼ): khi nhận dấu chỉ xét 5 mã trên.
+
+## 4. Màn bảng dấu
+- 6 ô to theo thứ tự trên. Mỗi ô có hình dấu thật to, dưới là tên và chữ ví dụ nhỏ ("mà").
+- Ô thanh ngang hiện chữ **a** và "thanh ngang · không dấu".
+- Dấu đã xem có ✓, **kể cả thanh ngang**. Mở màn, Cú nói: "Con chọn một dấu để học nhé!".
+
+## 5. Màn học một dấu
+Nội dung theo thứ tự từ trên xuống:
 1. **Dấu to + tên**. Mở màn, Cú nói "Đây là **dấu huyền**". Chạm dấu thì Cú đọc lại.
-2. **Dấu nằm ở đâu**: hiện chữ **a** trơn, rồi dấu "bay" vào đúng chỗ (trên chữ; dấu nặng thì dưới chữ) thành **à**. Cú đọc "a… à".
-3. **Nghe 6 thanh**: hàng 6 ô ma · mà · má · mả · mã · mạ, ô của dấu đang học được tô màu. Chạm ô nào Cú đọc tiếng đó, để bé nghe sự khác nhau.
-4. **👆 Con tô dấu**, giống tập viết chữ cái (SPEC-bang-chu 3.3):
-   - chữ **a** in đậm sẵn, dấu hiện bằng **nét đứt**, có chấm xanh ở điểm đặt bút;
-   - bé tô theo hướng viết, tô tới đâu nét đứt được tô màu tới đó;
-   - tô xong thì Cú khen; có nút 🧽 Xoá; không báo sai;
-   - có nút 🔁 xem Cú tô mẫu (hoạt ảnh) trước.
-5. **Từ có dấu này**: 2–4 hình. Từ được chọn tự động trong kho hình, dựa vào dấu của **tiếng đầu**:
-   - huyền: mèo, bò, gà, rùa;
-   - sắc: cá, chó, gấu, bướm;
-   - hỏi: thỏ, hổ, khỉ, vỏ ốc;
-   - ngã: sữa, mũ (kho hình chỉ có 2 từ);
-   - nặng: vịt, lợn, ngựa, vẹt.
-   Tiếng mang dấu được tô màu. Chạm hình thì Cú đọc.
-6. Nút **◀ ▶** sang dấu trước / sau, không quay vòng; ⬅ về bảng dấu.
+2. **Dấu nằm ở đâu**: hiện chữ **a** trơn, rồi dấu "bay" vào đúng chỗ thành **à** (trên chữ; dấu nặng thì dưới chữ). Cú đọc "a… à".
+   - Với **thanh ngang**: chữ a đứng yên, Cú nói "Chữ này không có dấu nhé!".
+3. **Nghe 6 thanh**: hàng 6 ô ma · mà · má · mả · mã · mạ, ô của dấu đang học được tô màu.
+   - **Không** tự phát cả 6 tiếng khi mở màn.
+   - Chạm ô nào Cú đọc **đúng một tiếng** đó, không kèm câu dài. Nghe lại bao nhiêu lần cũng được.
+   - Đang đọc mà chạm ô khác: tiếng cũ **dừng ngay**, đọc tiếng mới, không phát chồng. Quy tắc này áp dụng cho mọi lần chạm trong màn.
+   - Cả 6 tiếng cùng giọng, cùng tốc độ, cùng âm lượng.
+4. **👆 Con tô dấu** (không có ở thanh ngang):
+   - chữ **a** in đậm sẵn làm nền, **không** phải tô; chỉ dấu hiện bằng **nét đứt**, có chấm xanh ở điểm đặt bút;
+   - dùng chung engine tô với Bảng chữ cái (SPEC-bang-chu 3.3): tô tới đâu nét đứt được tô màu tới đó, theo hướng viết;
+   - **dấu nặng**: bé chỉ cần **chạm một lần** vào chấm mẫu, không phải vẽ vòng tròn;
+   - nút 🔁 **Xem Cú tô** (hoạt ảnh mẫu), nút 🧽 **Xoá**. Tô xong Cú khen; không báo sai.
+5. **Từ có dấu này**: 2–5 hình, chọn tự động trong kho hình, theo dấu ở **tiếng đầu** của từ. Tiếng mang dấu được tô màu. Chạm hình thì Cú đọc.
 
-## 5. Nét dấu (hướng viết)
-Khung tô là chữ **a** thường, cao như ở Bảng chữ cái (khung 100 × 130). Dấu nằm phía trên dòng giữa, riêng dấu nặng nằm dưới dòng kẻ chân.
+   | Dấu | Từ (ưu tiên theo thứ tự) |
+   |---|---|
+   | thanh ngang | voi, ong, dê, cua |
+   | huyền | mèo, bò, gà, rùa |
+   | sắc | cá, chó, gấu, bướm |
+   | hỏi | thỏ, hổ, khỉ, vỏ ốc |
+   | ngã | sữa, mũ, **đũa**, **ngỗng**, **gỗ** |
+   | nặng | vịt, lợn, ngựa, vẹt |
+
+   - Thêm 3 hình mới vào kho từ Fluent Emoji (đã kiểm tra có hình 3D): đũa 🥢 (Chopsticks), ngỗng 🪿 (Goose), gỗ 🪵 (Wood). Khi duyệt, kiểm tra hình có dễ nhận ra không (nhất là "gỗ").
+   - "Võng" không có emoji nên không dùng.
+   - Không lấy hai từ trùng ý (gà / gà trống), không dùng hình người.
+6. Nút **◀ ▶** sang dấu trước / sau, không quay vòng: ở thanh ngang nút ◀ tắt, ở dấu nặng nút ▶ tắt. ⬅ về bảng dấu.
+
+## 6. Nét dấu (hướng viết)
+- Khung tô giống Bảng chữ cái (100 × 130), chữ **a** thường làm nền.
+- Dấu là **nét độc lập**, không gộp vào nét chữ a. Dấu nằm trên dòng giữa (trên chữ a), dấu nặng nằm dưới dòng kẻ chân.
 
 | Dấu | Hình | Hướng viết đề xuất |
 |---|---|---|
-| huyền | nét xiên ngắn | từ **trên trái** xuống **dưới phải** |
-| sắc | nét xiên ngắn | từ **trên phải** xuống **dưới trái** |
+| huyền | nét xiên ngắn | từ **trên trái** xuống **dưới phải** — *chờ xác nhận* |
+| sắc | nét xiên ngắn | từ **trên phải** xuống **dưới trái** — *chờ xác nhận* |
 | hỏi | như dấu ? không có chấm | đặt bút bên trái, cong lên sang phải rồi vòng xuống |
 | ngã | nét lượn sóng | từ **trái** sang **phải**: lên, xuống, lên |
-| nặng | chấm tròn | chấm một lần dưới chữ |
+| nặng | chấm tròn | chạm một lần dưới chữ |
 
-**Cần bố mẹ / cô giáo xác nhận** hướng viết dấu huyền và dấu sắc theo cách cô dạy ở lớp, trước khi code.
+Hướng viết dấu huyền và dấu sắc phải được bố mẹ / cô giáo **xác nhận theo mẫu tập viết bé đang dùng** trước khi code. Chỉ cần sửa đường nét trong `strokes.js`.
 
-## 6. Âm thanh
-- Câu mới đọc bằng Piper, cùng giọng Cú:
+## 7. Âm thanh
+- **Giọng đã chốt (2026-12-07): Edge vi-VN-HoaiMyNeural.** Bố mẹ nghe thử, thấy giọng Piper đọc tiếng rời "chán", nên đổi giọng cho **cả app**.
+- Đề xuất sau khi nghe thử (chờ bố mẹ chốt): bỏ hàng ma / ba, thay bằng 2 hàng:
+  - **từ thật có hình**: voi · gà · cá · thỏ · sữa · vịt;
+  - **be · bè · bé · bẻ · bẽ · bẹ**, như sách Tiếng Việt 1.
+  Hàng "ma" có "mả" (mồ mả), không hợp với bé.
+- Câu mới đọc cùng giọng Cú:
   - "Con chọn một dấu để học nhé!";
-  - tên 5 dấu và "không dấu";
-  - 6 tiếng ma, mà, má, mả, mã, mạ;
+  - tên 6 ô;
+  - 6 tiếng của bộ ví dụ;
   - 6 tiếng a, à, á, ả, ã, ạ;
-  - "Đây là";
-  - "Con tô dấu theo nét đứt nhé!".
-- Khi tạo tiếng: nghe kỹ 6 tiếng của "ma" và "a", nhất là **hỏi / ngã**, vì Piper có thể đọc gần giống nhau. Nếu chưa rõ, đổi sang tiếng ví dụ dễ nghe hơn (ví dụ **ba bà bá bả bã bạ**), sau khi **bố mẹ nghe thử**.
+  - "Chữ này không có dấu nhé!";
+  - "Con tô dấu theo nét đứt nhé!";
+  - tên 3 hình mới (đũa, ngỗng, gỗ).
+- **Nghe thử trước khi chốt**: đã tạo sẵn cả bộ **ma** và bộ **ba** (cùng bộ **a**) bằng đúng giọng Cú. Bố mẹ nghe, chọn bộ rõ hơn, nhất là phân biệt **hỏi / ngã**.
+- Nếu cả hai bộ đều không phân biệt rõ hỏi / ngã thì dùng **bản ghi âm đã kiểm duyệt** cho các tiếng đó (bố mẹ tự thu, hoặc giọng khác được bố mẹ duyệt), thay vì cố dùng TTS.
 
-## 7. Dữ liệu
-- `tones.seen`: danh sách dấu đã xem, ghi ngay khi mở màn dấu. Dữ liệu cũ không có trường này thì coi là rỗng.
-- Bảng dấu dùng chung dữ liệu nét và engine tô với Bảng chữ cái (`strokes.js`, `alphabet.js`). Không viết lại phần tô.
+## 8. Dữ liệu lưu
+- `tones.seen`: danh sách ID đã xem (gồm cả `ngang`), ghi ngay khi mở màn dấu. Dữ liệu cũ không có trường này thì coi là rỗng; ID lạ bị bỏ.
+- `settings.tonesFor3`: bố mẹ bật thẻ cho bé 3 tuổi (mặc định `false`).
 
-## 8. Kiểm tra
-- **Unit:**
-  - đủ 5 bộ nét dấu, nằm trong khung, đúng vị trí (trên chữ; dấu nặng dưới dòng kẻ chân);
-  - nhận đúng dấu của tiếng (mèo → huyền, sữa → ngã, vịt → nặng, voi → không dấu);
-  - từ ví dụ có đúng dấu đó, không trùng từ;
-  - đủ các câu đọc.
-- **UI:**
-  - thẻ hiện / ẩn đúng theo tuổi;
-  - bảng 6 ô, chạm thì mở dấu và Cú đọc;
-  - dấu "bay" vào chữ a; 6 ô ma… đọc đúng;
-  - tô dấu: nét đứt → tô màu → khen; Xoá;
-  - ◀ ▶ không quay vòng; ✓ đã xem được nhớ;
-  - chạy được offline; điện thoại / iPad không tràn màn hình.
-- **Người kiểm tra:** bố mẹ nghe 6 tiếng ma / a (hỏi khác ngã), và xem hướng viết 5 dấu.
+## 9. Kiểm tra
+### Unit
+- đủ 6 ô, đúng thứ tự ID; chỉ `ngang` có `traceable: false`;
+- 5 dấu có nét hợp lệ, nằm trong khung; dấu nặng dưới dòng kẻ chân, 4 dấu kia trên chữ a (trên dòng giữa);
+- nhận dấu của tiếng đúng: mèo → huyền, cá → sắc, thỏ → hỏi, sữa / mũ / đũa → ngã, vịt → nặng, voi → ngang;
+- **không nhầm** dấu mũ / trăng / râu thành dấu thanh: "ô", "ă", "ơ" → ngang; "ấm" → sắc;
+- mọi từ minh hoạ có đúng dấu ở tiếng đầu, không trùng từ trong một nhóm; mỗi dấu có ≥ 2 từ;
+- đủ câu đọc và file tiếng cho mọi câu mới.
 
-## 9. Ngoài phạm vi (làm sau nếu bố mẹ muốn)
-- Trò chơi có câu hỏi "Nghe tiếng, chọn dấu" (ví dụ nghe "mà" → chọn dấu huyền), tính bậc như các trò C1–C4.
-- Dấu mũ / trăng / râu (^ ˘ ʼ) **không** thuộc bảng này. Chúng là một phần của chữ ă â ê ô ơ ư, đã có ở Bảng chữ cái.
+### UI
+- bé 3 tuổi: mặc định không thấy thẻ; bật trong Góc bố mẹ thì thấy;
+- bé 4 và 5 tuổi: thấy thẻ ngay sau Bảng chữ cái;
+- bảng 6 ô; chạm ô thì mở dấu, Cú đọc tên;
+- thanh ngang: không có phần tô, Cú nói "Chữ này không có dấu nhé!";
+- 5 dấu còn lại: có Xem Cú tô, tô được (nét đứt → tô màu → khen), Xoá được;
+- dấu nặng: chạm một lần vào chấm là xong;
+- chạm 6 ô ma…: mỗi lần chỉ đọc một tiếng; chạm ô khác khi đang đọc thì tiếng cũ dừng;
+- ✓ đã xem vẫn còn sau khi tải lại app;
+- ◀ tắt ở thanh ngang, ▶ tắt ở dấu nặng;
+- chạy được offline; điện thoại / iPad dọc / iPad ngang không tràn màn hình.
 
-## 10. Cần bố mẹ chốt
-1. Thẻ hiện cho bé **4–5 tuổi** (đề xuất) hay cho cả bé 3 tuổi?
-2. Có giữ ô **"không dấu"** để so sánh không?
-3. Hướng viết **dấu huyền** và **dấu sắc** như mục 5 đã đúng với cách cô dạy chưa?
-4. Tiếng ví dụ dùng **ma** hay **ba**?
+### Người kiểm tra
+- Bố mẹ nghe bộ ma / ba / a, chọn bộ ví dụ.
+- Bố mẹ / cô giáo xác nhận hướng viết dấu huyền, dấu sắc.
+- Bố mẹ xem 3 hình mới.
+
+## 10. Ngoài phạm vi (làm sau nếu bố mẹ muốn)
+- Trò chơi có câu hỏi "Nghe tiếng, chọn dấu", tính bậc như các trò C1–C4.
+- Dấu mũ / trăng / râu đã có ở Bảng chữ cái (chữ ă â ê ô ơ ư).
+
+## 11. Cần bố mẹ chốt trước khi code
+1. Đồng ý **bé 3 tuổi mặc định ẩn**, bố mẹ bật được trong Góc bố mẹ?
+2. **Giữ ô thanh ngang** làm ô so sánh (có nghe, không tô)?
+3. Hướng viết **dấu huyền** và **dấu sắc** theo mẫu nào?
+4. Sau khi nghe thử: dùng bộ **ma** hay **ba**? Dấu hỏi và dấu ngã nghe có đủ rõ không?

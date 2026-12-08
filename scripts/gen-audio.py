@@ -1,11 +1,14 @@
 """Tạo file MP3 giọng bạn Cú cho mọi câu thoại trong app/js/lines.js (SPEC mục 6).
 
 Cách dùng (chạy trên máy, KHÔNG chạy trong CI):
-    python scripts/gen-audio.py --engine piper          # ghi vào app/audio/ + manifest + sw.js (giọng được phép phát lại)
-    python scripts/gen-audio.py --engine edge --out DIR # chỉ để nghe thử, KHÔNG đưa lên repo (chưa có giấy phép phát lại)
+    python scripts/gen-audio.py --engine edge           # GIỌNG ĐANG DÙNG (bố mẹ chọn 2026-12-07): ghi vào app/audio/ + manifest + sw.js
+    python scripts/gen-audio.py --engine piper          # giọng dự phòng (giấy phép rõ ràng), cũng ghi vào app/audio/
+    python scripts/gen-audio.py --engine X --out DIR    # chỉ để nghe thử
 
 - piper: giọng vi_VN "vais1000" (medium) của Piper, chạy offline trên máy. Dữ liệu huấn luyện VAIS-1000 theo CC BY 4.0.
-- edge : giọng vi-VN-HoaiMyNeural qua gói edge-tts (dịch vụ online của Microsoft, không có giấy phép phát lại rõ ràng).
+- edge : giọng vi-VN-HoaiMyNeural qua gói edge-tts (dịch vụ online của Microsoft, cần mạng lúc tạo).
+         LƯU Ý: Microsoft chưa có giấy phép phát lại rõ ràng cho giọng này; bố mẹ đã chọn dùng (như app Bé Học Cờ).
+         Nếu cần đổi lại: chạy --engine piper (cache theo engine nên mọi câu sẽ được tạo lại).
 - Câu nào không đổi nội dung (cùng engine) thì không tạo lại (scripts/.audio-cache.json).
 Cần: pip install piper-tts lameenc edge-tts ; Node.js (để đọc lines.js).
 """
@@ -30,6 +33,7 @@ PIPER_DIR = ROOT / "scripts" / ".piper"
 PIPER_VOICE = "vi_VN-vais1000-medium"
 PIPER_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/vi/vi_VN/vais1000/medium/"
 EDGE_VOICE = "vi-VN-HoaiMyNeural"
+EDGE_RATE, EDGE_PITCH = "-15%", "+8Hz"  # đúng như bản nghe thử bố mẹ đã chọn
 MP3_KBPS = 40
 
 
@@ -83,11 +87,47 @@ def piper_mp3(voice, text):
 async def edge_mp3(text):
     import edge_tts  # noqa: E402
     buf = bytearray()
-    com = edge_tts.Communicate(speakable(text), EDGE_VOICE, rate="-10%", pitch="+10Hz")
+    com = edge_tts.Communicate(speakable(text), EDGE_VOICE, rate=EDGE_RATE, pitch=EDGE_PITCH)
     async for chunk in com.stream():
         if chunk["type"] == "audio":
             buf.extend(chunk["data"])
     return bytes(buf)
+
+
+def edge_retry(text, tries=10):
+    """Dịch vụ Edge hay ngắt kết nối khi gọi liên tục: thử lại, chờ lâu dần."""
+    import time  # noqa: E402
+    for k in range(tries):
+        try:
+            data = asyncio.run(edge_mp3(text))
+            if data:
+                time.sleep(2)
+                return data
+        except Exception as e:  # noqa: BLE001
+            print("    thử lại:", type(e).__name__)
+        time.sleep(min(90, 10 * (k + 1)))
+    sys.exit(f"Không tạo được tiếng cho: {text}")
+
+
+def trim_mp3(paths):
+    """Cắt khoảng lặng đầu / cuối (scripts/trim-audio.mjs giải mã + cắt → WAV), rồi nén lại MP3.
+    File Edge có ~0,2 s lặng đầu + ~1,1 s lặng cuối → câu ghép từ mảnh bị ngắt quãng. Chạy lại nhiều lần vẫn vậy."""
+    import tempfile  # noqa: E402
+    import lameenc  # noqa: E402
+    paths = [Path(p) for p in paths]
+    for k in range(0, len(paths), 60):
+        part = paths[k:k + 60]
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(["node", str(ROOT / "scripts" / "trim-audio.mjs"), tmp, *map(str, part)], cwd=ROOT, check=True)
+            for p in part:
+                with wave.open(str(Path(tmp) / (p.stem + ".wav")), "rb") as w:
+                    rate, pcm = w.getframerate(), w.readframes(w.getnframes())
+                enc = lameenc.Encoder()
+                enc.set_bit_rate(MP3_KBPS)
+                enc.set_in_sample_rate(rate)
+                enc.set_channels(1)
+                enc.set_quality(2)
+                p.write_bytes(enc.encode(pcm) + enc.flush())
 
 
 def update_sw(files):
@@ -104,11 +144,15 @@ def main():
     ap.add_argument("--engine", choices=["piper", "edge"], required=True)
     ap.add_argument("--out", help="thư mục ra (mặc định app/audio — chỉ cho piper)")
     ap.add_argument("--only", help="chỉ tạo các mã câu bắt đầu bằng chuỗi này (vd 'rook.')")
+    ap.add_argument("--trim-all", action="store_true", help="chỉ cắt lặng mọi MP3 đang có trong app/audio (không tạo mới)")
     args = ap.parse_args()
+    if args.trim_all:
+        files = sorted(AUDIO.glob("*.mp3"))
+        trim_mp3(files)
+        print(f"Đã cắt lặng {len(files)} file")
+        return
 
     publish = args.out is None
-    if publish and args.engine != "piper":
-        sys.exit("Giọng edge chưa có giấy phép phát lại: chỉ được tạo vào thư mục nghe thử (--out).")
     out = AUDIO if publish else Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -117,6 +161,7 @@ def main():
     voice = piper_voice() if args.engine == "piper" else None
 
     done = 0
+    made = []
     for line_id, text in lines.items():
         if args.only and not line_id.startswith(args.only):
             continue
@@ -124,11 +169,17 @@ def main():
         target = out / file_name(line_id)
         if publish and cache.get(line_id) == key and target.exists():
             continue
-        data = piper_mp3(voice, text) if voice else asyncio.run(edge_mp3(text))
+        data = piper_mp3(voice, text) if voice else edge_retry(text)
         target.write_bytes(data)
+        made.append(target)
         cache[line_id] = key
         done += 1
+        if publish:  # ghi cache sau từng câu: dừng giữa chừng thì lần sau chạy tiếp, không tạo lại
+            CACHE_FILE.write_text(json.dumps(cache, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(f"  {line_id}: {len(data) // 1024} KB")
+
+    if made and args.engine == "edge":
+        trim_mp3(made)
 
     if publish:
         # Xoá file của câu đã bỏ; ghi manifest + sw.js + cache

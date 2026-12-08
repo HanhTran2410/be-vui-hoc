@@ -94,12 +94,29 @@ function speakTts(text, voice, my) {
     try { if (voice) u.voice = voice; } catch { /* giọng giả lập trong test */ }
     u.rate = 0.9;
     u.pitch = 1.1;
-    let finished = false;
-    const done = (ok) => { if (!finished) { finished = true; resolve(ok); } };
+    let finished = false, safety = 0;
+    const done = (ok) => { if (!finished) { finished = true; clearTimeout(safety); clearTimeout(startWait); resolve(ok); } };
     u.onend = () => done(true);
     u.onerror = (e) => done(e?.error === 'interrupted' || e?.error === 'canceled');
+    // Chỉ tính giờ TỪ LÚC MÁY BẮT ĐẦU NÓI: giọng online đôi khi khởi động chậm. Trước đây tính từ lúc gửi lệnh
+    // nên hết giờ khi câu chưa đọc xong → câu sau cắt ngang câu đầu (lỗi "Có một con thỏ…" bị ngắt ở T7).
+    u.onstart = () => { clearTimeout(startWait); safety = setTimeout(() => done(true), TTS_SAFETY.base + text.length * TTS_SAFETY.perChar); };
+    // Quá lâu vẫn chưa nói được → huỷ hẳn giọng máy (tránh nói chồng) rồi để say() chuyển sang file MP3.
+    const startWait = setTimeout(() => { if (!finished && my === token) synth.cancel(); done(false); }, TTS_SAFETY.start);
     synth.speak(u);
-    setTimeout(() => done(true), 600 + text.length * 120);
+  });
+}
+/** Giới hạn thời gian giọng máy (ms): chờ bắt đầu nói; sau khi bắt đầu: base + mỗi chữ (đọc chậm, rate 0.9). */
+export const TTS_SAFETY = { start: 4000, base: 2000, perChar: 160 };
+
+/** Chờ một file MP3 sẵn sàng phát (đã tải đủ), tối đa ms. */
+function ready(a, ms) {
+  if (a.readyState >= 4) return Promise.resolve();
+  return new Promise((r) => {
+    const t = setTimeout(r, ms);
+    const ok = () => { clearTimeout(t); r(); };
+    a.addEventListener('canplaythrough', ok, { once: true });
+    a.addEventListener('error', ok, { once: true });
   });
 }
 
@@ -133,6 +150,13 @@ export async function say(ids, opts = {}) {
 }
 
 async function playList(list, my, gap) {
+  // Tải sẵn MỌI mảnh của câu trước khi đọc để các mảnh nối liền nhau ("Có" + "một" + "con thỏ"),
+  // không bị khựng giữa câu vì mảnh sau còn đang tải. Chờ tối đa 1,5 giây.
+  if (typeof Audio !== 'undefined' && list.length > 1) {
+    preload(list);
+    await Promise.all(list.filter((id) => cache.has(id)).map((id) => ready(cache.get(id), 1500)));
+    if (my !== token) return;
+  }
   for (const [i, id] of list.entries()) {
     if (my !== token) return;
     if (manifest[id]) await playFile(id, my);

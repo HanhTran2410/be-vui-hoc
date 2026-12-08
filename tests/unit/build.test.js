@@ -84,7 +84,7 @@ test('giọng đọc: mọi câu thoại có MP3, file đúng tên theo mã câu
     await access(path.join(app, 'audio', file));
   }
   const missing = Object.keys(LINES).filter((id) => !manifest[id]);
-  assert.deepEqual(missing, [], 'thiếu MP3 — chạy python scripts/gen-audio.py --engine piper');
+  assert.deepEqual(missing, [], 'thiếu MP3 — chạy python scripts/gen-audio.py --engine edge');
 });
 
 test('không gọi .forEach trên $(…) (một phần tử) — phải là $$(…) (danh sách)', async () => {

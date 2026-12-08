@@ -172,7 +172,7 @@ App miễn phí, chạy offline (PWA) cho bé **3–5 tuổi** **khám phá và 
 
 **Cách đọc:** Cú đọc **tên chữ** trong **mọi** trò ("a", "bê", "xê", "dê"…, bảng dưới). Phiên bản này không dạy âm vị ("bờ, cờ").
 - **C3 Chữ đầu tiên:** Cú chỉ đọc **tên đồ vật** ("con cá"), bé chọn chữ cái đầu tiên của từ ("c" — Cú khen "Đúng rồi, chữ **xê**!").
-- Giọng chuẩn phổ thông (giọng Piper miền Bắc). Mỗi tên chữ là **file riêng** để sau này thay được bằng giọng khác.
+- Giọng chuẩn phổ thông (giọng miền Bắc). Mỗi tên chữ là **file riêng** để sau này thay được bằng giọng khác.
 
 | Chữ | Tên chữ (Cú đọc) | Từ ví dụ | Hình | Ghi chú |
 |---|---|---|---|---|
@@ -238,7 +238,7 @@ App miễn phí, chạy offline (PWA) cho bé **3–5 tuổi** **khám phá và 
 - Chuyển động mềm (nảy, lắc, bay); tắt bớt khi máy bật "giảm chuyển động".
 
 ## 6. Âm thanh và giọng bạn Cú
-- **Giọng:** MP3 tạo sẵn bằng **Piper** (như Bé Học Cờ). Bố mẹ có thể chọn giọng tiếng Việt của máy.
+- **Giọng:** MP3 tạo sẵn bằng giọng **Edge vi-VN-HoaiMyNeural** (bố mẹ chọn 2026-12-07 sau khi nghe thử, thay Piper). Lưu ý: Microsoft chưa có giấy phép phát lại rõ ràng cho giọng này; Piper (CC BY 4.0) vẫn là giọng dự phòng, đổi lại bằng một lệnh. Bố mẹ có thể chọn giọng tiếng Việt của máy.
 - **Câu ghép từ mảnh:** ví dụ "Con cho" + "bốn" + "quả táo" + "vào giỏ nhé!". Cần sẵn các mảnh câu, số 0–20, tên ~160 đồ, 29 tên chữ, từ ví dụ. Khoảng 650 file, ~8 MB.
 - **Quy tắc phát:**
   1. Mỗi lúc chỉ phát **một** câu; câu mới **dừng** câu cũ. Chuyển màn hoặc bấm 🏠 thì dừng ngay.
