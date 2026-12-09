@@ -133,6 +133,15 @@ export const LINES = {
   'c4.hint2': 'Chữ to và chữ nhỏ của cùng một chữ đọc giống nhau đấy!',
   'c4.pair': 'đi với',
   'c4.goOn': 'Con nối tiếp nhé!',
+  // Bảng dấu thanh (SPEC-dau-thanh) — tên dấu, ba hàng tiếng (a · be · từ thật), câu hướng dẫn
+  'tone.pick': 'Con chọn một dấu để học nhé!',
+  'tone.this': 'Đây là',
+  'tone.ngang': 'thanh ngang', 'tone.huyen': 'dấu huyền', 'tone.sac': 'dấu sắc', 'tone.hoi': 'dấu hỏi', 'tone.nga': 'dấu ngã', 'tone.nang': 'dấu nặng',
+  'tone.noMark': 'Chữ này không có dấu nhé!',
+  'tone.trace': 'Con tô dấu theo nét đứt nhé! Bắt đầu từ chấm xanh.',
+  'ta.ngang': 'a', 'ta.huyen': 'à', 'ta.sac': 'á', 'ta.hoi': 'ả', 'ta.nga': 'ã', 'ta.nang': 'ạ',
+  'tb.ngang': 'be', 'tb.huyen': 'bè', 'tb.sac': 'bé', 'tb.hoi': 'bẻ', 'tb.nga': 'bẽ', 'tb.nang': 'bẹ',
+  'tw.ngang': 'voi', 'tw.huyen': 'gà', 'tw.sac': 'cá', 'tw.hoi': 'thỏ', 'tw.nga': 'sữa', 'tw.nang': 'vịt',
   // Bảng chữ cái (SPEC-bang-chu)
   'alpha.pick': 'Con chọn một chữ để học nhé!',
   'alpha.lower': 'thường',

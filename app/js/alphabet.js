@@ -94,12 +94,87 @@ function guides() {
  * Khung viết kiểu vở tập tô: đường kẻ + chữ mẫu NÉT ĐỨT mờ bên dưới + lớp tô màu (vẽ dần / tô dần) + chấm / số đầu nét.
  * mode: 'guide' (chỉ nét đứt), 'anim' (Cú tô dần từng nét), 'trace' (bé tô từng nét).
  */
-export function writeSvg(ch, kase, mode = 'anim') {
-  const strokes = strokesOf(ch, kase);
+export const writeSvg = (ch, kase, mode = 'anim') => strokesSvg(strokesOf(ch, kase), mode);
+
+/**
+ * Khung viết dùng chung (Bảng chữ cái, Bảng dấu thanh): các nét cần viết / tô (nét đứt + lớp tô màu + chấm số đầu nét).
+ * base: nét của chữ nền vẽ SẴN, đậm, không phải tô (vd chữ a khi tô dấu thanh).
+ */
+export function strokesSvg(strokes, mode = 'anim', base = []) {
   const marks = strokes.map((d, k) => { const p = startPoint(d); return `<g class="start" data-k="${k}"><circle cx="${p.x}" cy="${p.y}" r="4.5"/><text x="${p.x + 6}" y="${p.y - 5}">${k + 1}</text></g>`; }).join('');
   return `<svg class="write-svg ${mode}" viewBox="0 0 ${VIEW.w} ${VIEW.h}" aria-hidden="true">${guides()}
+    ${base.length ? `<g class="base-letter">${base.map((d) => `<path d="${d}"/>`).join('')}</g>` : ''}
     <g class="dashes">${strokes.map((d) => `<path d="${d}"/>`).join('')}</g>
     <g class="strokes">${strokes.map((d, k) => `<path d="${d}" pathLength="1" data-k="${k}"/>`).join('')}</g>${marks}</svg>`;
+}
+
+/**
+ * Tô LẦN LƯỢT từng nét trên khung đã vẽ (strokesSvg mode 'trace' + canvas .trace-pad trong stage) — dùng chung.
+ * Ngón tay đi theo nét đang sáng tới đâu thì nét đứt được tô màu tới đó (chỉ tiến theo hướng viết). Không báo sai.
+ * on.stroke(k): xong nét k (còn nét sau) · on.done(): xong mọi nét.
+ */
+export function traceStrokes(stage, strokes, on) {
+  stage.dataset.case = stage.dataset.case ?? '';
+  delete stage.dataset.ink;
+  delete stage.dataset.traced;
+  const svg = stage.querySelector('svg');
+  const paths = [...svg.querySelectorAll('.strokes path')];
+  const starts = [...svg.querySelectorAll('.start')];
+  const samples = strokes.map((d) => sampleStrokes(svg, [d]));
+  let k = 0, prog = -1; // nét đang tô, điểm mẫu xa nhất đã tô tới
+  const paint = () => {
+    paths.forEach((p, i) => {
+      const off = i < k ? 0 : i > k ? 1 : 1 - Math.max(0, prog) / (samples[k].length - 1);
+      p.style.strokeDashoffset = String(off);
+      p.style.visibility = off >= 1 ? 'hidden' : ''; // chưa tô: ẩn hẳn (nét dài 0 vẫn hiện chấm tròn ở đầu mút)
+    });
+    starts.forEach((s, i) => { s.classList.toggle('on', i === k); s.classList.toggle('done', i < k); });
+    stage.dataset.stroke = String(k);
+    stage.dataset.strokesDone = String(k);
+  };
+  paint();
+  const cv = stage.querySelector('canvas');
+  const r = stage.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = Math.max(1, Math.round(r.width * dpr));
+  cv.height = Math.max(1, Math.round(r.height * dpr));
+  const g = cv.getContext('2d');
+  g.scale(dpr, dpr);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  g.lineWidth = Math.max(4, r.width / 40); // vệt ngón tay mảnh, mờ — phần tô chính là nét được tô màu
+  g.strokeStyle = 'rgba(90, 110, 140, .35)';
+  let drawing = false, last = null, length = 0;
+  const scale = r.width / VIEW.w; // khung viết giữ đúng tỉ lệ 100 × 130
+  const pos = (e) => { const b = cv.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+  /** Ngón tay gần các điểm mẫu KẾ TIẾP của nét đang tô (bán kính TRACE_R, nhìn trước TRACE_AHEAD điểm) → tô tới đó. */
+  const cover = (p) => {
+    if (k >= samples.length) return;
+    const vx = p.x / scale, vy = p.y / scale;
+    const s = samples[k];
+    for (let i = Math.min(s.length - 1, prog + TRACE_AHEAD); i > prog; i--) {
+      if (Math.hypot(s[i].x - vx, s[i].y - vy) <= TRACE_R) { prog = i; break; }
+    }
+    if (prog >= s.length - 1 - TRACE_END) { // xong nét này
+      k++; prog = -1;
+      if (k < samples.length) on.stroke?.(k);
+      else { stage.dataset.traced = '1'; on.done?.(); }
+    }
+    paint();
+  };
+  cv.addEventListener('pointerdown', (e) => { drawing = true; last = pos(e); cv.setPointerCapture?.(e.pointerId); g.beginPath(); g.arc(last.x, last.y, g.lineWidth / 2, 0, Math.PI * 2); g.fillStyle = g.strokeStyle; g.fill(); cover(last); });
+  cv.addEventListener('pointermove', (e) => {
+    if (!drawing) return;
+    const p = pos(e);
+    g.beginPath(); g.moveTo(last.x, last.y); g.lineTo(p.x, p.y); g.stroke();
+    cover({ x: (p.x + last.x) / 2, y: (p.y + last.y) / 2 }); // điểm giữa cũng tính (ngón tay đi nhanh thì sự kiện thưa)
+    cover(p);
+    length += Math.hypot(p.x - last.x, p.y - last.y);
+    last = p;
+    stage.dataset.ink = String(Math.round(length));
+  });
+  const up = () => { drawing = false; };
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', up);
 }
 
 /**
@@ -178,66 +253,10 @@ export function renderLetter(root, ch, ctx) {
     token++;
     stage.innerHTML = `${writeSvg(ch, kase, 'trace')}<canvas class="trace-pad"></canvas>`;
     stage.dataset.case = kase;
-    delete stage.dataset.ink;
-    delete stage.dataset.traced;
-    const svg = stage.querySelector('svg');
-    const paths = [...svg.querySelectorAll('.strokes path')];
-    const starts = [...svg.querySelectorAll('.start')];
-    const samples = strokesOf(ch, kase).map((d) => sampleStrokes(svg, [d]));
-    let k = 0, prog = -1; // nét đang tô, điểm mẫu xa nhất đã tô tới
-    const paint = () => {
-      paths.forEach((p, i) => p.style.strokeDashoffset = String(i < k ? 0 : i > k ? 1 : 1 - Math.max(0, prog) / (samples[k].length - 1)));
-      starts.forEach((s, i) => { s.classList.toggle('on', i === k); s.classList.toggle('done', i < k); });
-      stage.dataset.stroke = String(k);
-      stage.dataset.strokesDone = String(k);
-    };
-    paint();
-    const cv = stage.querySelector('canvas');
-    const r = stage.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
-    cv.width = Math.max(1, Math.round(r.width * dpr));
-    cv.height = Math.max(1, Math.round(r.height * dpr));
-    const g = cv.getContext('2d');
-    g.scale(dpr, dpr);
-    g.lineCap = 'round'; g.lineJoin = 'round';
-    g.lineWidth = Math.max(4, r.width / 40); // vệt ngón tay mảnh, mờ — phần tô chính là nét chữ được tô màu
-    g.strokeStyle = 'rgba(90, 110, 140, .35)';
-    let drawing = false, last = null, length = 0;
-    const scale = r.width / VIEW.w; // khung viết giữ đúng tỉ lệ 100 × 130
-    const pos = (e) => { const b = cv.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
-    /**
-     * Ngón tay ở gần các điểm mẫu KẾ TIẾP của nét đang tô (trong bán kính TRACE_R, nhìn trước TRACE_AHEAD điểm)
-     * → tô tới đó. Không nhảy cóc, không tô ngược hướng.
-     */
-    const cover = (p) => {
-      if (k >= samples.length) return;
-      const vx = p.x / scale, vy = p.y / scale;
-      const s = samples[k];
-      for (let i = Math.min(s.length - 1, prog + TRACE_AHEAD); i > prog; i--) {
-        if (Math.hypot(s[i].x - vx, s[i].y - vy) <= TRACE_R) { prog = i; break; }
-      }
-      if (prog >= s.length - 1 - TRACE_END) { // xong nét này
-        k++; prog = -1;
-        if (k < samples.length) { sound.move(); speech.say(['alpha.stroke', num(k + 1)]); }
-        else { stage.dataset.traced = '1'; sound.star(); speech.say('alpha.great'); }
-      }
-      paint();
-    };
-    cv.addEventListener('pointerdown', (e) => { drawing = true; last = pos(e); cv.setPointerCapture?.(e.pointerId); g.beginPath(); g.arc(last.x, last.y, g.lineWidth / 2, 0, Math.PI * 2); g.fillStyle = g.strokeStyle; g.fill(); cover(last); });
-    cv.addEventListener('pointermove', (e) => {
-      if (!drawing) return;
-      const p = pos(e);
-      g.beginPath(); g.moveTo(last.x, last.y); g.lineTo(p.x, p.y); g.stroke();
-      // điểm giữa cũng tính (ngón tay đi nhanh thì sự kiện thưa)
-      cover({ x: (p.x + last.x) / 2, y: (p.y + last.y) / 2 });
-      cover(p);
-      length += Math.hypot(p.x - last.x, p.y - last.y);
-      last = p;
-      stage.dataset.ink = String(Math.round(length));
+    traceStrokes(stage, strokesOf(ch, kase), {
+      stroke: (k) => { sound.move(); speech.say(['alpha.stroke', num(k + 1)]); },
+      done: () => { sound.star(); speech.say('alpha.great'); },
     });
-    const up = () => { drawing = false; };
-    cv.addEventListener('pointerup', up);
-    cv.addEventListener('pointercancel', up);
     speech.say('alpha.trace');
   }
 
@@ -274,11 +293,16 @@ export function renderLetter(root, ch, ctx) {
 
   root.querySelector('[data-a=lower]').classList.add('on');
   ctx.store.markLetterSeen?.(ch);
-  // Mở chữ: hiện chữ mẫu mờ, Cú đọc tên chữ + từ ví dụ, rồi tự vẽ cách viết (nếu bé chưa bấm gì khác).
+  // Mở chữ: hiện chữ mẫu mờ, Cú đọc tên chữ + từ ví dụ, rồi tự vẽ cách viết — CHỈ KHI bé chưa chạm gì
+  // (bé chạm hình / chữ giữa chừng thì không tự vẽ, không nói đè lên tiếng bé vừa chọn).
+  let acted = false;
+  const onAct = () => { acted = true; };
+  root.addEventListener('pointerdown', onAct, true);
+  root.addEventListener('click', onAct, true);
   stage.innerHTML = writeSvg(ch, kase, 'guide');
-  speech.say(['c1.this', letterLine(ch), 'c1.in', `item.${info.item}`]).then(() => { if (!dead && token === 0) animate(); });
+  speech.say(['c1.this', letterLine(ch), 'c1.in', `item.${info.item}`]).then(() => { if (!dead && token === 0 && !acted) animate(); });
 
-  return { destroy() { dead = true; token++; } };
+  return { destroy() { dead = true; token++; root.removeEventListener('pointerdown', onAct, true); root.removeEventListener('click', onAct, true); } };
 }
 
 export { LETTER_GROUPS, LETTER_INFO };

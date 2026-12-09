@@ -1,4 +1,12 @@
-# SPEC — 🎵 Bảng dấu thanh (v0.2 — chờ duyệt)
+# SPEC — 🎵 Bảng dấu thanh (v0.3 — ĐÃ LÀM, bản 1.8.0)
+
+> **Chốt 2026-12-09** (bố mẹ: "tiếp đi làm bảng dấu thanh" — dùng các phương án đề xuất đã được review đồng ý; bố mẹ đổi được sau):
+> 1. Bé 4–5 tuổi thấy thẻ; bé 3 tuổi mặc định ẩn, bố mẹ bật trong Góc bố mẹ (mục Chữ cái).
+> 2. Giữ ô **thanh ngang** (có nghe, không tô).
+> 3. Hướng viết: **huyền** trên trái → dưới phải; **sắc** trên phải → dưới trái (sửa nhanh trong app/js/tones.js nếu cô dạy khác).
+> 4. Bỏ hàng ma / ba; dùng **hàng từ thật có hình** (voi · gà · cá · thỏ · sữa · vịt) + **be · bè · bé · bẻ · bẽ · bẹ**. Giọng HoaiMy.
+> Hình dấu to vẽ bằng đúng nét viết; dấu nặng chạm một lần; engine tô dùng chung với Bảng chữ cái (alphabet.js traceStrokes).
+
 
 Bổ sung cho `SPEC.md` mục 4.3 và `SPEC-bang-chu.md`. Bố mẹ yêu cầu (2026-12-04): có **một bảng các dấu**: huyền, sắc, hỏi, ngã, nặng.
 

@@ -1,6 +1,6 @@
 // Bé Vui Học — điều hướng màn hình, trang chủ 3 tab, Góc bố mẹ (SPEC mục 3, 12).
 // Số phiên bản ghi ở 3 chỗ: đây, sw.js, package.json (test build.test.js kiểm tra).
-export const APP_VERSION = '1.7.0';
+export const APP_VERSION = '1.8.0';
 
 import { createStore, AGES } from './storage.js';
 import * as speech from './speech.js';
@@ -12,6 +12,7 @@ import { LETTER_GROUPS, ROUNDS_TO_UNLOCK } from './letters.js';
 import { SETS, stickerId, countIn, isDone, currentSet, nextSticker, ALL_STICKERS } from './stickers.js';
 import { topMisses } from './misses.js';
 import { boardHtml as alphaBoard, renderLetter } from './alphabet.js';
+import { toneBoardHtml, renderTone } from './tones.js';
 import { MODULES } from './games/modules.js';
 import { notices, onNotices, checkUpdate, applyUpdate, startNotices } from './notices.js';
 import { t, setLang as setUiLang, gameName } from './i18n.js';
@@ -54,7 +55,7 @@ $owl.onclick = () => { Sound.click(); if (current?.repeat) current.repeat(); els
 // ---------- Tiếng Việt / tiếng Anh (SPEC-v6 D) ----------
 /** Màn dạy chữ tiếng Việt (tab Chữ): Cú luôn nói tiếng Việt dù đang chọn EN. */
 function speechLangFor(name, args) {
-  if (name === 'alphabet' || name === 'letter') return 'vi';
+  if (['alphabet', 'letter', 'tones', 'tone'].includes(name)) return 'vi';
   if (name === 'game') return GAMES.find((g) => g.id === args[0])?.tab === 'letters' ? 'vi' : store.lang;
   return store.lang;
 }
@@ -126,6 +127,13 @@ $back.onclick = () => { if (navLock || stack.length <= 1) return; Sound.click();
 $home.onclick = () => { if (navLock) return; Sound.click(); stack = [{ name: 'home', args: [] }]; render(); };
 const setTitle = (t) => { $title.textContent = t; };
 
+/** Thẻ trò của một tab theo tuổi; Bảng dấu thanh hiện cho bé 3 tuổi khi bố mẹ bật (SPEC-dau-thanh 2). */
+function cardsFor(tab) {
+  const list = gamesFor(tab, store.age);
+  if (tab === 'letters' && store.age === 3 && store.tonesFor3) list.splice(1, 0, GAMES.find((g) => g.id === 'C5'));
+  return list;
+}
+
 /** Nút chỉ bấm được một lần (chống bé chạm liên tục). */
 function once(el, fn) {
   el.addEventListener('click', () => { if (el.disabled) return; el.disabled = true; fn(); });
@@ -160,13 +168,13 @@ const Screens = {
     const tabs = TABS.map((tb) => `
       <button type="button" role="tab" class="home-tab tab-${tb.id} ${tb.id === tab ? 'on' : ''}" data-tab="${tb.id}" aria-selected="${tb.id === tab}">
         <span class="tab-ic" aria-hidden="true">${tb.icon}</span> ${t(`tab.${tb.id}`)}${tb.id === 'letters' && t('tab.lettersNote') ? `<small class="tab-note">${t('tab.lettersNote')}</small>` : ''}</button>`).join('');
-    const cards = gamesFor(tab, store.age).map((g) => {
+    const cards = cardsFor(tab).map((g) => {
       const rounds = store.game(g.id).rounds;
       return `
         <button class="game-card ${g.ready ? '' : 'soon'}" data-id="${g.id}">
           ${itemImg(g.icon, 'card-ic')}
           <span class="name">${gameName(g)}</span>
-          ${g.screen ? `<span class="soon-tag">${t('card.letters', { n: store.seenLetters.length })}</span>` : g.ready ? `<span class="dots" aria-label="${t('card.rounds', { n: rounds })}">${Array.from({ length: 5 }, (_, i) => `<i class="${i < rounds ? 'on' : ''}"></i>`).join('')}</span>`
+          ${g.screen ? `<span class="soon-tag">${g.screen === 'tones' ? t('card.tones', { n: store.seenTones.length }) : t('card.letters', { n: store.seenLetters.length })}</span>` : g.ready ? `<span class="dots" aria-label="${t('card.rounds', { n: rounds })}">${Array.from({ length: 5 }, (_, i) => `<i class="${i < rounds ? 'on' : ''}"></i>`).join('')}</span>`
             : `<span class="soon-tag">${t('card.soon')}</span>`}
         </button>`;
     }).join('');
@@ -223,6 +231,25 @@ const Screens = {
     if (!setId) speech.say(isDone(have, set) ? 'album.done' : 'album.open');
   },
 
+  /** Bảng dấu thanh (SPEC-dau-thanh): 6 ô, chọn dấu bất kỳ. */
+  tones() {
+    setTitle('Bảng dấu thanh');
+    document.body.dataset.tab = 'letters';
+    $screen.innerHTML = toneBoardHtml(store.seenTones);
+    $$('.tone-tile').forEach((b) => b.onclick = () => { Sound.click(); go('tone', b.dataset.tone); });
+    speech.say('tone.pick');
+  },
+
+  /** Học một dấu: tên, dấu vào chữ a, nghe hai hàng tiếng, tô dấu, từ có dấu này. */
+  tone(id) {
+    setTitle({ ngang: 'Thanh ngang', huyen: 'Dấu huyền', sac: 'Dấu sắc', hoi: 'Dấu hỏi', nga: 'Dấu ngã', nang: 'Dấu nặng' }[id]);
+    document.body.dataset.tab = 'letters';
+    current = renderTone($screen, id, {
+      speech, sound: Sound, store,
+      onNav: (to) => { stack[stack.length - 1].args = [to]; navLock = false; render(); },
+    });
+  },
+
   /** Bảng chữ cái (SPEC-bang-chu): 29 ô, chọn chữ bất kỳ. */
   alphabet() {
     setTitle('Bảng chữ cái');
@@ -266,9 +293,9 @@ const Screens = {
     const device = v.deviceVoice
       ? t('p.deviceHas', { v: v.deviceVoice, online: v.deviceVoiceOnline ? t('p.deviceOnline') : '' })
       : t('p.deviceNone');
-    const rows = GAMES.filter((g) => g.ages[store.age]).map((g) => {
+    const rows = GAMES.filter((g) => g.ages[store.age] || (g.screen === 'tones' && store.age === 3 && store.tonesFor3)).map((g) => {
       const s = store.game(g.id);
-      const info = g.screen ? t('p.lettersSeen', { n: store.seenLetters.length }) : g.ready ? t('p.level', { lv: s.level, n: s.rounds }) : t('card.soon');
+      const info = g.screen === 'tones' ? t('p.tonesSeen', { n: store.seenTones.length }) : g.screen ? t('p.lettersSeen', { n: store.seenLetters.length }) : g.ready ? t('p.level', { lv: s.level, n: s.rounds }) : t('card.soon');
       return `<tr data-game="${g.id}"><td>${itemImg(g.icon, 'tiny')} ${gameName(g)}</td><td>${info}</td></tr>`;
     }).join('');
     $screen.innerHTML = `
@@ -304,6 +331,7 @@ const Screens = {
             <button class="btn" id="open-next" ${store.lettersOpen() >= 12 ? 'disabled' : ''}>${t('p.openNext')}</button>
             <button class="btn" id="open-all" ${store.lettersOpen() >= 12 ? 'disabled' : ''}>${t('p.openAll')}</button>
           </div>
+          <label class="check"><input type="checkbox" id="tones-for-3" ${store.tonesFor3 ? 'checked' : ''}> ${t('p.tonesFor3')}</label>
         </section>
         <section><h3>${t('p.sound')}</h3>
           <p>${device}</p>
@@ -338,6 +366,7 @@ const Screens = {
     $$('.break-btn').forEach((b) => b.onclick = () => { Sound.click(); store.breakMinutes = Number(b.dataset.min); playedMs = 0; navLock = false; render(); });
     $('#open-next').onclick = () => { Sound.click(); store.openLetters(store.lettersOpen() + 1); navLock = false; render(); };
     $('#open-all').onclick = () => { Sound.click(); store.openLetters(12); navLock = false; render(); };
+    $('#tones-for-3').onchange = (e) => { store.tonesFor3 = e.target.checked; navLock = false; render(); };
     $('#reset').onclick = () => {
       if (!confirm(t('p.resetQ1'))) return;
       if (!confirm(t('p.resetQ2'))) return;

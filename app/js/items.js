@@ -208,6 +208,10 @@ export const ITEMS = [
   I('man', 'Man standing', 'chú', 'chú', 'people', 'multi', 4, []),
   I('woman', 'Woman standing', 'cô', 'cô', 'people', 'multi', 4, []),
   I('person', 'Person standing', 'bạn', 'bạn', 'people', 'multi', 4, []),
+  // Bảng dấu thanh (SPEC-dau-thanh): thêm từ mang dấu ngã
+  I('chopsticks', 'Chopsticks', 'đôi đũa', 'đũa', 'thing', 'multi', 1, []),
+  I('goose', 'Goose', 'con ngỗng', 'ngỗng', 'animal', 'multi', 3, ['fly', 'swim']),
+  I('wood', 'Wood', 'khúc gỗ', 'gỗ', 'nature', 'brown', 2, []),
   I('tree', 'Deciduous tree', 'cái cây', 'cây', 'nature', 'green', 5, []),
   I('pine', 'Evergreen tree', 'cây thông', 'cây thông', 'nature', 'green', 5, []),
   I('cactus', 'Cactus', 'cây xương rồng', 'xương rồng', 'nature', 'green', 3, []),

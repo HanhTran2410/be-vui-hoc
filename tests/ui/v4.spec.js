@@ -143,10 +143,12 @@ test('T6 tranh ghép (bậc 7): Cú hỏi đếm hình; sai 2 lần → hình đ
   await expect(page.locator('.scene-svg .sc-shape')).not.toHaveCount(0);
   const wrong = q.nums.find((n) => n !== q.answer);
   await idle(page);
-  // Lấy mẫu số hình đang sáng mỗi 50 ms: sáng LẦN LƯỢT thì số đó tăng dần 1, 2, 3… (không nhảy thẳng lên đáp án)
+  // Mỗi lần giao diện đổi, ghi lại số hình đang sáng: sáng LẦN LƯỢT thì số đó đi qua 1, 2, 3… (không nhảy thẳng lên đáp án).
+  // (Không dùng đồng hồ lấy mẫu — máy bận thì đồng hồ trễ, đo sai.)
   await page.evaluate(() => {
     window.__seen = new Set();
-    setInterval(() => window.__seen.add(document.querySelectorAll('.sc-shape.lit').length), 50);
+    new MutationObserver(() => window.__seen.add(document.querySelectorAll('.sc-shape.lit').length))
+      .observe(document.querySelector('.scene-svg'), { attributes: true, attributeFilter: ['class'], subtree: true });
   });
   const wrongBtn = `.t6 .num-btn[data-n="${wrong}"]`;
   await page.click(wrongBtn);

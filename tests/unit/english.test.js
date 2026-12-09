@@ -11,7 +11,7 @@ import { GAMES } from '../../app/js/games/index.js';
 import { MODULES } from '../../app/js/games/modules.js';
 
 /** Mã câu của tab Chữ: dạy tiếng Việt nên không có bản tiếng Anh. */
-const VI_ONLY = /^(c[1-4]|alpha|letter)\./;
+const VI_ONLY = /^(c[1-4]|alpha|letter|tone|ta|tb|tw)\./;
 const say = (ids) => composeEn(ids).map((id) => LINES_EN[id]).join(' ').replace(/ ([,.!?…])/g, '$1');
 
 test('mọi câu của tab Toán, Tư duy, trang chủ, album… có bản tiếng Anh (cùng mã câu); câu nào cũng có chữ', () => {

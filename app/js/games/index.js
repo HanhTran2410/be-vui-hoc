@@ -24,6 +24,8 @@ export const GAMES = [
   G('L7', 'logic', 'Nhớ hình', 'puzzle', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }, true),
   // 🔤 Chữ — C0 là màn khám phá (screen), không phải trò có câu hỏi (SPEC-bang-chu)
   G('C0', 'letters', 'Bảng chữ cái', 'pencil', 1, { 3: [1, 1], 4: [1, 1], 5: [1, 1] }, true, 'alphabet'),
+  // Bảng dấu thanh (SPEC-dau-thanh): 4–5 tuổi; bé 3 tuổi mặc định ẩn — bố mẹ bật trong Góc bố mẹ (app thêm vào khi bật)
+  G('C5', 'letters', 'Bảng dấu thanh', 'bell', 1, { 3: null, 4: [1, 1], 5: [1, 1] }, true, 'tones'),
   G('C1', 'letters', 'Làm quen chữ', 'book', 1, { 3: [1, 1], 4: [1, 1], 5: [1, 1] }, true),
   G('C2', 'letters', 'Tìm chữ', 'kite', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }, true),
   G('C3', 'letters', 'Chữ đầu tiên', 'fish', 3, { 3: null, 4: [1, 2], 5: [2, 3] }, true),

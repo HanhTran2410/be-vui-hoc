@@ -49,6 +49,7 @@ export const ITEM_EN = {
   spoon: ['spoon', 'spoons'], bucket: ['bucket', 'buckets'], basket: ['basket', 'baskets'], bell: ['bell', 'bells'], glasses: ['pair of glasses', 'pairs of glasses'],
   man: ['man', 'men'], woman: ['woman', 'women'], person: ['person', 'people'],
   rock: ['rock', 'rocks'], feather: ['feather', 'feathers'], scale: ['balance scale', 'balance scales'],
+  chopsticks: ['pair of chopsticks', 'pairs of chopsticks'], goose: ['goose', 'geese'], wood: ['log', 'logs'],
   coin: ['coin', 'coins'], window: ['window', 'windows'], flag: ['flag', 'flags'], door: ['door', 'doors'],
   tshirt: ['T-shirt', 'T-shirts'], dress: ['dress', 'dresses'], jeans: ['pair of jeans', 'pairs of jeans'], socks: ['pair of socks', 'pairs of socks'],
   cap: ['cap', 'caps'], shoe: ['shoe', 'shoes'], boot: ['pair of boots', 'pairs of boots'], gloves: ['pair of gloves', 'pairs of gloves'],

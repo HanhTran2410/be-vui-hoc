@@ -4,6 +4,7 @@
 import { OPEN_BY_AGE, ROUNDS_TO_UNLOCK, LETTER_INFO } from './letters.js';
 const LETTER_LIST = LETTER_INFO.map((x) => x.ch);
 import { award, ALL_STICKERS, SETS } from './stickers.js';
+const TONE_LIST = ['ngang', 'huyen', 'sac', 'hoi', 'nga', 'nang'];
 
 export const KEY = 'beVuiHoc';
 export const SCHEMA_VERSION = 1;
@@ -11,9 +12,10 @@ export const AGES = [3, 4, 5];
 
 export const defaults = () => ({
   schemaVersion: SCHEMA_VERSION,
-  settings: { age: 4, voice: 'device', speech: true, sound: true, breakMinutes: 0, tab: 'math', lang: 'vi', langBtn: true },
+  settings: { age: 4, voice: 'device', speech: true, sound: true, breakMinutes: 0, tab: 'math', lang: 'vi', langBtn: true, tonesFor3: false },
   games: {},
   letters: { open: 0, practiced: {}, seen: [] },
+  tones: { seen: [] },
   stickers: { have: [], current: null },
   stats: {},
 });
@@ -36,6 +38,8 @@ export function migrate(raw) {
   if (['math', 'logic', 'letters'].includes(s.tab)) d.settings.tab = s.tab;
   if (['vi', 'en'].includes(s.lang)) d.settings.lang = s.lang;
   if (typeof s.langBtn === 'boolean') d.settings.langBtn = s.langBtn;
+  if (typeof s.tonesFor3 === 'boolean') d.settings.tonesFor3 = s.tonesFor3;
+  if (isObj(raw.tones) && Array.isArray(raw.tones.seen)) d.tones.seen = [...new Set(raw.tones.seen.filter((x) => TONE_LIST.includes(x)))];
   if (isObj(raw.games)) {
     for (const [id, g] of Object.entries(raw.games)) {
       if (!/^[TLC]\d$/.test(id) || !isObj(g)) continue;
@@ -108,6 +112,11 @@ export function createStore(storage) {
 
     /** Bảng chữ cái: chữ bé đã xem (dấu ✓). */
     get seenLetters() { return data.letters.seen; },
+    /** Bảng dấu thanh: dấu đã xem (ghi ngay khi mở), bố mẹ bật cho bé 3 tuổi. */
+    get seenTones() { return data.tones.seen; },
+    markToneSeen(id) { if (TONE_LIST.includes(id) && !data.tones.seen.includes(id)) { data.tones.seen.push(id); save(); } },
+    get tonesFor3() { return data.settings.tonesFor3; },
+    set tonesFor3(v) { data.settings.tonesFor3 = !!v; save(); },
     markLetterSeen(ch) { if (LETTER_LIST.includes(ch) && !data.letters.seen.includes(ch)) { data.letters.seen.push(ch); save(); } },
     /** Album sticker (SPEC 3.5). */
     get stickers() { return data.stickers; },

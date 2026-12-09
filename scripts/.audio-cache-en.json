@@ -535,5 +535,9 @@
  "t9.notBig": "e2683f6d1f728852a54300ee4dbfea9392e564c7",
  "item.man": "82cdb877cc1fcc53cddeaa364bbfcf1612682b70",
  "item.woman": "39bcbfb99a76a2e2610a844a127505abc103eb9d",
- "item.person": "375d7118c24e9d7cd270f1573fd38074637d4f7f"
+ "item.person": "375d7118c24e9d7cd270f1573fd38074637d4f7f",
+ "item.chopsticks": "70aa1d8d47fbdf90789c815d9eaddeed7b5c5d8e",
+ "item.goose": "9093024df3811a74f53a0219836700c184b9d2a0",
+ "item.wood": "2593587fd4769500c440399fb922ca5a7b69d532",
+ "item.goose.pl": "f04410b38a77082544cf2e4a9a2928c1a7dbf6a5"
 }

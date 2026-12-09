@@ -392,6 +392,35 @@ body[data-screen="game"][data-tab="letters"] { background-color: #fffaeb; }
 .t6 .opts { display: flex; gap: clamp(12px, 3cqmin, 26px); flex-wrap: wrap; justify-content: center; }
 .shape { width: 100%; height: auto; display: block; }
 .hint-box .shape.model { width: 90px; }
+/* Bảng dấu thanh (SPEC-dau-thanh) */
+.tone-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2.5cqmin, 20px); width: min(100%, 720px); margin: 0 auto; }
+.tone-tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 8px; border: 3px solid #e3e8f2; border-radius: 22px; background: #fff; font: 800 18px Nunito, sans-serif; color: #2d3142; cursor: pointer; }
+.tone-tile .tile-mark { height: 72px; display: flex; align-items: center; color: #e64980; }
+.tone-tile .tile-ex { font-size: 30px; color: #4c9be8; }
+.tone-tile small { font-weight: 700; opacity: .7; }
+.tone-tile .tick { position: absolute; top: 6px; right: 10px; color: #2fb36b; font-style: normal; }
+.tone-mark { height: 64px; width: auto; color: #e64980; display: block; }
+.tone-mark.big { height: 110px; }
+.tone-a { font-size: 64px; font-weight: 700; line-height: 1; color: #e64980; }
+.tone-a.big { font-size: 110px; }
+.tone-inline .tone-mark { display: inline-block; height: 26px; vertical-align: middle; }
+.tone-page .words, .tone-page .nav-letters { width: min(100%, 760px); }
+.tone-page { --c: #e64980; display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2.2cqh, 20px); width: 100%; }
+.tone-hero { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 5cqmin, 48px); flex-wrap: wrap; }
+.tone-big { background: #fff; border: 3px solid #e3e8f2; border-radius: 24px; padding: 10px 22px; cursor: pointer; }
+.tone-where { display: flex; align-items: center; gap: 12px; font-size: 64px; color: #2d3142; }
+.tone-where .arrow { font-size: 34px; opacity: 0; transition: opacity .4s; }
+.tone-where .marked { opacity: 0; transform: translateY(-24px) scale(.8); transition: opacity .5s .3s, transform .5s .3s; color: #e64980; }
+.tone-where.fly .arrow { opacity: .6; }
+.tone-where.fly .marked { opacity: 1; transform: none; }
+.tone-rows { display: flex; flex-direction: column; gap: 10px; width: min(100%, 760px); }
+.tone-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.tone-say { min-height: 64px; border: 3px solid #e3e8f2; border-radius: 16px; background: #fff; font-size: 30px; cursor: pointer; }
+.tone-word { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 64px; padding: 6px 2px; border: 3px solid #e3e8f2; border-radius: 16px; background: #fff; cursor: pointer; font-size: 20px; }
+.tone-word img { width: 44px; height: 44px; }
+.tone-say.on, .tone-word.on { border-color: #e64980; background: #fff0f6; }
+.tone-write .write-stage { width: min(100%, 240px); }
+.write-svg .base-letter path { fill: none; stroke: #2d3142; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 /* T9 cao – thấp (SPEC-v6 C): một đường đất chung, vạch gạch ngang ở đỉnh khi gợi ý */
 .t9 { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2.5cqh, 22px); width: 100%; }
 .t9 .stage-box { width: min(100%, 640px); background: #fff; border-radius: 24px; border: 3px solid #e3e8f2; padding: 8px; }

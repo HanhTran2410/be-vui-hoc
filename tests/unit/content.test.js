@@ -52,9 +52,9 @@ test('chữ cái: 29 chữ; chữ đầu của từ bỏ dấu thanh, giữ dấ
 });
 
 test('danh sách: 20 trò (9 Toán, 7 Tư duy, 4 Chữ) + Bảng chữ cái; bậc theo tuổi nằm trong số bậc của trò', () => {
-  assert.equal(GAMES.length, 21);
+  assert.equal(GAMES.length, 22);
   assert.deepEqual(TABS.map((t) => GAMES.filter((g) => g.tab === t.id && !g.screen).length), [9, 7, 4]);
-  assert.deepEqual(GAMES.filter((g) => g.screen).map((g) => g.id), ['C0']);
+  assert.deepEqual(GAMES.filter((g) => g.screen).map((g) => g.id), ['C0', 'C5']);
   for (const g of GAMES) {
     assert.ok(item(g.icon), `${g.id}: hình đại diện lạ`);
     for (const age of [3, 4, 5]) {
@@ -72,8 +72,8 @@ test('trò ẩn / hiện theo tuổi đúng SPEC (Thêm – bớt, Sắp thứ t
   assert.ok(!ids('logic', 3).includes('L6'));
   assert.ok(!ids('letters', 3).includes('C3'));
   assert.ok(!ids('letters', 4).includes('C4'));
-  assert.deepEqual(ids('letters', 5), ['C0', 'C1', 'C2', 'C3', 'C4']);
-  assert.deepEqual(ids('letters', 3), ['C0', 'C1', 'C2']); // Bảng chữ cái hiện ở mọi tuổi
+  assert.deepEqual(ids('letters', 5), ['C0', 'C5', 'C1', 'C2', 'C3', 'C4']); // Bảng dấu thanh: 4–5 tuổi
+  assert.deepEqual(ids('letters', 3), ['C0', 'C1', 'C2']); // Bảng chữ cái hiện ở mọi tuổi; Bảng dấu thanh ẩn với bé 3 tuổi
 });
 
 test('màu của hình khớp hình Fluent thật (đã soát bằng scripts/color-sheet.mjs); hình nhiều màu không dùng cho trò về màu', async () => {

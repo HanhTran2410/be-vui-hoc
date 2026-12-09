@@ -177,3 +177,14 @@ for (const [label, w, h] of [['điện thoại', 390, 844], ['iPad dọc', 820, 
     expect(stage.width).toBeGreaterThanOrEqual(180);
   });
 }
+
+test('bé chạm hình từ lúc Cú đang giới thiệu chữ: Cú đọc từ đó, KHÔNG tự vẽ mẫu nói đè lên', async ({ page }) => {
+  await openBoard(page);
+  await page.click('.alpha-tile[data-ch="b"]');
+  await page.locator('.word-card').first().click();
+  const id = await page.locator('.word-card').first().getAttribute('data-item');
+  await expect(line(page)).toHaveAttribute('data-line', `item.${id}`);
+  await page.waitForTimeout(4000);
+  await expect(line(page)).toHaveAttribute('data-line', `item.${id}`);
+  await expect(page.locator('.write-svg.anim')).toHaveCount(0);
+});

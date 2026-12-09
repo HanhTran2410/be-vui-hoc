@@ -434,6 +434,9 @@
  "item.man": "item-man.mp3",
  "item.woman": "item-woman.mp3",
  "item.person": "item-person.mp3",
+ "item.chopsticks": "item-chopsticks.mp3",
+ "item.goose": "item-goose.mp3",
+ "item.wood": "item-wood.mp3",
  "item.tree": "item-tree.mp3",
  "item.pine": "item-pine.mp3",
  "item.cactus": "item-cactus.mp3",
@@ -535,5 +538,6 @@
  "item.gift.pl": "item-gift-pl.mp3",
  "item.drum.pl": "item-drum-pl.mp3",
  "item.guitar.pl": "item-guitar-pl.mp3",
- "item.trumpet.pl": "item-trumpet-pl.mp3"
+ "item.trumpet.pl": "item-trumpet-pl.mp3",
+ "item.goose.pl": "item-goose-pl.mp3"
 }
