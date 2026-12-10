@@ -9,6 +9,8 @@ import { ACTORS } from './games/t7.js';
 
 export const NUMBER_WORDS_EN = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
   'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+const TENS_EN = ['', '', 'twenty', 'thirty', 'forty', 'fifty'];
+for (let n = 21; n <= 50; n++) NUMBER_WORDS_EN.push(n % 10 ? `${TENS_EN[Math.floor(n / 10)]}-${NUMBER_WORDS_EN[n % 10]}` : TENS_EN[n / 10]);
 
 /** Tên tiếng Anh: mã → [số ít, số nhiều]. Không kèm mạo từ (câu tự thêm "the" khi cần). */
 export const ITEM_EN = {
@@ -68,6 +70,7 @@ export const LINES_EN = {
   'common.tab.math': "Let's play Math!",
   'common.tab.logic': "Let's play Thinking games!",
   'common.tab.letters': "Let's play with Vietnamese letters!",
+  'common.tab.challenge': "Let's solve some challenges!",
   'common.comingSoon': 'This game is coming soon! Try another one.',
   'common.soundOn': 'I can talk again!',
   'common.tryAgain': 'Try again!',
@@ -259,6 +262,25 @@ export const LINES_EN = {
   'l6.first': 'First comes the',
   'l6.then': 'then the',
   'l6.goOn': 'Keep going!',
+  // 🏅 Challenges (SPEC-timo)
+  'op.plus': 'plus', 'op.minus': 'minus', 'op.eq': 'equals',
+  'o1.ask': 'The train carries numbers in order. Which number goes in the car with the question mark?',
+  'o1.up': 'Each car is', 'o1.up2': 'more than the one before.',
+  'o1.down': 'Each car is', 'o1.down2': 'less than the one before.',
+  'o1.read': "Let's read the cars together!",
+  'o1.what': 'and what number here?',
+  'o1.countIt': 'Count how many the question-mark car is carrying!',
+  'o2.equals': 'equals what?',
+  'o2.count': 'Count the pictures that light up!',
+  'o2.tray1': 'Look at the tray! We have', 'o2.tray2': 'so far, and we need', 'o2.tray3': 'in all. How many more do we need?',
+  'o2.trayHint': 'Count the empty spots!',
+  'o2.which': "Which one is right? Tap a card and I'll read it to you!",
+  'o2.whichHint': 'Work it out step by step, from left to right!',
+  'o2.whichHint3': 'I worked out the real answer under each card. The card where both numbers match is the right one!',
+  'o2.add.1': 'The rabbit has', 'o2.add.1b': 'carrots.', 'o2.add.2': 'Mom gives it', 'o2.add.2b': 'more.', 'o2.add.3': 'How many carrots does the rabbit have now?',
+  'o2.sub.1': 'The bear has', 'o2.sub.1b': 'cookies.', 'o2.sub.2': 'The bear eats', 'o2.sub.2b': 'of them.', 'o2.sub.3': 'How many cookies are left?',
+  'o2.more.2': 'That is', 'o2.more.2b': 'more than the cat has.', 'o2.more.3': 'How many carrots does the cat have?',
+  'o2.more.r1': 'The rabbit has', 'o2.more.r2': "more. Take that many away from the rabbit's carrots, and you get the cat's.",
   // L7 Memory
   'l7.ask': 'Turn over two cards that match! Remember where each picture is.',
   'l7.look': 'Look carefully and remember where each picture is!',

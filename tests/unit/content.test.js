@@ -26,7 +26,11 @@ test('kho hình: mã không trùng, đủ trường, nhóm / màu / kích thư�
 
 test('mọi hình có tên đọc (câu item.<mã>), số 0–20 có tên đọc', () => {
   for (const x of ITEMS) assert.equal(LINES[`item.${x.id}`], x.name);
-  assert.equal(NUMBER_WORDS.length, 21);
+  assert.equal(NUMBER_WORDS.length, 51); // 0–50 (Dãy số bí ẩn đếm 5, đếm 10)
+  assert.equal(NUMBER_WORDS[21], 'hai mươi mốt');
+  assert.equal(NUMBER_WORDS[24], 'hai mươi tư');
+  assert.equal(NUMBER_WORDS[35], 'ba mươi lăm');
+  assert.equal(NUMBER_WORDS[50], 'năm mươi');
   for (let n = 0; n <= 20; n++) assert.ok(LINES[`num.${n}`]);
   assert.equal(LINES['num.15'], 'mười lăm');
   assert.equal(LINES['num.20'], 'hai mươi');
@@ -51,9 +55,9 @@ test('chữ cái: 29 chữ; chữ đầu của từ bỏ dấu thanh, giữ dấ
   for (const w of ['chó', 'nho', 'khỉ', 'ngựa', 'quà', 'thỏ', 'trứng', 'phô mai', 'giường', 'ghế']) assert.equal(firstLetter(w), null, w);
 });
 
-test('danh sách: 20 trò (9 Toán, 7 Tư duy, 4 Chữ) + Bảng chữ cái; bậc theo tuổi nằm trong số bậc của trò', () => {
-  assert.equal(GAMES.length, 22);
-  assert.deepEqual(TABS.map((t) => GAMES.filter((g) => g.tab === t.id && !g.screen).length), [9, 7, 4]);
+test('danh sách: 9 Toán, 7 Tư duy, 4 Chữ + 2 màn khám phá, Thử thách (O1, O2); bậc theo tuổi nằm trong số bậc của trò', () => {
+  assert.equal(GAMES.length, 24);
+  assert.deepEqual(TABS.map((t) => GAMES.filter((g) => g.tab === t.id && !g.screen).length), [9, 7, 4, 2]);
   assert.deepEqual(GAMES.filter((g) => g.screen).map((g) => g.id), ['C0', 'C5']);
   for (const g of GAMES) {
     assert.ok(item(g.icon), `${g.id}: hình đại diện lạ`);

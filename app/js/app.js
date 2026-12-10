@@ -1,11 +1,11 @@
 // Bé Vui Học — điều hướng màn hình, trang chủ 3 tab, Góc bố mẹ (SPEC mục 3, 12).
 // Số phiên bản ghi ở 3 chỗ: đây, sw.js, package.json (test build.test.js kiểm tra).
-export const APP_VERSION = '1.8.0';
+export const APP_VERSION = '1.9.0';
 
 import { createStore, AGES } from './storage.js';
 import * as speech from './speech.js';
 import { Sound } from './sound.js';
-import { GAMES, TABS, gamesFor } from './games/index.js';
+import { GAMES, TABS, GROUPS, gamesFor, challengeShown, challengeGames, rangeFor } from './games/index.js';
 import { itemImg } from './items.js';
 import { createRound } from './round.js';
 import { LETTER_GROUPS, ROUNDS_TO_UNLOCK } from './letters.js';
@@ -129,6 +129,7 @@ const setTitle = (t) => { $title.textContent = t; };
 
 /** Thẻ trò của một tab theo tuổi; Bảng dấu thanh hiện cho bé 3 tuổi khi bố mẹ bật (SPEC-dau-thanh 2). */
 function cardsFor(tab) {
+  if (tab === 'challenge') return challengeGames(store.age);
   const list = gamesFor(tab, store.age);
   if (tab === 'letters' && store.age === 3 && store.tonesFor3) list.splice(1, 0, GAMES.find((g) => g.id === 'C5'));
   return list;
@@ -163,14 +164,23 @@ const Screens = {
 
   home() {
     setTitle(t('app.name'));
+    const showChallenge = challengeShown(store.age, store.challengeTab);
+    if (store.tab === 'challenge' && !showChallenge) store.tab = 'math';
     const tab = store.tab;
     document.body.dataset.tab = tab;
-    const tabs = TABS.map((tb) => `
+    const tabs = TABS.filter((tb) => tb.id !== 'challenge' || showChallenge).map((tb) => `
       <button type="button" role="tab" class="home-tab tab-${tb.id} ${tb.id === tab ? 'on' : ''}" data-tab="${tb.id}" aria-selected="${tb.id === tab}">
         <span class="tab-ic" aria-hidden="true">${tb.icon}</span> ${t(`tab.${tb.id}`)}${tb.id === 'letters' && t('tab.lettersNote') ? `<small class="tab-note">${t('tab.lettersNote')}</small>` : ''}</button>`).join('');
+    let lastGroup = null;
     const cards = cardsFor(tab).map((g) => {
       const rounds = store.game(g.id).rounds;
-      return `
+      // Tab Thử thách: thẻ chia nhóm có tiêu đề (SPEC-timo A) để bé không bị ngợp.
+      let head = '';
+      if (g.group && g.group !== lastGroup) {
+        lastGroup = g.group;
+        head = `<h3 class="grid-group" data-group="${g.group}"><span aria-hidden="true">${GROUPS.find((x) => x.id === g.group)?.icon ?? ''}</span> ${t(`group.${g.group}`)}</h3>`;
+      }
+      return `${head}
         <button class="game-card ${g.ready ? '' : 'soon'}" data-id="${g.id}">
           ${itemImg(g.icon, 'card-ic')}
           <span class="name">${gameName(g)}</span>
@@ -273,9 +283,15 @@ const Screens = {
     const g = GAMES.find((x) => x.id === id);
     setTitle(gameName(g));
     document.body.dataset.tab = g.tab;
-    $side.innerHTML = `<button class="btn" id="repeat" aria-label="${t('side.repeatAria')}">${t('side.repeat')}</button>`;
+    const range = rangeFor(g, store.age, { challengeAll: store.challengeAll });
+    // "Mở mọi bậc Thử thách" (Góc bố mẹ): nút chọn bậc nhỏ bên cạnh; chọn bậc → chơi lại từ bậc đó.
+    const picker = g.tab === 'challenge' && store.challengeAll
+      ? `<div class="level-pick" role="group" aria-label="${t('side.level')}"><span>${t('side.level')}</span>${Array.from({ length: g.levels }, (_, k) => `<button type="button" class="btn lv-btn ${store.game(id).level === k + 1 ? 'primary' : ''}" data-lv="${k + 1}" aria-label="${t('side.levelAria', { n: k + 1 })}">${k + 1}</button>`).join('')}</div>`
+      : '';
+    $side.innerHTML = `<button class="btn" id="repeat" aria-label="${t('side.repeatAria')}">${t('side.repeat')}</button>${picker}`;
+    $$('.lv-btn').forEach((b) => b.onclick = () => { Sound.click(); store.saveGame(id, { level: Number(b.dataset.lv), recent: [] }); navLock = false; render(); });
     const round = createRound($screen, {
-      id, mod: MODULES[id], store, speech, sound: Sound,
+      id, mod: MODULES[id], store, speech, sound: Sound, range,
       onExit: (to) => {
         if (to === 'again') { navLock = false; render(); return; }
         stack = [{ name: 'home', args: [] }];
@@ -293,7 +309,8 @@ const Screens = {
     const device = v.deviceVoice
       ? t('p.deviceHas', { v: v.deviceVoice, online: v.deviceVoiceOnline ? t('p.deviceOnline') : '' })
       : t('p.deviceNone');
-    const rows = GAMES.filter((g) => g.ages[store.age] || (g.screen === 'tones' && store.age === 3 && store.tonesFor3)).map((g) => {
+    const showChallenge = challengeShown(store.age, store.challengeTab);
+    const rows = GAMES.filter((g) => (g.tab === 'challenge' ? showChallenge && challengeGames(store.age).includes(g) : g.ages[store.age] || (g.screen === 'tones' && store.age === 3 && store.tonesFor3))).map((g) => {
       const s = store.game(g.id);
       const info = g.screen === 'tones' ? t('p.tonesSeen', { n: store.seenTones.length }) : g.screen ? t('p.lettersSeen', { n: store.seenLetters.length }) : g.ready ? t('p.level', { lv: s.level, n: s.rounds }) : t('card.soon');
       return `<tr data-game="${g.id}"><td>${itemImg(g.icon, 'tiny')} ${gameName(g)}</td><td>${info}</td></tr>`;
@@ -333,6 +350,11 @@ const Screens = {
           </div>
           <label class="check"><input type="checkbox" id="tones-for-3" ${store.tonesFor3 ? 'checked' : ''}> ${t('p.tonesFor3')}</label>
         </section>
+        <section id="challenge-box"><h3>${t('p.challenge')}</h3>
+          <p>${t('p.challengeText')}</p>
+          <label class="check"><input type="checkbox" id="challenge-tab" ${showChallenge ? 'checked' : ''}> ${t('p.challengeTab')}</label>
+          <label class="check"><input type="checkbox" id="challenge-all" ${store.challengeAll ? 'checked' : ''}> ${t('p.challengeAll')}</label>
+        </section>
         <section><h3>${t('p.sound')}</h3>
           <p>${device}</p>
           <div class="voice-pick" role="radiogroup" aria-label="${t('p.sound')}">
@@ -367,6 +389,8 @@ const Screens = {
     $('#open-next').onclick = () => { Sound.click(); store.openLetters(store.lettersOpen() + 1); navLock = false; render(); };
     $('#open-all').onclick = () => { Sound.click(); store.openLetters(12); navLock = false; render(); };
     $('#tones-for-3').onchange = (e) => { store.tonesFor3 = e.target.checked; navLock = false; render(); };
+    $('#challenge-tab').onchange = (e) => { store.challengeTab = e.target.checked; navLock = false; render(); };
+    $('#challenge-all').onchange = (e) => { store.challengeAll = e.target.checked; navLock = false; render(); };
     $('#reset').onclick = () => {
       if (!confirm(t('p.resetQ1'))) return;
       if (!confirm(t('p.resetQ2'))) return;

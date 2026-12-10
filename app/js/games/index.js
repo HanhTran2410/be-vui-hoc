@@ -1,7 +1,7 @@
 // Danh sách trò chơi (SPEC mục 4). ages[tuổi] = [bậc đầu, bậc cao nhất], hoặc null nếu trò không hiện ở tuổi đó.
 // ready: false = "Sắp có" (mỗi mốc mở thêm trò: V-1 Toán, V-2 Tư duy, V-3 Chữ, V-4 nâng cao).
 
-const G = (id, tab, name, icon, levels, ages, ready = false, screen = null) => ({ id, tab, name, icon, levels, ages, ready, screen });
+const G = (id, tab, name, icon, levels, ages, ready = false, screen = null, group = null) => ({ id, tab, name, icon, levels, ages, ready, screen, group });
 
 export const GAMES = [
   // 🔢 Toán
@@ -30,14 +30,44 @@ export const GAMES = [
   G('C2', 'letters', 'Tìm chữ', 'kite', 4, { 3: [1, 2], 4: [2, 3], 5: [3, 4] }, true),
   G('C3', 'letters', 'Chữ đầu tiên', 'fish', 3, { 3: null, 4: [1, 2], 5: [2, 3] }, true),
   G('C4', 'letters', 'Chữ hoa – chữ thường', 'pencil', 3, { 3: null, 4: null, 5: [1, 3] }, true),
+  // 🏅 Thử thách — toán tư duy kiểu TIMO (SPEC-timo). Mọi tuổi bắt đầu b1; cột tuổi là bậc cao nhất.
+  // Bé 3 tuổi: tab ẩn, bố mẹ bật thì chơi theo khoảng của bé 4 tuổi (rangeFor).
+  G('O1', 'challenge', 'Dãy số bí ẩn', 'train', 4, { 3: null, 4: [1, 2], 5: [1, 4] }, true, null, 'num'),
+  G('O2', 'challenge', 'Ô số bí ẩn', 'gift', 5, { 3: null, 4: [1, 2], 5: [1, 5] }, true, null, 'num'),
+];
+
+/** Nhóm thẻ trong tab Thử thách (SPEC-timo A). */
+export const GROUPS = [
+  { id: 'num', icon: '🔢' },
+  { id: 'shape', icon: '🔺' },
+  { id: 'share', icon: '🍰' },
 ];
 
 export const TABS = [
   { id: 'math', name: 'Toán', icon: '🔢' },
   { id: 'logic', name: 'Tư duy', icon: '🧩' },
   { id: 'letters', name: 'Chữ', icon: '🔤' },
+  { id: 'challenge', name: 'Thử thách', icon: '🏅' },
 ];
 
 /** Các trò hiện ở một tab với một tuổi (trò có ages[tuổi] = null thì ẩn). */
 export const gamesFor = (tab, age) => GAMES.filter((g) => g.tab === tab && g.ages[age]);
 export const gameById = (id) => GAMES.find((g) => g.id === id);
+
+/** Tab Thử thách có hiện không: bố mẹ chọn (true / false), chưa chọn thì theo tuổi (4–5 tuổi). */
+export const challengeShown = (age, setting) => (typeof setting === 'boolean' ? setting : age >= 4);
+
+/**
+ * Khoảng bậc [bắt đầu, cao nhất] của một trò với tuổi đang chọn.
+ * Thử thách: bé 3 tuổi (bố mẹ bật tab) dùng khoảng của 4 tuổi; "Mở mọi bậc" → [1, số bậc].
+ */
+export function rangeFor(g, age, { challengeAll = false } = {}) {
+  if (g.tab === 'challenge') {
+    if (challengeAll) return [1, g.levels];
+    return g.ages[age] ?? g.ages[4];
+  }
+  return g.ages[age] ?? g.ages[5];
+}
+
+/** Thẻ trò của tab Thử thách theo tuổi (bé 3 tuổi thấy như bé 4 tuổi). */
+export const challengeGames = (age) => GAMES.filter((g) => g.tab === 'challenge' && (g.ages[age] ?? (age === 3 ? g.ages[4] : null)));

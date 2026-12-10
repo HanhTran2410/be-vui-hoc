@@ -56,7 +56,7 @@ test('migrate: chỉ giữ giá trị đúng kiểu', () => {
     letters: { open: 6, practiced: { 1: 3, 13: 2, 2: -1 }, seen: ['b', 'b', 'w', 'đ', 7] },
     stickers: { have: ['animals:dog', 'animals:dog', 3, 'lạ:xyz', 'sea:fish'], current: 'animals' },
   });
-  assert.deepEqual(d.settings, { age: 5, voice: 'files', speech: false, sound: true, breakMinutes: 15, tab: 'letters', lang: 'vi', langBtn: false, tonesFor3: false });
+  assert.deepEqual(d.settings, { age: 5, voice: 'files', speech: false, sound: true, breakMinutes: 15, tab: 'letters', lang: 'vi', langBtn: false, tonesFor3: false, challengeTab: null, challengeAll: false });
   assert.equal(migrate({ schemaVersion: 1, settings: { lang: 'en' } }).settings.lang, 'en');
   assert.deepEqual(d.games, { T1: { level: 3, rounds: 0, recent: [5, 4], lastPlayed: null, demoSeen: false } });
   assert.deepEqual(d.letters, { open: 6, practiced: { 1: 3 }, seen: ['b', 'đ'] });

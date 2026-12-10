@@ -12,7 +12,9 @@ const UI = {
     'app.name': 'Bé Vui Học',
     'splash.sub': 'Toán · Tư duy · Chữ cái — cùng bạn Cú',
     'splash.start': '▶ Bắt đầu',
-    'tab.math': 'Toán', 'tab.logic': 'Tư duy', 'tab.letters': 'Chữ',
+    'tab.math': 'Toán', 'tab.logic': 'Tư duy', 'tab.letters': 'Chữ', 'tab.challenge': 'Thử thách',
+    'group.num': 'Số và phép tính', 'group.shape': 'Hình và suy luận', 'group.share': 'Chia và tìm cách',
+    'side.level': 'Bậc', 'side.levelAria': 'Chọn bậc {n}',
     'tab.lettersNote': '',
     'card.soon': 'Sắp có',
     'card.rounds': '{n} lượt',
@@ -43,6 +45,8 @@ const UI = {
     'p.break': '⏰ Nhắc nghỉ', 'p.breakText': 'Chơi đủ thời gian, bạn Cú nhắc bé nghỉ mắt và màn hình khoá lại; bố mẹ nhấn giữ 3 giây để mở.', 'p.breakMin': '{n} phút', 'p.off': 'Tắt',
     'p.letters': '🔤 Chữ cái', 'p.lettersText': 'Bé học dần 12 nhóm chữ. Chơi "Làm quen chữ" và "Tìm chữ" đủ {r} lượt với nhóm mới nhất thì nhóm tiếp theo tự mở. Đang mở <b id="letters-open">{n}</b>/12 nhóm.',
     'p.openNext': 'Mở nhóm tiếp theo', 'p.openAll': 'Mở tất cả',
+    'p.challenge': '🏅 Thử thách', 'p.challengeText': 'Các dạng toán tư duy kiểu TIMO (dãy số, ô số bí ẩn…), làm theo cách chơi của app: Cú đọc mọi câu, không tính giờ. Mặc định hiện cho bé 4–5 tuổi. Mọi bé bắt đầu ở bậc 1, làm tốt thì tự lên bậc.',
+    'p.challengeTab': 'Hiện tab "Thử thách"', 'p.challengeAll': 'Mở mọi bậc Thử thách (bỏ giới hạn theo tuổi; trong màn chơi có nút chọn bậc)',
     'p.sound': '🔊 Âm thanh và giọng bạn Cú',
     'p.deviceHas': 'Máy này có giọng tiếng Việt: <b>{v}</b>{online}.', 'p.deviceOnline': ' (chỉ chạy khi có mạng — lúc không có mạng sẽ dùng giọng Cú có sẵn)',
     'p.deviceNone': 'Máy này chưa có giọng tiếng Việt, nên bạn Cú dùng giọng có sẵn trong app.',
@@ -65,7 +69,9 @@ const UI = {
     'app.name': 'Bé Vui Học',
     'splash.sub': 'Math · Thinking · Letters — with Owl',
     'splash.start': '▶ Start',
-    'tab.math': 'Math', 'tab.logic': 'Thinking', 'tab.letters': 'Chữ',
+    'tab.math': 'Math', 'tab.logic': 'Thinking', 'tab.letters': 'Chữ', 'tab.challenge': 'Challenges',
+    'group.num': 'Numbers and sums', 'group.shape': 'Shapes and reasoning', 'group.share': 'Sharing and ways',
+    'side.level': 'Level', 'side.levelAria': 'Choose level {n}',
     'tab.lettersNote': 'Vietnamese letters',
     'card.soon': 'Coming soon',
     'card.rounds': '{n} rounds',
@@ -95,6 +101,8 @@ const UI = {
     'p.break': '⏰ Break reminder', 'p.breakText': 'After the set time, Owl reminds your child to rest their eyes and the screen locks; press and hold for 3 seconds to unlock.', 'p.breakMin': '{n} min', 'p.off': 'Off',
     'p.letters': '🔤 Vietnamese letters', 'p.lettersText': 'Your child learns 12 groups of letters step by step. After {r} rounds of "Làm quen chữ" and "Tìm chữ" with the newest group, the next group opens. Open: <b id="letters-open">{n}</b>/12 groups.',
     'p.openNext': 'Open next group', 'p.openAll': 'Open all',
+    'p.challenge': '🏅 Challenges', 'p.challengeText': 'TIMO-style thinking maths (number patterns, mystery numbers…), played the app way: Owl reads every question, no timer. Shown to 4–5-year-olds by default. Every child starts at level 1 and moves up when doing well.',
+    'p.challengeTab': 'Show the "Challenges" tab', 'p.challengeAll': 'Open all Challenge levels (no age limit; a level picker appears in the game)',
     'p.sound': "🔊 Sound and Owl's voice",
     'p.deviceHas': 'This device has a Vietnamese voice: <b>{v}</b>{online}.', 'p.deviceOnline': ' (works online only — offline, Owl uses the built-in voice)',
     'p.deviceNone': "This device has no Vietnamese voice, so Owl uses the app's built-in voice.",
@@ -119,6 +127,7 @@ const UI = {
 export const GAME_NAMES_EN = {
   T1: 'Counting', T2: 'Fill the basket', T3: 'More or fewer', T4: 'Numbers', T5: 'Big and small', T6: 'Shapes', T7: 'Add and take away',
   T8: 'Heavy and light', T9: 'Tall and short', L1: 'Odd one out', L2: 'Patterns', L3: 'Matching', L4: 'Sorting', L5: 'Shadows', L6: 'Put in order', L7: 'Memory',
+  O1: 'Number train', O2: 'Mystery numbers',
 };
 
 /** Chữ giao diện theo tiếng đang chọn (hoặc tiếng `l`), thay {biến}. */

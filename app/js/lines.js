@@ -6,6 +6,10 @@ import { LETTER_INFO } from './letters.js';
 
 export const NUMBER_WORDS = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín', 'mười',
   'mười một', 'mười hai', 'mười ba', 'mười bốn', 'mười lăm', 'mười sáu', 'mười bảy', 'mười tám', 'mười chín', 'hai mươi'];
+// 21–50 (Dãy số bí ẩn bậc 4 đếm 5, đếm 10): "hai mươi mốt", "hai mươi tư", "hai mươi lăm"…
+const TENS = ['', '', 'hai mươi', 'ba mươi', 'bốn mươi', 'năm mươi'];
+const UNIT_AFTER_TEN = ['', 'mốt', 'hai', 'ba', 'tư', 'lăm', 'sáu', 'bảy', 'tám', 'chín'];
+for (let n = 21; n <= 50; n++) NUMBER_WORDS.push(n % 10 ? `${TENS[Math.floor(n / 10)]} ${UNIT_AFTER_TEN[n % 10]}` : TENS[n / 10]);
 
 export const LINES = {
   'common.welcome': 'Chào con! Mình là bạn Cú. Hôm nay mình cùng chơi và học nhé!',
@@ -13,6 +17,7 @@ export const LINES = {
   'common.tab.math': 'Mình cùng chơi Toán nhé!',
   'common.tab.logic': 'Mình cùng chơi Tư duy nhé!',
   'common.tab.letters': 'Mình cùng chơi với Chữ cái nhé!',
+  'common.tab.challenge': 'Mình cùng giải đố Thử thách nhé!',
   'common.comingSoon': 'Trò này sắp có rồi! Con chơi trò khác nhé.',
   'common.soundOn': 'Cú nói được rồi nè!',
   'common.tryAgain': 'Con thử lại nhé!',
@@ -236,6 +241,27 @@ export const LINES = {
   'l6.first': 'Đầu tiên là',
   'l6.then': 'rồi đến',
   'l6.goOn': 'Con xếp tiếp nhé!',
+  // 🏅 Thử thách (SPEC-timo) — phép tính đọc bằng mảnh: "bốn" "trừ" "ba" "cộng" "hai" "bằng" "ba"
+  'op.plus': 'cộng', 'op.minus': 'trừ', 'op.eq': 'bằng',
+  // O1 Dãy số bí ẩn
+  'o1.ask': 'Đoàn tàu chở các số theo thứ tự. Toa có dấu hỏi là số mấy?',
+  'o1.up': 'Mỗi toa thêm', 'o1.up2': 'so với toa trước.',
+  'o1.down': 'Mỗi toa bớt', 'o1.down2': 'so với toa trước.',
+  'o1.read': 'Mình cùng đọc các toa nhé!',
+  'o1.what': 'số mấy nhỉ?',
+  'o1.countIt': 'Con đếm xem toa có dấu hỏi chở mấy nhé!',
+  // O2 Ô số bí ẩn
+  'o2.equals': 'bằng mấy nhỉ?',
+  'o2.count': 'Con đếm các hình đang sáng nhé!',
+  'o2.tray1': 'Khay đã có', 'o2.tray2': 'quả táo rồi, cần đủ', 'o2.tray3': 'quả táo. Còn thiếu mấy quả nữa?',
+  'o2.trayHint': 'Con đếm các ô còn trống nhé!',
+  'o2.which': 'Phép tính nào đúng? Con chạm vào một thẻ, Cú đọc cho con nghe nhé!',
+  'o2.whichHint': 'Con tính từng bước, từ trái sang phải nhé!',
+  'o2.whichHint3': 'Cú tính kết quả thật ở dưới mỗi thẻ rồi. Thẻ nào có hai số giống nhau là thẻ đúng!',
+  'o2.add.1': 'Thỏ có', 'o2.add.1b': 'củ cà rốt.', 'o2.add.2': 'Mẹ cho thêm', 'o2.add.2b': 'củ nữa.', 'o2.add.3': 'Thỏ có tất cả mấy củ cà rốt?',
+  'o2.sub.1': 'Gấu có', 'o2.sub.1b': 'cái bánh quy.', 'o2.sub.2': 'Gấu ăn mất', 'o2.sub.2b': 'cái.', 'o2.sub.3': 'Gấu còn mấy cái bánh quy?',
+  'o2.more.2': 'Thỏ có nhiều hơn Mèo', 'o2.more.2b': 'củ.', 'o2.more.3': 'Mèo có mấy củ cà rốt?',
+  'o2.more.r1': 'Thỏ nhiều hơn', 'o2.more.r2': 'củ. Bỏ ra chừng ấy củ của Thỏ thì bằng của Mèo.',
   // L7 Nhớ hình
   'l7.ask': 'Con lật hai thẻ giống nhau nhé! Nhớ xem hình nào ở đâu.',
   'l7.look': 'Con nhìn thật kỹ, nhớ hình nào ở đâu nhé!',

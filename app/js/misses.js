@@ -11,6 +11,7 @@ const L1 = { same: 'tìm hình khác (hai hình giống hệt)', group: 'tìm h�
 const L3 = { same: 'nối hình giống nhau', food: 'nối con vật với món ăn', together: 'nối đồ đi cùng nhau' };
 const L4 = { color: 'phân loại theo màu', group: 'phân loại con vật / đồ ăn', fly: 'phân loại biết bay', swim: 'phân loại biết bơi' };
 const L5 = { animal: 'bóng con vật', vehicle: 'bóng xe cộ', fruit: 'bóng trái cây', veg: 'bóng rau củ', toy: 'bóng đồ chơi', thing: 'bóng đồ dùng', clothes: 'bóng quần áo' };
+const O2 = { add: 'phép cộng', sub: 'phép trừ', missing: 'tìm số còn thiếu (3 + ? = 7)', which: 'chọn phép tính đúng', 'story-add': 'toán lời: thêm', 'story-sub': 'toán lời: bớt', 'story-more': 'toán lời: nhiều hơn' };
 const L6 = { size: 'xếp nhỏ → to', chicken: 'chuyện con gà', plant: 'chuyện cái cây', person: 'chuyện lớn lên', day: 'buổi trong ngày' };
 
 /** Một khoá lỗi → câu cho bố mẹ (tiếng Việt, hoặc tiếng Anh khi lang = 'en'). */
@@ -33,6 +34,8 @@ export function describeMiss(id, key, lang = 'vi') {
     case 'L5': return L5[key] ?? key;
     case 'L6': return L6[key] ?? key;
     case 'L7': return `nhớ ${key} thẻ`;
+    case 'O1': return `dãy số ${key.startsWith('-') ? 'bớt' : 'thêm'} ${key.replace(/^[+-]/, '')} mỗi toa`;
+    case 'O2': return O2[key] ?? key;
     case 'C2': { const [want, got] = key.split('-'); return got ? `nhầm chữ ${want} với ${got}` : `tìm chữ ${want}`; }
     case 'C3': return `chữ đầu "${key}"`;
     case 'C4': return 'nối chữ hoa – chữ thường';
@@ -49,6 +52,7 @@ const EN = {
   L3: { same: 'matching the same pictures', food: 'matching animals with food', together: 'matching things that go together' },
   L4: { color: 'sorting by color', group: 'sorting animals / food', fly: 'sorting: can fly', swim: 'sorting: can swim' },
   L5: { animal: 'animal shadows', vehicle: 'vehicle shadows', fruit: 'fruit shadows', veg: 'vegetable shadows', toy: 'toy shadows', thing: 'shadows of things', clothes: 'clothes shadows' },
+  O2: { add: 'adding', sub: 'taking away', missing: 'finding the missing number (3 + ? = 7)', which: 'picking the right sum', 'story-add': 'word problems: adding', 'story-sub': 'word problems: taking away', 'story-more': 'word problems: “more than”' },
   L6: { size: 'small → big', chicken: 'the chicken story', plant: 'the plant story', person: 'the growing-up story', day: 'times of the day' },
 };
 function describeMissEn(id, key) {
@@ -69,6 +73,8 @@ function describeMissEn(id, key) {
     case 'L5': return EN.L5[key] ?? key;
     case 'L6': return EN.L6[key] ?? key;
     case 'L7': return 'remembering ' + key + ' cards';
+    case 'O1': return `number train: ${key.startsWith('-') ? 'down' : 'up'} by ${key.replace(/^[+-]/, '')}`;
+    case 'O2': return EN.O2[key] ?? key;
     default: return describeMiss(id, key, 'vi'); // tab Chữ: tiếng Việt
   }
 }

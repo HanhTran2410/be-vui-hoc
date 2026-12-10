@@ -35,7 +35,7 @@ test('chạy dưới /be-vui-hoc/: không 404, không lỗi JS; màn chào → t
   await page.click('#start');
   await expect(page.locator('#title')).toHaveText('Bé Vui Học');
   await expect(line(page)).toHaveAttribute('data-line', 'common.welcome+common.chooseTab');
-  await expect(page.locator('.home-tab')).toHaveCount(3);
+  await expect(page.locator('.home-tab')).toHaveCount(4); // 4 tuổi: có tab 🏅 Thử thách
   await expect(page.locator('.game-card img.card-ic').first()).toBeVisible();
   expect(page.url()).toContain('/be-vui-hoc/');
   expect(bad).toEqual([]);

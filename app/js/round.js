@@ -39,7 +39,7 @@ export const startLevel = (level, [lo, hi]) => Math.min(Math.max(level || lo, lo
 export function createRound(root, ctx) {
   const { id, mod, store, speech, sound } = ctx;
   const meta = gameById(id);
-  const range = meta.ages[store.age] ?? meta.ages[5];
+  const range = ctx.range ?? meta.ages[store.age] ?? meta.ages[5];
   const saved = store.game(id);
   const level = startLevel(saved.level, range);
   const seed = (Date.now() ^ (Math.random() * 1e9)) >>> 0;

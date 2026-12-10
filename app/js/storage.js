@@ -9,10 +9,12 @@ const TONE_LIST = ['ngang', 'huyen', 'sac', 'hoi', 'nga', 'nang'];
 export const KEY = 'beVuiHoc';
 export const SCHEMA_VERSION = 1;
 export const AGES = [3, 4, 5];
+const TAB_IDS = ['math', 'logic', 'letters', 'challenge'];
+const GAME_ID = /^[TLCO]\d$/;
 
 export const defaults = () => ({
   schemaVersion: SCHEMA_VERSION,
-  settings: { age: 4, voice: 'device', speech: true, sound: true, breakMinutes: 0, tab: 'math', lang: 'vi', langBtn: true, tonesFor3: false },
+  settings: { age: 4, voice: 'device', speech: true, sound: true, breakMinutes: 0, tab: 'math', lang: 'vi', langBtn: true, tonesFor3: false, challengeTab: null, challengeAll: false },
   games: {},
   letters: { open: 0, practiced: {}, seen: [] },
   tones: { seen: [] },
@@ -35,14 +37,16 @@ export function migrate(raw) {
   if (typeof s.speech === 'boolean') d.settings.speech = s.speech;
   if (typeof s.sound === 'boolean') d.settings.sound = s.sound;
   if ([0, 10, 15, 20].includes(s.breakMinutes)) d.settings.breakMinutes = s.breakMinutes;
-  if (['math', 'logic', 'letters'].includes(s.tab)) d.settings.tab = s.tab;
+  if (TAB_IDS.includes(s.tab)) d.settings.tab = s.tab;
   if (['vi', 'en'].includes(s.lang)) d.settings.lang = s.lang;
   if (typeof s.langBtn === 'boolean') d.settings.langBtn = s.langBtn;
   if (typeof s.tonesFor3 === 'boolean') d.settings.tonesFor3 = s.tonesFor3;
+  if (typeof s.challengeTab === 'boolean') d.settings.challengeTab = s.challengeTab;
+  if (typeof s.challengeAll === 'boolean') d.settings.challengeAll = s.challengeAll;
   if (isObj(raw.tones) && Array.isArray(raw.tones.seen)) d.tones.seen = [...new Set(raw.tones.seen.filter((x) => TONE_LIST.includes(x)))];
   if (isObj(raw.games)) {
     for (const [id, g] of Object.entries(raw.games)) {
-      if (!/^[TLC]\d$/.test(id) || !isObj(g)) continue;
+      if (!GAME_ID.test(id) || !isObj(g)) continue;
       d.games[id] = {
         level: Number.isInteger(g.level) && g.level >= 1 ? g.level : 1,
         rounds: nat(g.rounds) ? g.rounds : 0,
@@ -65,7 +69,7 @@ export function migrate(raw) {
     if (SETS.some((s) => s.id === raw.stickers.current)) d.stickers.current = raw.stickers.current;
   }
   if (isObj(raw.stats)) {
-    for (const [id, st] of Object.entries(raw.stats)) if (/^[TLC]\d$/.test(id) && isObj(st)) d.stats[id] = st;
+    for (const [id, st] of Object.entries(raw.stats)) if (GAME_ID.test(id) && isObj(st)) d.stats[id] = st;
   }
   return d;
 }
@@ -104,7 +108,13 @@ export function createStore(storage) {
     get sound() { return data.settings.sound; },
     set sound(v) { data.settings.sound = !!v; save(); },
     get tab() { return data.settings.tab; },
-    set tab(v) { data.settings.tab = ['math', 'logic', 'letters'].includes(v) ? v : 'math'; save(); },
+    set tab(v) { data.settings.tab = TAB_IDS.includes(v) ? v : 'math'; save(); },
+    /** Tab Thử thách: null = theo tuổi (4–5 tuổi hiện), true / false = bố mẹ chọn (SPEC-timo A). */
+    get challengeTab() { return data.settings.challengeTab; },
+    set challengeTab(v) { data.settings.challengeTab = typeof v === 'boolean' ? v : null; save(); },
+    /** "Mở mọi bậc Thử thách": bỏ giới hạn tuổi, có nút chọn bậc trong màn chơi. */
+    get challengeAll() { return data.settings.challengeAll; },
+    set challengeAll(v) { data.settings.challengeAll = !!v; save(); },
 
     /** Tiến độ một trò (bản sao, sửa qua saveGame). */
     game,
