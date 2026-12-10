@@ -22,8 +22,8 @@ test('tab Thử thách: thứ 4; bé 3 tuổi ẩn, 4–5 tuổi hiện; bố m�
   assert.equal(challengeShown(5, null), true);
   assert.equal(challengeShown(3, true), true);
   assert.equal(challengeShown(5, false), false);
-  assert.deepEqual(challengeGames(4).map((g) => g.id), ['O1', 'O2']);
-  assert.deepEqual(challengeGames(3).map((g) => g.id), ['O1', 'O2'], 'bé 3 tuổi (bố mẹ bật) thấy như bé 4 tuổi');
+  assert.deepEqual(challengeGames(4).map((g) => g.id), ['O1', 'O2', 'O3', 'O4']);
+  assert.deepEqual(challengeGames(3).map((g) => g.id), ['O1', 'O2', 'O3', 'O4'], 'bé 3 tuổi (bố mẹ bật) thấy như bé 4 tuổi');
 });
 
 test('mọi tuổi bắt đầu b1; cột tuổi là bậc cao nhất; "Mở mọi bậc" → [1, số bậc]', () => {

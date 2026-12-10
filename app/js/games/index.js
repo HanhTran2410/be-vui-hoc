@@ -34,6 +34,8 @@ export const GAMES = [
   // Bé 3 tuổi: tab ẩn, bố mẹ bật thì chơi theo khoảng của bé 4 tuổi (rangeFor).
   G('O1', 'challenge', 'Dãy số bí ẩn', 'train', 4, { 3: null, 4: [1, 2], 5: [1, 4] }, true, null, 'num'),
   G('O2', 'challenge', 'Ô số bí ẩn', 'gift', 5, { 3: null, 4: [1, 2], 5: [1, 5] }, true, null, 'num'),
+  G('O3', 'challenge', 'Số nào đây?', 'flag', 4, { 3: null, 4: [1, 2], 5: [1, 4] }, true, null, 'num'),
+  G('O4', 'challenge', 'Đếm hình ẩn', 'house', 5, { 3: null, 4: [1, 2], 5: [1, 5] }, true, null, 'shape'),
 ];
 
 /** Nhóm thẻ trong tab Thử thách (SPEC-timo A). */

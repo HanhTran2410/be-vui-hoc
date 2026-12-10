@@ -226,7 +226,7 @@ App vẽ **chỉ từ dữ liệu này**.
 
 **Gợi ý:**
 - Sai lần 2: Cú **tô sáng LẦN LƯỢT từng hình**, nhỏ trước rồi to: "một… hai… và hình to bao ngoài là ba!". Hình đã đếm để lại viền màu.
-- Sai lần 3: số ghi vào từng hình, hoặc từng cạnh, từng khối.
+- Sai lần 3: số ghi vào từng cạnh, từng khối, từng hình rời. Hình ghép: hiện hàng hình nhỏ bên dưới, mỗi hình nhỏ tô một hình được đếm, có số thứ tự (ghi số ở tâm hình dễ chồng nhau — chỉnh khi làm O-2).
 
 ## F. O5 Hai cái cân
 
@@ -391,8 +391,8 @@ Cách chơi:
 | Mốc | Nội dung | Phiên bản |
 |---|---|---|
 | O-1 | Tab 🏅 (3 nhóm, công tắc Góc bố mẹ) + O1 + O2 | 1.9.0 ✅ |
-| O-2a | `figures.js` + thuật toán + **tờ duyệt hình O4**, gửi bố mẹ duyệt | (không phát hành) |
-| O-2 | O3 + O4 (sau khi hình được duyệt) | 1.10.0 |
+| O-2a | `figures.js` + thuật toán + **tờ duyệt hình O4**, gửi bố mẹ duyệt | (không phát hành) ✅ |
+| O-2 | O3 + O4 (sau khi hình được duyệt) | 1.10.0 ✅ |
 | O-3 | O5 + O6 | 1.11.0 |
 | O-4 | O7 + O8 | 1.12.0 |
 | O-5 | O9 Đề luyện (sau khi O1–O8 ổn định) | 1.13.0 |

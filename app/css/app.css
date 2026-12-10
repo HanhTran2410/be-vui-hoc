@@ -692,3 +692,58 @@ body[data-screen="home"][data-tab="challenge"], body[data-screen="game"][data-ta
 .o2 .hidden-row .cloth { position: absolute; inset: -6px; border-radius: 14px; background: repeating-linear-gradient(45deg, #b197fc, #b197fc 12px, #9775fa 12px, #9775fa 24px); color: #fff; font-size: 40px; font-weight: 800; display: grid; place-items: center; transition: opacity .5s, transform .5s; }
 .o2 .hidden-row.open .cloth { opacity: 0; transform: translateY(-30px); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .o2 .pic { transition-duration: .2s; } }
+
+/* O3 Số nào đây? */
+.o3 { display: flex; flex-direction: column; align-items: center; gap: clamp(16px, 5cqh, 40px); width: 100%; }
+.o3-cards, .o3-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(8px, 2.5cqw, 20px); }
+.o3-card { --c: #4c9be8; min-width: clamp(64px, 15cqmin, 120px); min-height: clamp(64px, 15cqmin, 120px); padding: 6px 8px; border-radius: 20px; border: 4px solid var(--c); background: #fff; color: var(--c);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .15); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; transition: background .2s, transform .2s; }
+.o3-card .digit { font-size: clamp(32px, 9cqmin, 68px); font-weight: 800; line-height: 1; }
+.o3-card.picked { background: #fff3bf; transform: translateY(-6px); box-shadow: 0 0 0 5px #ffc83d, 0 6px 0 rgba(0, 0, 0, .15); }
+.o3-card.lit { box-shadow: 0 0 0 6px #ffc83d; }
+.o3-card.blink { animation: blink-border .8s ease-in-out infinite alternate; }
+@keyframes blink-border { from { box-shadow: 0 0 0 2px #ffc83d; } to { box-shadow: 0 0 0 9px #ff922b; } }
+.o3 .pairs { display: none; flex-wrap: wrap; justify-content: center; gap: 3px; max-width: 70px; }
+.o3.show-pairs .pairs { display: flex; }
+.o3 .pair { display: flex; gap: 2px; padding: 2px; border: 2px solid var(--c); border-radius: 8px; }
+.o3 .pair.lone { border-color: #e03131; border-style: dashed; }
+.o3 .pair i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.o3-slot { min-width: clamp(64px, 15cqmin, 120px); min-height: clamp(64px, 15cqmin, 120px); border: 3px dashed #b7c3d0; border-radius: 20px; display: grid; place-items: center; position: relative; }
+.o3-slot > b { position: absolute; top: -12px; left: -8px; background: #8f5cf0; color: #fff; font-size: 14px; border-radius: 10px; padding: 1px 7px; }
+.o3-slot .o3-card { box-shadow: none; }
+.o3-done { min-width: 160px; }
+.nline { position: relative; width: min(92%, 720px); height: 78px; }
+.nl-bar { position: absolute; left: 0; right: 0; top: 46px; height: 4px; background: #5b6470; border-radius: 2px; }
+.nl-bar .tick { position: absolute; top: -6px; width: 2px; height: 16px; background: #5b6470; transform: translateX(-1px); }
+.nl-bar .tick.major { height: 22px; top: -9px; }
+.nl-bar .tick b { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); font-size: 12px; color: #5b6470; }
+.nl-mark { position: absolute; top: 0; transform: translateX(-50%); min-width: 32px; padding: 2px 6px; border-radius: 10px; background: var(--c); color: #fff; font-weight: 800; text-align: center; animation: pop .3s ease; }
+.nl-mark::after { content: ''; position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); border: 6px solid transparent; border-top-color: var(--c); }
+.nl-mark.lit { box-shadow: 0 0 0 5px #ffc83d; }
+
+/* O4 Đếm hình ẩn */
+.o4 { display: flex; flex-direction: column; align-items: center; gap: clamp(14px, 4cqh, 34px); width: 100%; }
+.o4-pic { background: #fff; border-radius: 24px; padding: 10px; box-shadow: 0 4px 0 rgba(0, 0, 0, .08); }
+.o4-pic .figure { display: block; width: clamp(180px, 46cqmin, 380px); height: auto; aspect-ratio: 1; }
+.o4-pic .figure.loose { width: clamp(260px, 60cqmin, 520px); aspect-ratio: 4 / 3; }
+.o4-pic .figure.cubes { aspect-ratio: auto; max-height: clamp(150px, 40cqmin, 340px); }
+.o4 .fig-hi { opacity: 0; transition: opacity .25s; }
+.o4 .fig-hi.on { opacity: 1; }
+.o4 .fig-hi.done:not(.on) { opacity: .9; fill-opacity: 0; stroke-width: 2.5; stroke-dasharray: 5 4; }
+.o4 .fig-n, .o4 .edge-n, .o4 .cube text { opacity: 0; transition: opacity .2s; }
+.o4 .fig-n { font-size: 11px; font-weight: 800; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.o4 .figure.loose .fig-n { font-size: 30px; fill: #fff; stroke: #3a3a5a; stroke-width: 6px; }
+.o4 .fig-n.show, .o4 .edge-n.show, .o4 .cube text.show { opacity: 1; }
+.o4 .sep.target.on { stroke: #e8590c; stroke-width: 9; }
+.o4 .sep.target.done:not(.on) { stroke: #e8590c; stroke-width: 6; }
+.o4 .edge { transition: stroke .2s, stroke-width .2s; }
+.o4 .edge.on { stroke-width: 9; }
+.o4 .cube.on rect, .o4 .cube.on polygon { fill: #ff922b; }
+.o4 .cube.done:not(.on) rect { fill: #ffe066; }
+.o4.solved .o4-pic { box-shadow: 0 0 0 6px #2fb344; }
+.o4-parts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: min(96%, 640px); }
+.o4-parts:not(:has(.o4-part:not([hidden]))) { display: none; }
+.o4-part { position: relative; background: #fff; border-radius: 12px; padding: 3px; box-shadow: 0 2px 0 rgba(0, 0, 0, .08); }
+.o4-part .figure { display: block; width: clamp(48px, 10cqmin, 76px); height: auto; }
+.o4-part .fig-hi { opacity: 1; }
+.o4-part b { position: absolute; top: -8px; left: -6px; min-width: 22px; padding: 0 4px; border-radius: 11px; background: #8f5cf0; color: #fff; font-size: 14px; text-align: center; }

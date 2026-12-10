@@ -12,7 +12,7 @@ const UI = {
     'app.name': 'Bé Vui Học',
     'splash.sub': 'Toán · Tư duy · Chữ cái — cùng bạn Cú',
     'splash.start': '▶ Bắt đầu',
-    'tab.math': 'Toán', 'tab.logic': 'Tư duy', 'tab.letters': 'Chữ', 'tab.challenge': 'Thử thách',
+    'tab.math': 'Toán', 'tab.logic': 'Tư duy', 'tab.letters': 'Chữ', 'tab.challenge': 'Thử thách', 'o3.done': 'Xong',
     'group.num': 'Số và phép tính', 'group.shape': 'Hình và suy luận', 'group.share': 'Chia và tìm cách',
     'side.level': 'Bậc', 'side.levelAria': 'Chọn bậc {n}',
     'tab.lettersNote': '',
@@ -69,7 +69,7 @@ const UI = {
     'app.name': 'Bé Vui Học',
     'splash.sub': 'Math · Thinking · Letters — with Owl',
     'splash.start': '▶ Start',
-    'tab.math': 'Math', 'tab.logic': 'Thinking', 'tab.letters': 'Chữ', 'tab.challenge': 'Challenges',
+    'tab.math': 'Math', 'tab.logic': 'Thinking', 'tab.letters': 'Chữ', 'tab.challenge': 'Challenges', 'o3.done': 'Done',
     'group.num': 'Numbers and sums', 'group.shape': 'Shapes and reasoning', 'group.share': 'Sharing and ways',
     'side.level': 'Level', 'side.levelAria': 'Choose level {n}',
     'tab.lettersNote': 'Vietnamese letters',
@@ -127,7 +127,7 @@ const UI = {
 export const GAME_NAMES_EN = {
   T1: 'Counting', T2: 'Fill the basket', T3: 'More or fewer', T4: 'Numbers', T5: 'Big and small', T6: 'Shapes', T7: 'Add and take away',
   T8: 'Heavy and light', T9: 'Tall and short', L1: 'Odd one out', L2: 'Patterns', L3: 'Matching', L4: 'Sorting', L5: 'Shadows', L6: 'Put in order', L7: 'Memory',
-  O1: 'Number train', O2: 'Mystery numbers',
+  O1: 'Number train', O2: 'Mystery numbers', O3: 'Which number?', O4: 'Hidden shapes',
 };
 
 /** Chữ giao diện theo tiếng đang chọn (hoặc tiếng `l`), thay {biến}. */

@@ -281,6 +281,27 @@ export const LINES_EN = {
   'o2.sub.1': 'The bear has', 'o2.sub.1b': 'cookies.', 'o2.sub.2': 'The bear eats', 'o2.sub.2b': 'of them.', 'o2.sub.3': 'How many cookies are left?',
   'o2.more.2': 'That is', 'o2.more.2b': 'more than the cat has.', 'o2.more.3': 'How many carrots does the cat have?',
   'o2.more.r1': 'The rabbit has', 'o2.more.r2': "more. Take that many away from the rabbit's carrots, and you get the cat's.",
+  'o3.max': 'Which number is the biggest?', 'o3.min': 'Which number is the smallest?', 'o3.second': 'Which number is the second biggest?',
+  'o3.oneDigit': 'Tap all the one-digit numbers, then tap Done!',
+  'o3.even': 'An even number splits into two equal halves. Tap the even number!',
+  'o3.odd': 'An odd number has one left over when you split it in two. Tap the odd number!',
+  'o3.maxOne': 'Which is the biggest one-digit number?', 'o3.minTwo': 'Which is the smallest two-digit number?',
+  'o3.sort': 'Tap the numbers in order, from smallest to biggest!',
+  'o3.line': "Let's put the numbers on a number line. The further right, the bigger the number!",
+  'o3.read': "Let's read them from smallest to biggest:",
+  'o3.pairs': "Let's put the dots in pairs. An even number has no dot left over!",
+  'o3.oneDigitRule': 'One-digit numbers are the numbers from zero to nine.',
+  'o3.two1': 'The number', 'o3.two2': 'has two digits:', 'o3.two3': 'and',
+  'o3.more': "There's another one-digit number!",
+  'o4.tri': 'How many triangles are there in all? Remember to count the big ones too!',
+  'o4.rect': 'How many rectangles are there in all? Remember to count the big ones too!',
+  'o4.triSep': 'How many triangles are there?', 'o4.rectSep': 'How many rectangles are there?',
+  'o4.edges': 'How many sides does this shape have?', 'o4.cubes': 'How many cubes are there?',
+  'o4.countWith': "Let's count together!", 'o4.bigToo': 'Now the big ones:',
+  'o4.total': 'That makes',
+  'o4.total.fig': 'shape in all.', 'o4.total.fig.pl': 'shapes in all.',
+  'o4.total.edges': 'side.', 'o4.total.edges.pl': 'sides.',
+  'o4.total.cubes': 'cube.', 'o4.total.cubes.pl': 'cubes.',
   // L7 Memory
   'l7.ask': 'Turn over two cards that match! Remember where each picture is.',
   'l7.look': 'Look carefully and remember where each picture is!',
@@ -300,7 +321,7 @@ const plural = (id) => (LINES_EN[`${id}.pl`] ? `${id}.pl` : id);
 /** Mảnh chia theo SỐ ĐỨNG SAU ("There is one…" / "There are two…"). */
 const AGREE_NEXT = new Set(['t1.there', 't7.have']);
 /** Mảnh chia theo SỐ ĐỨNG TRƯỚC ("one more runs over" / "two more run over", "one dot" / "three dots"). */
-const agreesPrev = (id) => id === 'l2.dots' || id.startsWith('move.');
+const agreesPrev = (id) => id === 'l2.dots' || id.startsWith('move.') || id.startsWith('o4.total.');
 
 /**
  * Đổi danh sách mảnh câu (thứ tự tiếng Việt) sang tiếng Anh — hàm thuần, có test.
