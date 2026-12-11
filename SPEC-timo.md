@@ -293,6 +293,7 @@ Hai phần tách riêng, không trộn trong một lượt.
 - Thả ra ngoài đĩa thì đồ vật **về khay**.
 - Chạm đồ vật trên đĩa để đưa về khay.
 - Nút **✔ Xong** chỉ sáng khi khay đã hết.
+- Ngoài kéo thả, bé có thể **chạm quả trong khay rồi chạm đĩa** (thêm khi làm O-4, cho bé chưa kéo được). b3: chạm một viên của Gấu là chuyển sang Thỏ; viên đã cho có viền tím, chạm lại thì về Gấu.
 
 | Bậc | Nội dung |
 |---|---|
@@ -303,11 +304,13 @@ Hai phần tách riêng, không trộn trong một lượt.
 **Kiểm tra khi bấm ✔:**
 - Đĩa lệch thì đĩa nhiều hơn **nghiêng**. Cú: "Đĩa này nhiều hơn rồi". Không chỉ đáp án.
 - Lần sai 2: hiện số đếm trên mỗi đĩa.
+- Lần sai 3: Cú gom lại và chia lần lượt "mỗi bạn một cái", rồi để bé bấm ✔.
 
 **b3:**
 - **Màn mẫu** ở câu đầu tiên: Cú tự chuyển từng viên, đếm "một, hai, ba" và hai bên **bằng nhau**.
 - Từ câu 2, bé **kéo từng viên** từ Gấu sang Thỏ. Dưới mỗi bạn có số đếm, cập nhật theo từng viên.
-- Bấm ✔ rồi chọn số viên đã cho. App ghi sẵn số lần chuyển.
+- Bấm ✔ rồi chọn số viên đã cho. App ghi sẵn số lần chuyển: các viên đã cho có viền tím; chọn số sai thì Cú đếm các viên có viền.
+- Màn mẫu là câu đầu của **mỗi lượt** b3.
 - **Tổng chẵn, chênh lệch chẵn**: (8, 2), (7, 3), (9, 1), (6, 2), (10, 4).
 
 ### O8 Có mấy cách? (5 tuổi)
@@ -338,6 +341,8 @@ Cách chơi:
   - bảng chỉ có **4 ô** (40, 47, 70, 74);
   - "07" **không** phải số có hai chữ số, Cú giải thích khi bé ghép 0 đứng đầu.
 - Số ô của bảng luôn lấy từ thuật toán liệt kê, không ghi tay.
+- Bảng điền theo thứ tự bé ghép; gợi ý mới xếp lại theo chữ số đầu. Từ lượt 2, khoảng 4/10 câu có thẻ 0.
+- O8 vẫn ẩn với bé 4 tuổi kể cả khi bật "Mở mọi bậc" (công tắc đó chỉ mở bậc, không mở trò).
 
 ## H. O9 Đề luyện (5 tuổi)
 
@@ -395,7 +400,7 @@ Cách chơi:
 | O-2a | `figures.js` + thuật toán + **tờ duyệt hình O4**, gửi bố mẹ duyệt | (không phát hành) ✅ |
 | O-2 | O3 + O4 (sau khi hình được duyệt) | 1.10.0 ✅ |
 | O-3 | O5 + O6 | 1.11.0 ✅ |
-| O-4 | O7 + O8 | 1.12.0 |
+| O-4 | O7 + O8 | 1.12.0 ✅ |
 | O-5 | O9 Đề luyện (sau khi O1–O8 ổn định) | 1.13.0 |
 
 ## J. Quyết định (bố mẹ duyệt 2026-12-10)

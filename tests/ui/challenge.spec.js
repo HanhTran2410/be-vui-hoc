@@ -56,7 +56,8 @@ test('tab 🏅 Thử thách: bé 4–5 tuổi thấy (tab thứ 4), nhóm "Số 
   await expect(page.locator('.home-tab').nth(3)).toHaveAttribute('data-tab', 'challenge');
   await expect(page.locator('.home-tab.on')).toContainText('Thử thách');
   await expect(page.locator('.grid-group[data-group=num]')).toContainText('Số và phép tính');
-  await expect(page.locator('.game-card')).toHaveCount(6);
+  await expect(page.locator('.game-card')).toHaveCount(7); // O8 chỉ 5 tuổi
+  await expect(page.locator('.grid-group[data-group=share]')).toContainText('Chia và tìm cách');
   await expect(page.locator('.grid-group[data-group=shape]')).toBeVisible();
   await expect(page.locator('.game-card[data-id=O1] .name')).toHaveText('Dãy số bí ẩn');
   await expect(page.locator('.game-card[data-id=O2] .name')).toHaveText('Ô số bí ẩn');

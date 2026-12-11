@@ -22,13 +22,14 @@ test('tab Thử thách: thứ 4; bé 3 tuổi ẩn, 4–5 tuổi hiện; bố m�
   assert.equal(challengeShown(5, null), true);
   assert.equal(challengeShown(3, true), true);
   assert.equal(challengeShown(5, false), false);
-  assert.deepEqual(challengeGames(4).map((g) => g.id), ['O1', 'O2', 'O3', 'O4', 'O5', 'O6']);
-  assert.deepEqual(challengeGames(3).map((g) => g.id), ['O1', 'O2', 'O3', 'O4', 'O5', 'O6'], 'bé 3 tuổi (bố mẹ bật) thấy như bé 4 tuổi');
+  assert.deepEqual(challengeGames(4).map((g) => g.id), ['O1', 'O2', 'O3', 'O4', 'O5', 'O6', 'O7'], 'O8 chỉ 5 tuổi');
+  assert.ok(challengeGames(5).some((g) => g.id === 'O8'));
+  assert.deepEqual(challengeGames(3).map((g) => g.id), ['O1', 'O2', 'O3', 'O4', 'O5', 'O6', 'O7'], 'bé 3 tuổi (bố mẹ bật) thấy như bé 4 tuổi');
 });
 
 test('mọi tuổi bắt đầu b1; cột tuổi là bậc cao nhất; "Mở mọi bậc" → [1, số bậc]', () => {
   for (const g of GAMES.filter((x) => x.tab === 'challenge')) {
-    for (const age of [4, 5]) assert.equal(g.ages[age][0], 1, `${g.id} ${age} tuổi`);
+    for (const age of [4, 5]) if (g.ages[age]) assert.equal(g.ages[age][0], 1, `${g.id} ${age} tuổi`); // O8 ẩn ở 4 tuổi
     assert.deepEqual(rangeFor(g, 3), g.ages[4]);
     assert.deepEqual(rangeFor(g, 4, { challengeAll: true }), [1, g.levels]);
   }

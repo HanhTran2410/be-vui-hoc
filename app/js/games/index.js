@@ -38,6 +38,8 @@ export const GAMES = [
   G('O4', 'challenge', 'Đếm hình ẩn', 'house', 5, { 3: null, 4: [1, 2], 5: [1, 5] }, true, null, 'shape'),
   G('O5', 'challenge', 'Hai cái cân', 'scale', 3, { 3: null, 4: [1, 1], 5: [1, 3] }, true, null, 'shape'),
   G('O6', 'challenge', 'Thứ mấy?', 'sunrise', 3, { 3: null, 4: [1, 2], 5: [1, 3] }, true, null, 'shape'),
+  G('O7', 'challenge', 'Chia đều', 'cake', 3, { 3: null, 4: [1, 1], 5: [1, 3] }, true, null, 'share'),
+  G('O8', 'challenge', 'Có mấy cách?', 'ice-cream', 3, { 3: null, 4: null, 5: [1, 3] }, true, null, 'share'),
 ];
 
 /** Nhóm thẻ trong tab Thử thách (SPEC-timo A). */

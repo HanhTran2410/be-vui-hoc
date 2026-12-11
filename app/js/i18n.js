@@ -157,7 +157,7 @@ const UI = {
 export const GAME_NAMES_EN = {
   T1: 'Counting', T2: 'Fill the basket', T3: 'More or fewer', T4: 'Numbers', T5: 'Big and small', T6: 'Shapes', T7: 'Add and take away',
   T8: 'Heavy and light', T9: 'Tall and short', L1: 'Odd one out', L2: 'Patterns', L3: 'Matching', L4: 'Sorting', L5: 'Shadows', L6: 'Put in order', L7: 'Memory',
-  O1: 'Number train', O2: 'Mystery numbers', O3: 'Which number?', O4: 'Hidden shapes', O5: 'Two scales', O6: 'Order and days',
+  O1: 'Number train', O2: 'Mystery numbers', O3: 'Which number?', O4: 'Hidden shapes', O5: 'Two scales', O6: 'Order and days', O7: 'Fair shares', O8: 'How many ways?',
 };
 
 /** Chữ giao diện theo tiếng đang chọn (hoặc tiếng `l`), thay {biến}. */

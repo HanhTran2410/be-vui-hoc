@@ -817,3 +817,59 @@ body[data-screen="home"][data-tab="challenge"], body[data-screen="game"][data-ta
   .o6-days .dir.next::before { content: '↓ '; }
   .o6-days .dir.next::after { content: none; }
 }
+
+/* ---------- O7 Chia đều ---------- */
+.o7 { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 3cqh, 26px); width: 100%; touch-action: none; }
+.o7-plates { display: flex; justify-content: center; gap: clamp(8px, 3cqw, 30px); width: 100%; }
+.o7-friend { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 0 1 clamp(110px, 30cqw, 260px); }
+.o7-ani img { width: clamp(44px, 10cqmin, 84px); display: block; }
+.o7-plate { width: 100%; min-height: clamp(84px, 20cqmin, 150px); padding: 10px 8px; border-radius: 50% / 34%; background: radial-gradient(#fff 55%, #e9ecef); border: 4px solid #ced4da; display: flex; align-items: center; justify-content: center; transition: transform .4s, border-color .2s; }
+.o7-plate.tilt { transform: rotate(-8deg) translateY(8px); border-color: #ff922b; }
+.o7-plate.ok { border-color: #2fb344; }
+.o7-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; min-height: 40px; }
+.o7-it { width: clamp(36px, 7.5cqmin, 58px); aspect-ratio: 1; padding: 2px; border: 0; border-radius: 12px; background: transparent; cursor: grab; touch-action: none; }
+.o7-it img { width: 100%; display: block; pointer-events: none; }
+.o7-it.picked { background: #fff3bf; box-shadow: 0 0 0 4px #ffc83d; }
+.o7-it.given { box-shadow: 0 0 0 3px #8f5cf0; background: #f3f0ff; }
+.o7-it.lit { background: #ffe066; }
+.o7-it.dragging { position: relative; z-index: 20; pointer-events: none; transition: none; }
+.o7-count { min-width: 40px; text-align: center; font-size: clamp(22px, 5cqmin, 36px); color: #8f5cf0; background: #f3f0ff; border-radius: 14px; padding: 0 8px; }
+.o7-tray { width: min(100%, 640px); min-height: clamp(70px, 14cqmin, 110px); padding: 10px; border: 4px dashed #c9a36b; border-radius: 22px; background: #fff8ec; display: flex; align-items: center; justify-content: center; }
+.o7-done { min-width: 160px; }
+.o7-done:disabled { opacity: .45; }
+
+/* ---------- O8 Có mấy cách? ---------- */
+.o8 { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 3cqh, 24px); width: 100%; }
+.o8-top { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 3cqw, 30px); flex-wrap: wrap; }
+.o8-preview { display: flex; align-items: center; gap: 4px; min-height: 80px; }
+.o8-preview img { width: clamp(50px, 11cqmin, 90px); display: block; }
+.o8-sv { width: 100%; height: auto; display: block; }
+.o8-combo { display: flex; flex-direction: column; align-items: center; width: clamp(36px, 8cqmin, 64px); }
+.o8-combo .o8-sv { width: 100%; }
+.t-ice .o8-combo .o8-sv:last-child { margin-top: -8%; }
+.o8-wear .o8-combo { width: clamp(50px, 10cqmin, 80px); }
+.o8-grid { border-collapse: separate; border-spacing: 4px; }
+.o8-grid th { width: clamp(44px, 9cqmin, 72px); padding: 2px; }
+.o8-cell { position: relative; width: clamp(56px, 12cqmin, 96px); height: clamp(64px, 14cqmin, 110px); border: 3px dashed #b7c3d0; border-radius: 14px; background: #fff; text-align: center; vertical-align: middle; }
+.o8-cell .o8-combo { margin: 0 auto; }
+.o8-cell.filled { border-style: solid; border-color: #4c9be8; background: #e7f5ff; }
+.o8-cell.lit { box-shadow: 0 0 0 5px #ffc83d; }
+.o8-n { position: absolute; top: -10px; left: -8px; min-width: 24px; padding: 0 5px; border-radius: 12px; background: #8f5cf0; color: #fff; font-size: 15px; }
+.o8-opts { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.o8-row { display: flex; gap: clamp(8px, 2cqw, 18px); justify-content: center; }
+.o8-opt { width: clamp(60px, 12cqmin, 96px); height: clamp(56px, 11cqmin, 88px); padding: 6px; border: 4px solid #ced4da; border-radius: 18px; background: #fff; cursor: pointer; box-shadow: 0 4px 0 #ced4da; }
+.o8-opt.picked { border-color: #ffc83d; background: #fff9db; box-shadow: 0 0 0 4px #ffc83d; }
+.o8-board { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(6px, 1.5cqw, 14px); max-width: min(100%, 620px); }
+.o8-board.sorted { gap: clamp(12px, 3cqw, 28px); }
+.o8-group { display: flex; gap: 6px; padding: 6px; border-radius: 18px; background: #f3f0ff; }
+.o8-slot { width: clamp(60px, 13cqmin, 96px); height: clamp(56px, 12cqmin, 86px); border: 3px dashed #b7c3d0; border-radius: 16px; display: grid; place-items: center; }
+.o8-slot.filled { border-style: solid; border-color: #8f5cf0; background: #fff; }
+.o8-num { width: 100%; height: 100%; border: 0; border-radius: 13px; background: transparent; font-size: clamp(26px, 6cqmin, 44px); font-weight: 800; color: #1f3b57; cursor: pointer; }
+.o8.full .o8-num { background: #fff9db; }
+.o8-num.lit { background: #d0ebff; }
+.o8-maker { display: flex; gap: 6px; }
+.o8-box { width: clamp(48px, 10cqmin, 72px); height: clamp(56px, 12cqmin, 84px); border: 3px dashed #8f5cf0; border-radius: 14px; display: grid; place-items: center; font-size: clamp(30px, 7cqmin, 52px); font-weight: 800; color: #8f5cf0; background: #f6f0ff; }
+.o8-cards { display: flex; gap: clamp(10px, 3cqw, 24px); }
+.o8-card { --c: #4c9be8; width: clamp(64px, 14cqmin, 110px); height: clamp(72px, 16cqmin, 124px); border: 4px solid var(--c); border-radius: 20px; background: #fff; color: var(--c); font-size: clamp(36px, 9cqmin, 68px); font-weight: 800; box-shadow: 0 6px 0 var(--c); cursor: pointer; }
+.o8-card.used { opacity: .45; transform: translateY(4px); }
+.o8.full .o8-maker, .o8.full .o8-cards { display: none; }
