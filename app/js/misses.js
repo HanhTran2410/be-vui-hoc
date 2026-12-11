@@ -12,6 +12,8 @@ const L3 = { same: 'nối hình giống nhau', food: 'nối con vật với món
 const L4 = { color: 'phân loại theo màu', group: 'phân loại con vật / đồ ăn', fly: 'phân loại biết bay', swim: 'phân loại biết bơi' };
 const L5 = { animal: 'bóng con vật', vehicle: 'bóng xe cộ', fruit: 'bóng trái cây', veg: 'bóng rau củ', toy: 'bóng đồ chơi', thing: 'bóng đồ dùng', clothes: 'bóng quần áo' };
 const O3 = { max: 'tìm số lớn nhất', min: 'tìm số bé nhất', oneDigit: 'chọn các số có một chữ số', second: 'tìm số lớn thứ hai', even: 'tìm số chẵn', odd: 'tìm số lẻ', maxOne: 'số lớn nhất có một chữ số', minTwo: 'số bé nhất có hai chữ số', sort: 'xếp số từ bé đến lớn' };
+const O5 = { 'order-heavy': 'tìm khối nặng nhất qua hai cân', 'order-light': 'tìm khối nhẹ nhất qua hai cân', times: 'cân thăng bằng: gấp lên', swap: 'hai cân thăng bằng: thay khối' };
+const O6 = { place: 'bạn về thứ mấy', who: 'bạn nào về thứ …', before: 'bạn đứng ngay trước', after: 'bạn đứng ngay sau', yesterday: 'hôm qua là thứ mấy', tomorrow: 'ngày mai là thứ mấy' };
 const O4 = { 'loose-tri': 'đếm tam giác rời nhau', 'loose-rect': 'đếm chữ nhật rời nhau', edges: 'đếm cạnh của hình', cubes: 'đếm khối lập phương' };
 const O2 = { add: 'phép cộng', sub: 'phép trừ', missing: 'tìm số còn thiếu (3 + ? = 7)', which: 'chọn phép tính đúng', 'story-add': 'toán lời: thêm', 'story-sub': 'toán lời: bớt', 'story-more': 'toán lời: nhiều hơn' };
 const L6 = { size: 'xếp nhỏ → to', chicken: 'chuyện con gà', plant: 'chuyện cái cây', person: 'chuyện lớn lên', day: 'buổi trong ngày' };
@@ -40,6 +42,8 @@ export function describeMiss(id, key, lang = 'vi') {
     case 'O2': return O2[key] ?? key;
     case 'O3': return O3[key] ?? key;
     case 'O4': return O4[key] ?? `đếm hình ghép ${key}`;
+    case 'O5': return O5[key] ?? key;
+    case 'O6': return O6[key] ?? key;
     case 'C2': { const [want, got] = key.split('-'); return got ? `nhầm chữ ${want} với ${got}` : `tìm chữ ${want}`; }
     case 'C3': return `chữ đầu "${key}"`;
     case 'C4': return 'nối chữ hoa – chữ thường';
@@ -57,6 +61,8 @@ const EN = {
   L4: { color: 'sorting by color', group: 'sorting animals / food', fly: 'sorting: can fly', swim: 'sorting: can swim' },
   L5: { animal: 'animal shadows', vehicle: 'vehicle shadows', fruit: 'fruit shadows', veg: 'vegetable shadows', toy: 'toy shadows', thing: 'shadows of things', clothes: 'clothes shadows' },
   O3: { max: 'finding the biggest number', min: 'finding the smallest number', oneDigit: 'picking one-digit numbers', second: 'finding the second biggest', even: 'finding the even number', odd: 'finding the odd number', maxOne: 'biggest one-digit number', minTwo: 'smallest two-digit number', sort: 'ordering numbers small to big' },
+  O5: { 'order-heavy': 'finding the heaviest block on two scales', 'order-light': 'finding the lightest block on two scales', times: 'balanced scale: times more', swap: 'two balanced scales: swapping blocks' },
+  O6: { place: 'which place', who: 'who came in a given place', before: 'just in front', after: 'just behind', yesterday: 'what day was yesterday', tomorrow: 'what day is tomorrow' },
   O4: { 'loose-tri': 'counting separate triangles', 'loose-rect': 'counting separate rectangles', edges: 'counting sides', cubes: 'counting cubes' },
   O2: { add: 'adding', sub: 'taking away', missing: 'finding the missing number (3 + ? = 7)', which: 'picking the right sum', 'story-add': 'word problems: adding', 'story-sub': 'word problems: taking away', 'story-more': 'word problems: “more than”' },
   L6: { size: 'small → big', chicken: 'the chicken story', plant: 'the plant story', person: 'the growing-up story', day: 'times of the day' },
@@ -83,6 +89,8 @@ function describeMissEn(id, key) {
     case 'O2': return EN.O2[key] ?? key;
     case 'O3': return EN.O3[key] ?? key;
     case 'O4': return EN.O4[key] ?? `counting shapes in figure ${key}`;
+    case 'O5': return EN.O5[key] ?? key;
+    case 'O6': return EN.O6[key] ?? key;
     default: return describeMiss(id, key, 'vi'); // tab Chữ: tiếng Việt
   }
 }

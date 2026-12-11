@@ -50,13 +50,13 @@ async function openParents(page) {
   await expect(page.locator('#challenge-box')).toBeVisible();
 }
 
-test('tab 🏅 Thử thách: bé 4–5 tuổi thấy (tab thứ 4), nhóm "Số và phép tính" có O1–O3, nhóm Hình có O4; bé 3 tuổi mặc định không thấy', async ({ page }) => {
+test('tab 🏅 Thử thách: bé 4–5 tuổi thấy (tab thứ 4), nhóm "Số và phép tính" có O1–O3, nhóm Hình có O4–O6; bé 3 tuổi mặc định không thấy', async ({ page }) => {
   await start(page, { age: 4 });
   await expect(page.locator('.home-tab')).toHaveCount(4);
   await expect(page.locator('.home-tab').nth(3)).toHaveAttribute('data-tab', 'challenge');
   await expect(page.locator('.home-tab.on')).toContainText('Thử thách');
   await expect(page.locator('.grid-group[data-group=num]')).toContainText('Số và phép tính');
-  await expect(page.locator('.game-card')).toHaveCount(4);
+  await expect(page.locator('.game-card')).toHaveCount(6);
   await expect(page.locator('.grid-group[data-group=shape]')).toBeVisible();
   await expect(page.locator('.game-card[data-id=O1] .name')).toHaveText('Dãy số bí ẩn');
   await expect(page.locator('.game-card[data-id=O2] .name')).toHaveText('Ô số bí ẩn');

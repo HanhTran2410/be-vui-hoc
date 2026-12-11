@@ -238,11 +238,11 @@ App vẽ **chỉ từ dữ liệu này**.
   - cân 2: ■ nặng hơn ▲.
 - Hỏi: "Khối nào **nhẹ nhất**?" hoặc "**nặng nhất**?". Chọn 1 trong 3 khối.
 - Mỗi khối xuất hiện đúng như đề, chỉ một thứ tự khớp.
-- Gợi ý: 3 khối **xếp hàng theo thứ tự** từ nặng đến nhẹ, có mũi tên "nặng hơn" nối từng cặp.
+- Gợi ý (chỉnh khi làm O-3): sai lần 2, Cú **đọc từng cân** (cân đang đọc sáng lên): "Khối sao nặng hơn khối tam giác." Sai lần 3, 3 khối **xếp hàng theo thứ tự** từ nặng đến nhẹ, có mũi tên "nặng hơn" nối từng cặp.
 
 ### b2 — cân thăng bằng, gấp lên
 - 1 cân **thăng bằng**, hai đĩa **ngang nhau tuyệt đối**: 1 ● = 3 ■ (tỉ lệ 2–3).
-- Hỏi: "**2 ●** bằng mấy ■?" (đáp án ≤ 8).
+- Hỏi: "**2 ●** bằng mấy ■?" (đáp án ≤ 8). Cân thứ hai là **cân hỏi**: m ● trên đĩa trái, đĩa phải là ô "?", vẽ thăng bằng (câu hỏi là "bằng mấy"). Gợi ý thay từng ● trên cân hỏi bằng k ■.
 
 ### b3 — 2 cân thăng bằng, thay thế
 - 1 ● = 2 ▲ và 1 ▲ = 2 ■.
@@ -282,6 +282,7 @@ Hai phần tách riêng, không trộn trong một lượt.
 - Ô "**hôm nay**" có mặt trời và viền sáng.
 - Hỏi: "Hôm nay là thứ Tư. **Hôm qua** là thứ mấy?" / "**Ngày mai**?"
 - Bé chạm ô lịch; Cú đọc tên ô khi chạm.
+- Điện thoại dọc: lịch xếp **dọc** (Thứ Hai trên cùng) để mỗi ô đủ to; mũi tên thành "↑ hôm qua" / "↓ ngày mai". Lời Cú không nói "bên trái / phải".
 - **Gợi ý:** mũi tên "hôm qua ←" và "→ ngày mai" quanh ô hôm nay.
 - Câu hỏi không hỏi qua cuối tuần (Chủ Nhật → Thứ Hai) ở lượt đầu. Từ lượt 2 trở đi mới có.
 
@@ -393,7 +394,7 @@ Cách chơi:
 | O-1 | Tab 🏅 (3 nhóm, công tắc Góc bố mẹ) + O1 + O2 | 1.9.0 ✅ |
 | O-2a | `figures.js` + thuật toán + **tờ duyệt hình O4**, gửi bố mẹ duyệt | (không phát hành) ✅ |
 | O-2 | O3 + O4 (sau khi hình được duyệt) | 1.10.0 ✅ |
-| O-3 | O5 + O6 | 1.11.0 |
+| O-3 | O5 + O6 | 1.11.0 ✅ |
 | O-4 | O7 + O8 | 1.12.0 |
 | O-5 | O9 Đề luyện (sau khi O1–O8 ổn định) | 1.13.0 |
 

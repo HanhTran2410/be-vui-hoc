@@ -44,7 +44,7 @@ export function createRound(root, ctx) {
   const level = startLevel(saved.level, range);
   const seed = (Date.now() ^ (Math.random() * 1e9)) >>> 0;
   const letters = store.lettersOpen?.() ?? 12; // số nhóm chữ đang mở (trò Chữ)
-  const questions = mod.generate({ level, seed, count: ROUND.count, letters });
+  const questions = mod.generate({ level, seed, count: ROUND.count, letters, rounds: saved.rounds ?? 0 });
 
   root.innerHTML = `<div class="round" data-game="${id}" data-level="${level}">
       <div class="progress5" aria-label="${t('round.progress')}">${questions.map(() => '<i></i>').join('')}</div>
