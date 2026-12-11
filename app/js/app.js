@@ -1,6 +1,6 @@
 // Bé Vui Học — điều hướng màn hình, trang chủ 3 tab, Góc bố mẹ (SPEC mục 3, 12).
 // Số phiên bản ghi ở 3 chỗ: đây, sw.js, package.json (test build.test.js kiểm tra).
-export const APP_VERSION = '1.12.0';
+export const APP_VERSION = '1.13.0';
 
 import { createStore, AGES } from './storage.js';
 import * as speech from './speech.js';
@@ -16,6 +16,17 @@ import { toneBoardHtml, renderTone } from './tones.js';
 import { MODULES } from './games/modules.js';
 import { notices, onNotices, checkUpdate, applyUpdate, startNotices } from './notices.js';
 import { t, setLang as setUiLang, gameName } from './i18n.js';
+import { renderExam, retryModule, unlockInfo, lockedLines } from './exam.js';
+
+/** Ngày hôm nay theo giờ máy (YYYY-MM-DD) — mỗi ngày một đề luyện. */
+const localDate = () => new Date().toLocaleDateString('sv');
+const progressMap = () => Object.fromEntries(GAMES.map((g) => [g.id, store.game(g.id)]));
+/** Chữ trên thẻ Đề luyện: còn khoá / đề hôm nay / kết quả hôm nay. */
+function examTag() {
+  if (!unlockInfo(progressMap()).ok) return t('card.locked');
+  const e = store.exam;
+  return e && e.date === localDate() ? t('card.examDone', { k: e.score, n: e.total }) : t('card.examToday');
+}
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -184,7 +195,7 @@ const Screens = {
         <button class="game-card ${g.ready ? '' : 'soon'}" data-id="${g.id}">
           ${itemImg(g.icon, 'card-ic')}
           <span class="name">${gameName(g)}</span>
-          ${g.screen ? `<span class="soon-tag">${g.screen === 'tones' ? t('card.tones', { n: store.seenTones.length }) : t('card.letters', { n: store.seenLetters.length })}</span>` : g.ready ? `<span class="dots" aria-label="${t('card.rounds', { n: rounds })}">${Array.from({ length: 5 }, (_, i) => `<i class="${i < rounds ? 'on' : ''}"></i>`).join('')}</span>`
+          ${g.screen ? `<span class="soon-tag">${g.screen === 'exam' ? examTag() : g.screen === 'tones' ? t('card.tones', { n: store.seenTones.length }) : t('card.letters', { n: store.seenLetters.length })}</span>` : g.ready ? `<span class="dots" aria-label="${t('card.rounds', { n: rounds })}">${Array.from({ length: 5 }, (_, i) => `<i class="${i < rounds ? 'on' : ''}"></i>`).join('')}</span>`
             : `<span class="soon-tag">${t('card.soon')}</span>`}
         </button>`;
     }).join('');
@@ -201,6 +212,10 @@ const Screens = {
       Sound.click();
       const g = GAMES.find((x) => x.id === b.dataset.id);
       if (!g.ready) { b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); speech.say('common.comingSoon'); return; }
+      if (g.screen === 'exam') {
+        const info = unlockInfo(progressMap());
+        if (!info.ok) { b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); speech.say(lockedLines(info)); return; }
+      }
       go(g.screen ?? 'game', g.id);
     });
     const have = store.stickers.have.length;
@@ -303,6 +318,41 @@ const Screens = {
     $('#repeat').onclick = () => { Sound.click(); round.repeat(); };
   },
 
+  /** O9 Đề luyện (SPEC-timo H): đề 10 câu mỗi ngày, không tính giờ, không báo đúng / sai từng câu. */
+  exam() {
+    const g = GAMES.find((x) => x.id === 'O9');
+    setTitle(gameName(g));
+    document.body.dataset.tab = 'challenge';
+    $side.innerHTML = `<button class="btn" id="repeat" aria-label="${t('side.repeatAria')}">${t('side.repeat')}</button>`;
+    const ex = renderExam($screen, {
+      store, speech, sound: Sound, date: localDate(),
+      onRetry: (list) => { navLock = false; go('examRetry', list); },
+      onAgain: () => { navLock = false; render(); },
+      onHome: () => { stack = [{ name: 'home', args: [] }]; navLock = false; render(); },
+    });
+    current = ex;
+    $('#repeat').onclick = () => { Sound.click(); ex.repeat(); };
+  },
+
+  /** Làm lại câu sai của đề: chơi lại từng câu bằng khung lượt thường (có gợi ý từng bước như trong trò). */
+  examRetry(list) {
+    setTitle(t('o9.retry'));
+    document.body.dataset.tab = 'challenge';
+    store.saveGame('O9', { demoSeen: true });
+    $side.innerHTML = `<button class="btn" id="repeat" aria-label="${t('side.repeatAria')}">${t('side.repeat')}</button>`;
+    const round = createRound($screen, {
+      id: 'O9', mod: retryModule(list), store, speech, sound: Sound, range: [1, 1],
+      onExit: (to) => {
+        if (to === 'again') { navLock = false; render(); return; }
+        stack = [{ name: 'home', args: [] }];
+        navLock = false;
+        render();
+      },
+    });
+    current = round;
+    $('#repeat').onclick = () => { Sound.click(); round.repeat(); };
+  },
+
   parents() {
     setTitle(t('p.title'));
     const v = speech.voiceInfo();
@@ -312,7 +362,7 @@ const Screens = {
     const showChallenge = challengeShown(store.age, store.challengeTab);
     const rows = GAMES.filter((g) => (g.tab === 'challenge' ? showChallenge && challengeGames(store.age).includes(g) : g.ages[store.age] || (g.screen === 'tones' && store.age === 3 && store.tonesFor3))).map((g) => {
       const s = store.game(g.id);
-      const info = g.screen === 'tones' ? t('p.tonesSeen', { n: store.seenTones.length }) : g.screen ? t('p.lettersSeen', { n: store.seenLetters.length }) : g.ready ? t('p.level', { lv: s.level, n: s.rounds }) : t('card.soon');
+      const info = g.screen === 'exam' ? (store.exam ? t('p.exam', { d: store.exam.date, k: store.exam.score, n: store.exam.total }) : t('p.examNone')) : g.screen === 'tones' ? t('p.tonesSeen', { n: store.seenTones.length }) : g.screen ? t('p.lettersSeen', { n: store.seenLetters.length }) : g.ready ? t('p.level', { lv: s.level, n: s.rounds }) : t('card.soon');
       return `<tr data-game="${g.id}"><td>${itemImg(g.icon, 'tiny')} ${gameName(g)}</td><td>${info}</td></tr>`;
     }).join('');
     $screen.innerHTML = `

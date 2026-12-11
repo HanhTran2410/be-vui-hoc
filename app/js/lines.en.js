@@ -302,6 +302,24 @@ export const LINES_EN = {
   'o4.total.fig': 'shape in all.', 'o4.total.fig.pl': 'shapes in all.',
   'o4.total.edges': 'side.', 'o4.total.edges.pl': 'sides.',
   'o4.total.cubes': 'cube.', 'o4.total.cubes.pl': 'cubes.',
+  'o9.start': 'Today\'s practice test has ten questions. Tap a card to hear it, then tap it again to choose!',
+  'o9.oneDigitCount': 'How many one-digit numbers are there?',
+  'o9.for2q': 'equally between two friends. How many does each friend get?',
+  'o9.for3q': 'equally among three friends. How many does each friend get?',
+  'o9.giveQ': 'How many candies should the bear give the rabbit so they have the same?',
+  'o9.digits.min': 'Using these three cards, what is the smallest two-digit number you can make?',
+  'o9.digits.max': 'Using these three cards, what is the biggest two-digit number you can make?',
+  'o9.result1': 'You got',
+  'o9.result2': 'out of ten right!',
+  'o9.retryTip': 'Let\'s redo the ones you missed. I\'ll give you hints!',
+  'o9.allRight': 'You got them all! Amazing!',
+  'o9.locked': 'The practice test opens when you finish five Challenge games from all three groups.',
+  'o9.need1': 'You need to play',
+  'o9.need2': 'more game.',
+  'o9.need2.pl': 'more games.',
+  'o9.needGroup.num': 'You haven\'t played the Numbers and sums group yet.',
+  'o9.needGroup.shape': 'You haven\'t played the Shapes and reasoning group yet.',
+  'o9.needGroup.share': 'You haven\'t played the Sharing and ways group yet.',
   'o7.share': 'Share',
   'o7.for2': 'equally between two friends! Drag them onto the plates, then tap Done.',
   'o7.for3': 'equally among three friends! Drag them onto the plates, then tap Done.',
@@ -464,7 +482,7 @@ const plural = (id) => (LINES_EN[`${id}.pl`] ? `${id}.pl` : id);
 /** Mảnh chia theo SỐ ĐỨNG SAU ("There is one…" / "There are two…"). */
 const AGREE_NEXT = new Set(['t1.there', 't7.have']);
 /** Mảnh chia theo SỐ ĐỨNG TRƯỚC ("one more runs over" / "two more run over", "one dot" / "three dots"). */
-const agreesPrev = (id) => id === 'l2.dots' || id.startsWith('move.') || id.startsWith('o4.total.') || /^o5\.[pe]\./.test(id) || id === 'o5.eq' || id === 'o5.eqHow' || id === 'o7.candies' || id.startsWith('o8.total.');
+const agreesPrev = (id) => id === 'l2.dots' || id.startsWith('move.') || id.startsWith('o4.total.') || /^o5\.[pe]\./.test(id) || id === 'o5.eq' || id === 'o5.eqHow' || id === 'o7.candies' || id.startsWith('o8.total.') || id === 'o9.need2';
 
 /**
  * Đổi danh sách mảnh câu (thứ tự tiếng Việt) sang tiếng Anh — hàm thuần, có test.

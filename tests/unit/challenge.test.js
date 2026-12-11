@@ -24,6 +24,7 @@ test('tab Thử thách: thứ 4; bé 3 tuổi ẩn, 4–5 tuổi hiện; bố m�
   assert.equal(challengeShown(5, false), false);
   assert.deepEqual(challengeGames(4).map((g) => g.id), ['O1', 'O2', 'O3', 'O4', 'O5', 'O6', 'O7'], 'O8 chỉ 5 tuổi');
   assert.ok(challengeGames(5).some((g) => g.id === 'O8'));
+  assert.deepEqual(challengeGames(5).map((g) => g.id), ['O1', 'O2', 'O3', 'O4', 'O5', 'O6', 'O7', 'O8', 'O9']);
   assert.deepEqual(challengeGames(3).map((g) => g.id), ['O1', 'O2', 'O3', 'O4', 'O5', 'O6', 'O7'], 'bé 3 tuổi (bố mẹ bật) thấy như bé 4 tuổi');
 });
 

@@ -13,7 +13,7 @@ const UI = {
     'splash.sub': 'Toán · Tư duy · Chữ cái — cùng bạn Cú',
     'splash.start': '▶ Bắt đầu',
     'tab.math': 'Toán', 'tab.logic': 'Tư duy', 'tab.letters': 'Chữ', 'tab.challenge': 'Thử thách', 'o3.done': 'Xong',
-    'o6.l.front': 'phía trước', 'o5.l.heavier': 'nặng hơn',
+    'o6.l.front': 'phía trước', 'o9.q': 'Câu {n}/{t}', 'o9.ok': 'Chọn', 'o9.score': 'Con đúng {k}/{n} câu!', 'o9.retry': 'Làm lại câu sai', 'o9.again': 'Làm lại đề', 'o9.home': 'Về trang chủ', 'card.examToday': 'Đề hôm nay', 'card.examDone': 'Hôm nay: {k}/{n}', 'card.locked': '🔒 Chưa mở', 'p.exam': 'đề ngày {d}: đúng {k}/{n}', 'p.examNone': 'chưa làm đề', 'o5.l.heavier': 'nặng hơn',
   'o6.l.yest': 'hôm qua',
   'o6.l.tmr': 'ngày mai',
   'o6.l.ord.1': 'thứ nhất',
@@ -85,7 +85,7 @@ const UI = {
     'splash.sub': 'Math · Thinking · Letters — with Owl',
     'splash.start': '▶ Start',
     'tab.math': 'Math', 'tab.logic': 'Thinking', 'tab.letters': 'Chữ', 'tab.challenge': 'Challenges', 'o3.done': 'Done',
-    'o6.l.front': 'front', 'o5.l.heavier': 'heavier',
+    'o6.l.front': 'front', 'o9.q': 'Question {n}/{t}', 'o9.ok': 'Choose', 'o9.score': 'You got {k}/{n} right!', 'o9.retry': 'Redo the wrong ones', 'o9.again': 'Take the test again', 'o9.home': 'Home', 'card.examToday': 'Today\'s test', 'card.examDone': 'Today: {k}/{n}', 'card.locked': '🔒 Locked', 'p.exam': 'test on {d}: {k}/{n} right', 'p.examNone': 'no test yet', 'o5.l.heavier': 'heavier',
   'o6.l.yest': 'yesterday',
   'o6.l.tmr': 'tomorrow',
   'o6.l.ord.1': 'first',
@@ -157,7 +157,7 @@ const UI = {
 export const GAME_NAMES_EN = {
   T1: 'Counting', T2: 'Fill the basket', T3: 'More or fewer', T4: 'Numbers', T5: 'Big and small', T6: 'Shapes', T7: 'Add and take away',
   T8: 'Heavy and light', T9: 'Tall and short', L1: 'Odd one out', L2: 'Patterns', L3: 'Matching', L4: 'Sorting', L5: 'Shadows', L6: 'Put in order', L7: 'Memory',
-  O1: 'Number train', O2: 'Mystery numbers', O3: 'Which number?', O4: 'Hidden shapes', O5: 'Two scales', O6: 'Order and days', O7: 'Fair shares', O8: 'How many ways?',
+  O1: 'Number train', O2: 'Mystery numbers', O3: 'Which number?', O4: 'Hidden shapes', O5: 'Two scales', O6: 'Order and days', O7: 'Fair shares', O8: 'How many ways?', O9: 'Practice test',
 };
 
 /** Chữ giao diện theo tiếng đang chọn (hoặc tiếng `l`), thay {biến}. */

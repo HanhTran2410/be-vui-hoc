@@ -19,6 +19,7 @@ export const defaults = () => ({
   letters: { open: 0, practiced: {}, seen: [] },
   tones: { seen: [] },
   stickers: { have: [], current: null },
+  exam: null, // O9 Đề luyện: { date, score, total } của đề gần nhất
   stats: {},
 });
 
@@ -62,6 +63,9 @@ export function migrate(raw) {
     if (isObj(raw.letters.practiced)) {
       for (const [k, v] of Object.entries(raw.letters.practiced)) if (/^([1-9]|1[0-2])$/.test(k) && nat(v)) d.letters.practiced[k] = v;
     }
+  }
+  if (isObj(raw.exam) && typeof raw.exam.date === 'string' && DATE.test(raw.exam.date) && nat(raw.exam.score) && nat(raw.exam.total) && raw.exam.score <= raw.exam.total) {
+    d.exam = { date: raw.exam.date, score: raw.exam.score, total: raw.exam.total };
   }
   if (isObj(raw.stickers)) {
     // Chỉ giữ sticker có thật (đổi bộ sticker ở bản sau thì sticker lạ bị bỏ, không làm hỏng album).
@@ -126,6 +130,9 @@ export function createStore(storage) {
     get seenTones() { return data.tones.seen; },
     markToneSeen(id) { if (TONE_LIST.includes(id) && !data.tones.seen.includes(id)) { data.tones.seen.push(id); save(); } },
     get tonesFor3() { return data.settings.tonesFor3; },
+    /** O9 Đề luyện: kết quả đề gần nhất. */
+    get exam() { return data.exam; },
+    saveExam(e) { data.exam = { date: e.date, score: e.score, total: e.total }; save(); },
     set tonesFor3(v) { data.settings.tonesFor3 = !!v; save(); },
     markLetterSeen(ch) { if (LETTER_LIST.includes(ch) && !data.letters.seen.includes(ch)) { data.letters.seen.push(ch); save(); } },
     /** Album sticker (SPEC 3.5). */

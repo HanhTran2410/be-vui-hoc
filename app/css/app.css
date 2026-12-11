@@ -873,3 +873,31 @@ body[data-screen="home"][data-tab="challenge"], body[data-screen="game"][data-ta
 .o8-card { --c: #4c9be8; width: clamp(64px, 14cqmin, 110px); height: clamp(72px, 16cqmin, 124px); border: 4px solid var(--c); border-radius: 20px; background: #fff; color: var(--c); font-size: clamp(36px, 9cqmin, 68px); font-weight: 800; box-shadow: 0 6px 0 var(--c); cursor: pointer; }
 .o8-card.used { opacity: .45; transform: translateY(4px); }
 .o8.full .o8-maker, .o8.full .o8-cards { display: none; }
+
+/* ---------- O9 Đề luyện ---------- */
+.exam { display: flex; flex-direction: column; align-items: center; gap: clamp(8px, 2.4cqh, 20px); width: 100%; }
+.exam-top { display: flex; align-items: center; gap: 12px; font-weight: 800; color: #8f5cf0; font-size: clamp(16px, 3cqmin, 22px); }
+.exam-dots { display: flex; gap: 5px; }
+.exam-dots i { width: 12px; height: 12px; border-radius: 50%; background: #dee2e6; }
+.exam-dots i.done { background: #8f5cf0; }
+.exam-dots i.now { background: #ffc83d; transform: scale(1.2); }
+.exam-stem { width: 100%; display: flex; justify-content: center; pointer-events: none; max-height: 56cqh; overflow: hidden; padding: 26px 0 10px; }
+.exam-stem > * { zoom: .8; }
+.exam-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 2cqw, 18px); width: min(100%, 720px); }
+@container (orientation: portrait) and (max-width: 640px) { .exam-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 340px); } }
+.exam-card { position: relative; min-height: clamp(70px, 15cqmin, 120px); padding: 10px 6px; border: 4px solid #4c9be8; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 #4c9be8; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #1f3b57; }
+.exam-card .abcd { position: absolute; top: 4px; left: 8px; font-style: normal; font-weight: 800; font-size: 14px; color: #8f5cf0; }
+.exam-card .ex-num { font-size: clamp(30px, 7cqmin, 54px); line-height: 1; }
+.exam-card .ex-day { font-size: clamp(15px, 3cqmin, 22px); }
+.exam-card small { font-size: 14px; font-weight: 700; }
+.exam-card img, .exam-card .ex-shape { width: clamp(44px, 10cqmin, 80px); height: auto; display: block; }
+.exam-card.picked { background: #fff9db; border-color: #f59f00; box-shadow: 0 0 0 5px #ffc83d, 0 5px 0 #f59f00; }
+.exam-ok { min-width: 170px; }
+.exam-ok:disabled { opacity: .45; }
+.exam-end { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 20px; text-align: center; }
+.exam-end h2 { font-size: clamp(26px, 6cqmin, 44px); color: #8f5cf0; margin: 0; }
+.exam-stars { display: flex; gap: 10px; }
+.exam-stars span img { width: clamp(56px, 13cqmin, 100px); filter: grayscale(1) opacity(.35); }
+.exam-stars span.on img { filter: none; animation: pop .5s ease; }
+.exam-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.game-card[data-id=O9] .soon-tag { white-space: nowrap; }

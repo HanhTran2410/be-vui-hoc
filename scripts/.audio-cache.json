@@ -736,5 +736,22 @@
  "o8.make": "32b2a4d239a26290e787f69d4622e890bbbf4d53",
  "o8.zeroFirst": "289abc4ccd15b2002a8f700d9624f772fac988b5",
  "o8.dupNum": "6b4af54d21b2412ddda5b1105a7df3c4e3460937",
- "o8.sorted": "7b241dc878fd614a713c882925085229a2955d32"
+ "o8.sorted": "7b241dc878fd614a713c882925085229a2955d32",
+ "o9.start": "f592f3cff3473a8f9c5a780404b7d4f54f0f7fa6",
+ "o9.oneDigitCount": "7aec70c69a23265abe0b6a70edd6ca8a2ab7afd0",
+ "o9.for2q": "3e9d1eec4156421d120b97378b243fb1f2a630f1",
+ "o9.for3q": "a9cab40c312ea436c36e15e7b9e68eaa27f16282",
+ "o9.giveQ": "437ba4fcc054cd534e196f15e0711d8fb12e10fc",
+ "o9.digits.min": "45ae40c3a279537373585673113c38986018fac7",
+ "o9.digits.max": "e975b73b1c65040c219a1b26611c9ad0509f00e6",
+ "o9.result1": "ce7373dcd7fff968f256c9cd3ff58a6bc1058563",
+ "o9.result2": "37f541f29848caa1e8090d9389ed9edc1595afca",
+ "o9.retryTip": "7684b3868bc68cb4797926acc7b35876ab9336a5",
+ "o9.allRight": "0a0794121a44a44a7666141b8ce8becaee5847e7",
+ "o9.locked": "febc8d5d9bee69f711f6478288d73feaa90ffc45",
+ "o9.need1": "b0c0fe0f567f513afb2e2d0360e017445f4f506b",
+ "o9.need2": "5d2cece75ca748ffb1672839d7908223e193e9b3",
+ "o9.needGroup.num": "7ed4b1e88fd0b79e25b37d0684a5954aa8f5b70c",
+ "o9.needGroup.shape": "970569a516af5120498c393a15996b95b5cc2bcb",
+ "o9.needGroup.share": "ac475f9183ef53197c7a644a46abb20fa6d34e29"
 }

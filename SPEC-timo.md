@@ -367,6 +367,14 @@ Cách chơi:
   - nút **"Làm lại câu sai"**: chơi lại từng câu sai, có gợi ý từng bước như trong trò.
 - **Mỗi ngày 1 đề** (hạt giống theo ngày). Làm lại đề hôm nay được.
 
+**Chi tiết khi làm O-5:**
+- "Bậc đã mở" của một trò = bậc 1 đến bậc bé đang ở; trò đã mở = đã chơi xong ít nhất 1 lượt.
+- Đổi câu thao tác sang 4 lựa chọn: O3 "chạm các số có một chữ số" → "Có mấy số có một chữ số?"; O7 chia đều → "Mỗi bạn được mấy cái?"; O7 cho để bằng nhau → chọn số viên; O8 lưới → "Có tất cả mấy bộ?"; O8 lập số → "Số bé nhất / lớn nhất ghép được?" (4 lựa chọn đều là số ghép được). Không đưa vào đề: O2 "phép tính nào đúng" (chỉ có 3 thẻ) và O3 xếp thứ tự.
+- O3 chọn một thẻ: các thẻ chính là 4 lựa chọn (bớt / thêm thẻ mà không đổi đáp án).
+- Hình của câu (cân, tàu, lịch…) vẽ lại đúng như trong trò nhưng không chạm được; nút chọn của trò được ẩn.
+- "Làm lại câu sai" chơi lại từng câu gốc bằng khung lượt thường của trò đó (gợi ý từng bước).
+- Thẻ Đề luyện ghi "Đề hôm nay" hoặc "Hôm nay: 7/10"; Góc bố mẹ ghi kết quả đề gần nhất.
+
 ## I. Kỹ thuật, kiểm tra, kế hoạch
 
 **Kỹ thuật:**
@@ -401,7 +409,7 @@ Cách chơi:
 | O-2 | O3 + O4 (sau khi hình được duyệt) | 1.10.0 ✅ |
 | O-3 | O5 + O6 | 1.11.0 ✅ |
 | O-4 | O7 + O8 | 1.12.0 ✅ |
-| O-5 | O9 Đề luyện (sau khi O1–O8 ổn định) | 1.13.0 |
+| O-5 | O9 Đề luyện (sau khi O1–O8 ổn định) | 1.13.0 ✅ |
 
 ## J. Quyết định (bố mẹ duyệt 2026-12-10)
 
